@@ -1,0 +1,843 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="DesignerText_side_MainWindow_ChipPage_Text" xml:space="preserve">
+    <value>チップ</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_PropertyTab_Text" xml:space="preserve">
+    <value>プロパティ</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_CustomPartsTab_Text" xml:space="preserve">
+    <value>カスタムパーツ</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerObjectTab_Text" xml:space="preserve">
+    <value>マルチレイヤー</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiEditor_Text" xml:space="preserve">
+    <value>グラフィカルデザイナ</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowGrid_Text" xml:space="preserve">
+    <value>グリッドの表示</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_StageZoom_Text" xml:space="preserve">
+    <value>表示倍率</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_StageLayer_Text" xml:space="preserve">
+    <value>レイヤーの変更</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_PatternChipLayer_Text" xml:space="preserve">
+    <value>パターンチップレイヤー(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BackgroundLayer_Text" xml:space="preserve">
+    <value>背景チップレイヤー(&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MDUnactiveLayer_Text" xml:space="preserve">
+    <value>アクティブでないレイヤーも描画(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTUnactiveLayer_Text" xml:space="preserve">
+    <value>アクティブでないレイヤーを透過(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemUndo_Text" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemRedo_Text" xml:space="preserve">
+    <value>やり直し</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemCursor_Text" xml:space="preserve">
+    <value>カーソル</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemPen_Text" xml:space="preserve">
+    <value>ペン</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemLine_Text" xml:space="preserve">
+    <value>直線</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemRect_Text" xml:space="preserve">
+    <value>塗り潰し四角形</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemFill_Text" xml:space="preserve">
+    <value>領域塗り潰し</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiCut_Text" xml:space="preserve">
+    <value>切り取り</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiCopy_Text" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiPaste_Text" xml:space="preserve">
+    <value>貼り付け</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemReload_Text" xml:space="preserve">
+    <value>ステージを再描画</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GUIProjConfig_Text" xml:space="preserve">
+    <value>プロジェクトの設定</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GUIProjTestRun_Text" xml:space="preserve">
+    <value>このステージをテスト実行</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_CurrentStatus_Text" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TextEditor_Text" xml:space="preserve">
+    <value>テキストエディタ</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_IntegrateTestrun_Text" xml:space="preserve">
+    <value>テスト実行</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MFile_Text" xml:space="preserve">
+    <value>ファイル(&amp;F)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MNew_Text" xml:space="preserve">
+    <value>新規(&amp;N)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_他の方法で新規MToolStripMenuItem_Text" xml:space="preserve">
+    <value>他の方法で新規(&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MProjectInheritNew_Text" xml:space="preserve">
+    <value>プロジェクトを継承して新規(&amp;I)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MConvertHTML_Text" xml:space="preserve">
+    <value>HTML/JS/JSONを変換して新規(&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MOpen_Text" xml:space="preserve">
+    <value>開く(&amp;O)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSave_Text" xml:space="preserve">
+    <value>上書き保存(&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSaveAs_Text" xml:space="preserve">
+    <value>名前をつけて保存(&amp;A)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MOutput_Text" xml:space="preserve">
+    <value>出力(&amp;O)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteHTML_Text" xml:space="preserve">
+    <value>整形済みHTMLファイル(&amp;H)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteJSON_Text" xml:space="preserve">
+    <value>JSONファイル(&amp;J)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteStagePicture_Text" xml:space="preserve">
+    <value>ステージ全体の画像(&amp;P)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MExit_Text" xml:space="preserve">
+    <value>終了(&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMEdit_Text" xml:space="preserve">
+    <value>編集(&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMUndo_Text" xml:space="preserve">
+    <value>元に戻す(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRedo_Text" xml:space="preserve">
+    <value>やり直し(&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCut_Text" xml:space="preserve">
+    <value>切り取り(&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCopy_Text" xml:space="preserve">
+    <value>コピー(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMPaste_Text" xml:space="preserve">
+    <value>貼り付け(&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMTestRun_Text" xml:space="preserve">
+    <value>テスト実行(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMAllTestrun_Text" xml:space="preserve">
+    <value>全体をテスト実行(&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMEdit_Text" xml:space="preserve">
+    <value>編集(&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMUndo_Text" xml:space="preserve">
+    <value>元に戻す(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMRedo_Text" xml:space="preserve">
+    <value>やり直し(&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMCut_Text" xml:space="preserve">
+    <value>切り取り(&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMCopy_Text" xml:space="preserve">
+    <value>コピー(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMPaste_Text" xml:space="preserve">
+    <value>貼り付け(&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMTestRun_Text" xml:space="preserve">
+    <value>テスト実行(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMAllTestrun_Text" xml:space="preserve">
+    <value>全体をテスト実行(&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMStage_Text" xml:space="preserve">
+    <value>ステージ(&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage1_Text" xml:space="preserve">
+    <value>ステージ&amp;1</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage2_Text" xml:space="preserve">
+    <value>ステージ&amp;2</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage3_Text" xml:space="preserve">
+    <value>ステージ&amp;3</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage4_Text" xml:space="preserve">
+    <value>ステージ&amp;4</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditMap_Text" xml:space="preserve">
+    <value>地図画面(&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSConfig_Text" xml:space="preserve">
+    <value>設定(&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerMenu_Text" xml:space="preserve">
+    <value>レイヤー(&amp;L)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_EditPatternChip_Text" xml:space="preserve">
+    <value>パターンチップレイヤー(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_EditBackground_Text" xml:space="preserve">
+    <value>背景チップレイヤー(&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ViewUnactiveLayer_Text" xml:space="preserve">
+    <value>アクティブでないレイヤーも描画(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TransparentUnactiveLayer_Text" xml:space="preserve">
+    <value>アクティブでないレイヤーを透過(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMTool_Text" xml:space="preserve">
+    <value>ツール(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMZoomIndexes_Text" xml:space="preserve">
+    <value>表示倍率(&amp;Z)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMShowGrid_Text" xml:space="preserve">
+    <value>グリッド(&amp;G)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRedraw_Text" xml:space="preserve">
+    <value>描画の更新(&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCursor_Text" xml:space="preserve">
+    <value>カーソル編集</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMPen_Text" xml:space="preserve">
+    <value>ペン編集</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMLine_Text" xml:space="preserve">
+    <value>線描画編集</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRect_Text" xml:space="preserve">
+    <value>四角塗り潰し編集</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMFill_Text" xml:space="preserve">
+    <value>塗り潰し編集</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MExEdit_Text" xml:space="preserve">
+    <value>拡張編集(&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MStageRev_Text" xml:space="preserve">
+    <value>ステージの左右反転(&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowOverView_Text" xml:space="preserve">
+    <value>オーバービュー(&amp;O)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMView_Text" xml:space="preserve">
+    <value>表示(&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMReload_Text" xml:space="preserve">
+    <value>テストプレイの再実行(&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMBrowser_Text" xml:space="preserve">
+    <value>既定のブラウザで実行</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMTestEnd_Text" xml:space="preserve">
+    <value>エディタに戻る</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MConfiguration_Text" xml:space="preserve">
+    <value>設定(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MProjectConfig_Text" xml:space="preserve">
+    <value>プロジェクト設定(&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSysConfig_Text" xml:space="preserve">
+    <value>エディタの設定(&amp;E)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MResetProjRuntime_Text" xml:space="preserve">
+    <value>現在のプロジェクトのランタイムを再設定(&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MReloadImage_Text" xml:space="preserve">
+    <value>チップ画像のリロード(&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MHelp_Text" xml:space="preserve">
+    <value>ヘルプ(&amp;H)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_InstalledRuntime_Text" xml:space="preserve">
+    <value>ランタイムマネージャ(&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MUpdateApp_Text" xml:space="preserve">
+    <value>最新版へアップデート(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MVersion_Text" xml:space="preserve">
+    <value>バージョン情報(&amp;A)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTNew_Text" xml:space="preserve">
+    <value>新規作成</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOpen_Text" xml:space="preserve">
+    <value>プロジェクトを開く</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTSave_Text" xml:space="preserve">
+    <value>上書き保存</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTImgOut_Text" xml:space="preserve">
+    <value>ステージ全体の画像を保存</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOutput_Text" xml:space="preserve">
+    <value>HTML書き出し</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOutputJSON_Text" xml:space="preserve">
+    <value>JSON書き出し</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTEditConfig_Text" xml:space="preserve">
+    <value>エディタの設定</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTVersion_Text" xml:space="preserve">
+    <value>バージョン情報</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem9_Text" xml:space="preserve">
+    <value>パターンチップレイヤー(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem10_Text" xml:space="preserve">
+    <value>背景チップレイヤー(&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem11_Text" xml:space="preserve">
+    <value>パターンチップレイヤー(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem12_Text" xml:space="preserve">
+    <value>背景チップレイヤー(&amp;B)</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_サムネイル" xml:space="preserve">
+    <value>サムネイル</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_テキスト" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_チップ" xml:space="preserve">
+    <value>チップ</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_クラシック" xml:space="preserve">
+    <value>クラシック</value>
+  </data>
+  <data name="DesignerText_MainWindow_LayerCount0_Text" xml:space="preserve">
+    <value>レイヤー 1</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerSelector_Text" xml:space="preserve">
+    <value>背景チップレイヤー</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerMenuSelector_Text" xml:space="preserve">
+    <value>背景チップレイヤー</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowOverView_ShortcutKeyDisplayString" xml:space="preserve">
+    <value>(Space:クイックビュー)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_ToolTipTitle" xml:space="preserve">
+    <value>プロジェクト作成のヘルプ</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_Light" xml:space="preserve">
+    <value>ライトモード</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_System" xml:space="preserve">
+    <value>システム設定に従う</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_Dark" xml:space="preserve">
+    <value>ダークモード</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_Side" xml:space="preserve">
+    <value>Side オリジナル</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_MasaoTool" xml:space="preserve">
+    <value>Masao Tool ++風</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_MasaoStyle" xml:space="preserve">
+    <value>正男ツール風</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_NoSelection" xml:space="preserve">
+    <value>選択表示なし(正男スタジオ風)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_Text" xml:space="preserve">
+    <value>文字で合わせる</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_TilePosition" xml:space="preserve">
+    <value>マップチップの位置で合わせる</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_DefinitionOrder" xml:space="preserve">
+    <value>定義リストの順番で合わせる</value>
+  </data>
+  <data name="DesignerText_side_OverViewWindow_Form_Text" xml:space="preserve">
+    <value>オーバービュー</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Cancel_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage1_Text" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_WrapPropText_Text" xml:space="preserve">
+    <value>長いプロパティ名を改行する(&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeLabel_Text" xml:space="preserve">
+    <value>ダークモードの設定[Sideの再起動が必要]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_OutPutInititalSourceCode_Text" xml:space="preserve">
+    <value>初期値のパラメータを出力する(2.8ではチェックの有無に関わらず出力)(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UsePropTextDialog_Text" xml:space="preserve">
+    <value>プロパティエディタの複数行テキスト項目はダイアログを用いて編集する(&amp;D)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_IntegrateEditorId_Text" xml:space="preserve">
+    <value>出力ファイルにエディタ識別コードを埋め込む(&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_Text" xml:space="preserve">
+    <value>起動時に更新をチェックする(&amp;A) [Microsoft Store版では無効]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_Text_2" xml:space="preserve">
+    <value>起動時に更新をチェックする(&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ReversePosition_Text" xml:space="preserve">
+    <value>エディタとチップリスト/プロパティエディタの配置を左右逆にする(&amp;R)[Sideの再起動が必要]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_OFELabel_Text" xml:space="preserve">
+    <value>出力ファイルのエンコード</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage2_Text" xml:space="preserve">
+    <value>グラフィカルデザイナ</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_WheelHorz_Text" xml:space="preserve">
+    <value>ホイールスクロールで横移動する(&amp;W)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_StartWithCL_Text" xml:space="preserve">
+    <value>クラシックチップリスト状態で起動する(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_groupBox1_Text" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ReuseDraw_Text" xml:space="preserve">
+    <value>描画を再利用する(&amp;R)[描画処理が高速化することがあります](テスト版につき正常動作しないことがあります)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ChipSkip_Text" xml:space="preserve">
+    <value>チップ定義最初のチップの描画を省略する(&amp;S)[速度が向上する事もあります]&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_BufferingDraw_Text" xml:space="preserve">
+    <value>ペンツール以外の描画をバッファリングする(&amp;B)[案内描画が目に見えて速くなりますが、他の速度が落ちます]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label3_Text" xml:space="preserve">
+    <value>クラシックチップリストの選択表示</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAlpha_Text" xml:space="preserve">
+    <value>線や四角描画の表示を半透過する(&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ExDraw_Text" xml:space="preserve">
+    <value>拡張描画する(&amp;X)[非常におすすめ]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_RCContextMenu_Text" xml:space="preserve">
+    <value>右クリック時にメニューを表示する(&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_CursorPageScroll_Text" xml:space="preserve">
+    <value>カーソルスクロールをページ単位にする(&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseClassicCLInterp_Text" xml:space="preserve">
+    <value>クラシックチップリストのチップを補完描画する(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseZoomInterp_Text" xml:space="preserve">
+    <value>拡大/縮小描画時、補完描画する(&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage3_Text" xml:space="preserve">
+    <value>テスト実行</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseQTRun_Text" xml:space="preserve">
+    <value>マップを中クリックした時にそこからテスト実行する(&amp;Q)[チップ定義の2番目が正男である必要があります]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UnuseIntegBrow_Text" xml:space="preserve">
+    <value>内蔵ブラウザを利用しない(外部ブラウザ利用)時の設定</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_KillExternalBrow_Text" xml:space="preserve">
+    <value>外部ブラウザ実行時、フォーカスがSideに戻ったら実行したブラウザを自動終了する(&amp;K)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_BPLabel_Text" xml:space="preserve">
+    <value>ブラウザのパス(空白で関連付けられたブラウザ)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseIntegBrow_Text" xml:space="preserve">
+    <value>内蔵ブラウザを使う(&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_TFNLabel_Text" xml:space="preserve">
+    <value>テンポラリファイル名(拡張子は除く)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Regist_Text" xml:space="preserve">
+    <value>関連付け</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label2_Text" xml:space="preserve">
+    <value>Vista環境ではUACによる昇格が必要になる場合があります。&#xD;&#xA;また、ボタンが押せない場合は必要な権限が無い恐れがあります。&#xD;&#xA;PowerUser権限以上で実行してください。&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UnregistProjFile_Text" xml:space="preserve">
+    <value>関連付けを解除する</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_RegistProjFile_Text" xml:space="preserve">
+    <value>関連付けする</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label1_Text" xml:space="preserve">
+    <value>Microsoft Store版では、ファイルの関連付けはアプリのインストール時に自動的に行われます。</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label1_Text_2" xml:space="preserve">
+    <value>Side プロジェクトファイルやランタイムファイルに対しての関連付けが行えます。&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Form_Text" xml:space="preserve">
+    <value>Side 設定</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_ToolTip" xml:space="preserve">
+    <value>Microsoft Store版では自動更新機能は無効です。&#xD;&#xA;Microsoft Storeから更新を受け取ります。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label1_Text" xml:space="preserve">
+    <value>解析に使うランタイム</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_groupBox1_Text" xml:space="preserve">
+    <value>解析オプション</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_SeekHeaderFooter_Text" xml:space="preserve">
+    <value>ヘッダとフッタも解析[appletタグ使用時のみ有効](&amp;H)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_PNLabel_Text" xml:space="preserve">
+    <value>プロジェクト名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_RDLabel_Text" xml:space="preserve">
+    <value>ルートディレクトリ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_button2_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label3_Text" xml:space="preserve">
+    <value>解析対象ファイル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label2_Text" xml:space="preserve">
+    <value>正しいランタイムでないと、プロジェクトの作成に失敗したり、&#xD;&#xA;プロジェクトが開けなくなったりします。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_Form_Text" xml:space="preserve">
+    <value>HTMLからプロジェクトを作成</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_groupBox2_Text" xml:space="preserve">
+    <value>画像設定(空白でデフォルトの画像を利用します)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LPLabel_Text" xml:space="preserve">
+    <value>レイヤーチップ画像</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_label1_Text" xml:space="preserve">
+    <value>※指定された画像はプロジェクトフォルダへコピーされます。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_GOLabel_Text" xml:space="preserve">
+    <value>ゲームオーバー画像</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_EILabel_Text" xml:space="preserve">
+    <value>エンディング画像</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_TILabel_Text" xml:space="preserve">
+    <value>タイトル画像</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_MCLabel_Text" xml:space="preserve">
+    <value>パターン画像</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RSLabel_Text" xml:space="preserve">
+    <value>ランタイムセット</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_PNLabel_Text" xml:space="preserve">
+    <value>プロジェクト名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RDLabel_Text" xml:space="preserve">
+    <value>ルートディレクトリ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Cancel_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_label2_Text" xml:space="preserve">
+    <value>ステージ数(後から変更可能)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LayerUnsupNotice_Text" xml:space="preserve">
+    <value>ランタイムがレイヤー編集に対応していません</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Use3rdMapData_Text" xml:space="preserve">
+    <value>第3版マップデータを有効にする(後から変更可能)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Form_Text" xml:space="preserve">
+    <value>新しいプロジェクト</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LayerPattern_ToolTip" xml:space="preserve">
+    <value>パターン画像として使うgifファイルまたはpngファイルを指定してください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_GameoverImage_ToolTip" xml:space="preserve">
+    <value>ゲームオーバー時に表示する画像として使うgif画像またはpng画像を指定してください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_EndingImage_ToolTip" xml:space="preserve">
+    <value>クリア後に表示する画像として使うgif画像またはpng画像を指定してください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_TitleImage_ToolTip" xml:space="preserve">
+    <value>タイトル画像として使うgif画像またはpng画像を指定してください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_MapChip_ToolTip" xml:space="preserve">
+    <value>パターン画像として使うgifファイルまたはpngファイルを指定してください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RuntimeSet_ToolTip" xml:space="preserve">
+    <value>利用する正男のランタイム定義を指定します。&#xD;&#xA;インストールディレクトリ以下のruntimeフォルダから読み込んでいます。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_ProjectName_ToolTip" xml:space="preserve">
+    <value>プロジェクト名を指定します。&#xD;&#xA;ここに入力された名前でフォルダとプロジェクトを作ります。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RootDir_ToolTip" xml:space="preserve">
+    <value>プロジェクトフォルダをこのフォルダの直下に作成します。&#xD;&#xA;指定したフォルダはプロジェクトフォルダのルートフォルダとなります。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_StageNum_ToolTip" xml:space="preserve">
+    <value>ステージ数を1-4の範囲内で指定できます。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Use3rdMapData_ToolTip" xml:space="preserve">
+    <value>第3版マップデータを最初から有効化します。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_label1_Text" xml:space="preserve">
+    <value>チェックされたファイルをファイルの出力先にコピーします。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_Cancel_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllCheck_Text" xml:space="preserve">
+    <value>すべてチェック</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllUncheck_Text" xml:space="preserve">
+    <value>解除</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllWiseCheck_Text" xml:space="preserve">
+    <value>必要無いと思われるファイルを除いてすべてチェック</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_Form_Text" xml:space="preserve">
+    <value>出力の確認</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Cancel_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_A_Text" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_UseWorldmap_Text" xml:space="preserve">
+    <value>マップを利用してステージ選択する(&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Use3rdMapData_Text" xml:space="preserve">
+    <value>第3版マップデータを有効にする(FX版のみ。有効時にステージフォーマットの設定が無効化されます。)(&amp;L)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label18_Text" xml:space="preserve">
+    <value>ステージ1のマップサイズ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label19_Text" xml:space="preserve">
+    <value>ステージ2のマップサイズ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label20_Text" xml:space="preserve">
+    <value>ステージ3のマップサイズ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label21_Text" xml:space="preserve">
+    <value>ステージ4のマップサイズ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label17_Text" xml:space="preserve">
+    <value>相対パス、空白可</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label15_Text" xml:space="preserve">
+    <value>ステージ数</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label8_Text" xml:space="preserve">
+    <value>プロジェクト名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label2_Text" xml:space="preserve">
+    <value>出力拡張子</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label1_Text" xml:space="preserve">
+    <value>出力ディレクトリ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Fom_Text" xml:space="preserve">
+    <value>フォーマット</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label16_Text" xml:space="preserve">
+    <value>{0}に横分割データ、{1}に行数、{2}にマップ本体データが代入されます</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label14_Text" xml:space="preserve">
+    <value>レイヤー4</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label13_Text" xml:space="preserve">
+    <value>レイヤー3</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label12_Text" xml:space="preserve">
+    <value>レイヤー2</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label11_Text" xml:space="preserve">
+    <value>地図</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label10_Text" xml:space="preserve">
+    <value>ステージ4</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label7_Text" xml:space="preserve">
+    <value>ステージ3</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label6_Text" xml:space="preserve">
+    <value>ステージ2</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label5_Text" xml:space="preserve">
+    <value>レイヤー</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label4_Text" xml:space="preserve">
+    <value>ステージ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label3_Text" xml:space="preserve">
+    <value>{0}に行数、{1}にマップ本体データが代入されます</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OH_Text" xml:space="preserve">
+    <value>出力ヘッダ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextUndo_Text" xml:space="preserve">
+    <value>元に戻す(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextCut_Text" xml:space="preserve">
+    <value>切り取り(&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextCopy_Text" xml:space="preserve">
+    <value>コピー(&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextPaste_Text" xml:space="preserve">
+    <value>貼り付け(&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OM_Text" xml:space="preserve">
+    <value>出力中間</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OF_Text" xml:space="preserve">
+    <value>出力フッタ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OutputReplace_Text" xml:space="preserve">
+    <value>出力リプレース</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_ReplName_HeaderText" xml:space="preserve">
+    <value>項目名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_ReplValue_HeaderText" xml:space="preserve">
+    <value>置き換え値</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label9_Text" xml:space="preserve">
+    <value>出力ヘッダや出力フッタの&lt;?項目名&gt;が、ここで設定した置き換え値に置き換えられます。&#xD;&#xA;最後の行を編集する事で項目を追加、Deleteキーで現在の行を削除することができます。&#xD;&#xA;項目名が空白の行は無視されます。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_dataGridViewTextBoxColumn1_HeaderText" xml:space="preserve">
+    <value>項目名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_dataGridViewTextBoxColumn2_HeaderText" xml:space="preserve">
+    <value>置き換え値</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Form_Text" xml:space="preserve">
+    <value>プロジェクト設定</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectLoading_WaiterText_Text" xml:space="preserve">
+    <value>プロジェクトを読み込んでいます...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectLoading_Form_Text" xml:space="preserve">
+    <value>お待ちください...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_label1_Text" xml:space="preserve">
+    <value>新しく作成するプロジェクトの名前を指定してください。&#xD;&#xA;このプロジェクトファイルは、継承元プロジェクトのフォルダ内に作成されます。&#xD;&#xA;また、画像などは継承元プロジェクトと同一のものを用います。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_CancelBtn_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_Form_Text" xml:space="preserve">
+    <value>プロジェクトの継承</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_PropertyTextInputDialog_button2_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_PropertyTextInputDialog_Form_Text" xml:space="preserve">
+    <value>プロパティ テキストの入力</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_label1_Text" xml:space="preserve">
+    <value>変更後、移行できない設定値は初期状態へ戻ります。&#xD;&#xA;移行元にあったファイルは上書きされることがあります。&#xD;&#xA;レイヤー未使用から使用へ移行する場合、画像の設定が必要です。&#xD;&#xA;また、完全にデータを移行できないことがあります。ご注意ください。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_RTN_Text" xml:space="preserve">
+    <value>ランタイム名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Author_Text" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ELayer_Text" xml:space="preserve">
+    <value>レイヤー</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Cancel_Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_groupBox1_Text" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_label2_Text" xml:space="preserve">
+    <value>最新版のランタイム定義への差し替えや、別のランタイム定義への切り替えができます。</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_groupBox2_Text" xml:space="preserve">
+    <value>ステージデータ移行モード</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_NoTouch_Text" xml:space="preserve">
+    <value>手を加えない(&amp;N)[!危険]</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_PutNullChip_Text" xml:space="preserve">
+    <value>適合しなかったら空白(新チップ定義の1番目)で埋める(&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipDefinitionValidation_Text" xml:space="preserve">
+    <value>チップ定義照合(&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Form_Text" xml:space="preserve">
+    <value>ランタイムの再セット</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_RuntimeName_Text" xml:space="preserve">
+    <value>ランタイム名</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Author_Text" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Archive_Text" xml:space="preserve">
+    <value>実行アーカイブ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Layer_Text" xml:space="preserve">
+    <value>レイヤー</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Version_Text" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_button1_Text" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_NetworkUpdate_Text" xml:space="preserve">
+    <value>ネットワーク アップデート(&amp;N)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_NewRuntimeInstall_Text" xml:space="preserve">
+    <value>新しいランタイムのインストール(&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Uninstall_Text" xml:space="preserve">
+    <value>アンインストール(&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Form_Text" xml:space="preserve">
+    <value>ランタイム マネージャ</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_WebUpdate_StateLabel_Text" xml:space="preserve">
+    <value>準備中...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_WebUpdate_Form_Text" xml:space="preserve">
+    <value>Sideの更新</value>
+  </data>
+</root>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ConfigCategoryAll" xml:space="preserve"><value>All</value></data>
+  <data name="CustomPartsLeafTiming" xml:space="preserve"><value>Leaf throw timing</value></data>
+  <data name="NumericCellRequired" xml:space="preserve"><value>Specify a DataGridViewNumericUpdownCell object.</value></data>
+  <data name="ConfigTextNewlineTooltip" xml:space="preserve"><value>Press Shift+Enter to insert a line break.</value></data>
+  <data name="FileCopyConfirmMessage" xml:space="preserve"><value>This file is outside the project folder.{0}It will be copied into the project folder.{0}Any file with the same name will be overwritten.{0}Continue?</value></data>
+  <data name="FileAddTitle" xml:space="preserve"><value>Add File</value></data>
+  <data name="FileCopyFailedMessage" xml:space="preserve"><value>The file could not be copied.{0}Please choose a different destination.</value></data>
+  <data name="FileCopyFailedTitle" xml:space="preserve"><value>Copy Failed</value></data>
+  <data name="FileOverwriteDeniedMessage" xml:space="preserve"><value>The file cannot be overwritten.{0}Delete the existing file or choose a different file.</value></data>
+  <data name="SelectionErrorTitle" xml:space="preserve"><value>Selection Error</value></data>
+  <data name="ProjectDirectoryOnlyMessage" xml:space="preserve"><value>Save the file inside the project folder.</value></data>
+  <data name="FileReadFailedMessage" xml:space="preserve"><value>Failed to load the file.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="InvalidConfigValueMessage" xml:space="preserve"><value>The setting value is invalid.</value></data>
+  <data name="InvalidConfigValueTitle" xml:space="preserve"><value>Invalid Setting</value></data>
+  <data name="TooManyRowsMessage" xml:space="preserve"><value>The maximum number of rows has been exceeded.{0}Excess rows will be removed.</value></data>
+  <data name="TooManyRowsTitle" xml:space="preserve"><value>Too Many Rows</value></data>
+  <data name="ConfigItemNameHeader" xml:space="preserve"><value>Setting</value></data>
+  <data name="ConfigValueHeader" xml:space="preserve"><value>Value</value></data>
+  <data name="AudioPlay" xml:space="preserve"><value>Play Audio</value></data>
+  <data name="AudioStop" xml:space="preserve"><value>Stop Audio</value></data>
+  <data name="FileDialogSaveFile" xml:space="preserve"><value>Save File</value></data>
+  <data name="FileDialogImageFiles" xml:space="preserve"><value>Image files </value></data>
+  <data name="FileDialogAudioFiles" xml:space="preserve"><value>Audio files </value></data>
+  <data name="FileDialogAllFiles" xml:space="preserve"><value>All files</value></data>
+  <data name="CustomPartsAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="CustomPartsDuplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="CustomPartsDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="CustomPartsDeleteLeafTiming" xml:space="preserve"><value>Delete Leaf Throw Timing</value></data>
+  <data name="CustomPartsSoundEffectHeader" xml:space="preserve"><value>Sound Effect</value></data>
+  <data name="CustomPartsNameLabel" xml:space="preserve"><value>Custom Part Name</value></data>
+  <data name="CustomPartsBaseLabel" xml:space="preserve"><value>Base</value></data>
+  <data name="CustomPartsWalkSpeed" xml:space="preserve"><value>Walking Speed</value></data>
+  <data name="CustomPartsFallSpeed" xml:space="preserve"><value>Falling Speed</value></data>
+  <data name="CustomPartsInitialJumpVelocity" xml:space="preserve"><value>Initial Jump Velocity</value></data>
+  <data name="CustomPartsDetectionRange" xml:space="preserve"><value>Detection Range</value></data>
+  <data name="CustomPartsActionInterval" xml:space="preserve"><value>Action Interval</value></data>
+  <data name="CustomPartsActionCycle" xml:space="preserve"><value>Action Cycle</value></data>
+  <data name="CustomPartsFlightSpeed" xml:space="preserve"><value>Flight Speed</value></data>
+  <data name="CustomPartsTurnaroundAcceleration" xml:space="preserve"><value>Turnaround Acceleration</value></data>
+  <data name="CustomPartsMovementSpeed" xml:space="preserve"><value>Movement Speed</value></data>
+  <data name="CustomPartsHorizontalMovementSpeed" xml:space="preserve"><value>Horizontal Movement Speed</value></data>
+  <data name="CustomPartsDistance" xml:space="preserve"><value>Movement Distance</value></data>
+  <data name="CustomPartsAttackSpeed" xml:space="preserve"><value>Attack Speed</value></data>
+  <data name="CustomPartsReturnSpeed" xml:space="preserve"><value>Return Speed</value></data>
+  <data name="CustomPartsHorizontalSpeed" xml:space="preserve"><value>Horizontal Speed</value></data>
+  <data name="CustomPartsVerticalSpeed" xml:space="preserve"><value>Vertical Speed</value></data>
+  <data name="CustomPartsAngularVelocity" xml:space="preserve"><value>Angular Velocity</value></data>
+  <data name="CustomPartsRotationRadius" xml:space="preserve"><value>Rotation Radius</value></data>
+  <data name="CustomPartsInitialFallVelocity" xml:space="preserve"><value>Initial Falling Velocity</value></data>
+  <data name="LayerStageSelector" xml:space="preserve"><value>Stage {0} Layer Settings</value></data>
+  <data name="LayerBackgroundChipFilename" xml:space="preserve"><value>Background Layer {0} Filename</value></data>
+  <data name="LayerCharacterPatternFilename" xml:space="preserve"><value>Character Pattern Filename</value></data>
+  <data name="LayerAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="LayerDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="LayerDuplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="LayerHeader" xml:space="preserve"><value>Layer</value></data>
+  <data name="LayerImageFileHeader" xml:space="preserve"><value>Image File</value></data>
+  <data name="LayerUseDefaultImageHeader" xml:space="preserve"><value>Use Default Image</value></data>
+  <data name="LayerAddMenu" xml:space="preserve"><value>Add Layer</value></data>
+  <data name="LayerDeleteMenu" xml:space="preserve"><value>Delete Layer</value></data>
+  <data name="LayerDuplicateMenu" xml:space="preserve"><value>Duplicate Layer</value></data>
+  <data name="LayerMoveUpMenu" xml:space="preserve"><value>Move Up</value></data>
+  <data name="LayerMoveDownMenu" xml:space="preserve"><value>Move Down</value></data>
+</root>

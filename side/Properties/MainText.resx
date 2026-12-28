@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ApplyingParameters" xml:space="preserve"><value>パラメータを反映しています...</value></data>
+  <data name="Done" xml:space="preserve"><value>完了</value></data>
+  <data name="DoneTime" xml:space="preserve"><value>完了({0}ms)</value></data>
+  <data name="UpdateStore" xml:space="preserve"><value>最新版へアップデート(&amp;U) [Microsoft Store版では無効]</value></data>
+  <data name="LoadError" xml:space="preserve"><value>ロードエラー</value></data>
+  <data name="OneStartupFile" xml:space="preserve"><value>起動時に指定できるファイルは一つだけです。</value></data>
+  <data name="InvalidStartupFile" xml:space="preserve"><value>指定されたファイルが存在しないか、不正なパスです。&#xD;&#xA;{0}</value></data>
+  <data name="NotProjectFile" xml:space="preserve"><value>指定されたファイルはプロジェクトファイルではありません。</value></data>
+  <data name="GraphicTitle" xml:space="preserve"><value> [グラフィカルデザイナ] - </value></data>
+  <data name="TextTitle" xml:space="preserve"><value> [テキストエディタ] - </value></data>
+  <data name="TestTitle" xml:space="preserve"><value> [テスト実行] - </value></data>
+  <data name="LayerNumber" xml:space="preserve"><value>レイヤー {0}</value></data>
+  <data name="OriginalBoss" xml:space="preserve"><value>オリジナルボス</value></data>
+  <data name="ConversionError" xml:space="preserve"><value>コンバート失敗</value></data>
+  <data name="InvalidTextContinue" xml:space="preserve"><value>ステージのテキストが規定の形式を満たしていないため、デザイナでの編集やテスト実行はできません。&#xD;&#xA;編集を続行すると、テキストでの編集結果は失われます。&#xD;&#xA;続行してもよろしいですか？</value></data>
+  <data name="InvalidTextLayer" xml:space="preserve"><value>ステージのテキストが規定の形式を満たしていないため、テキストを反映できません。&#xD;&#xA;レイヤーを切り替えると、編集結果は失われます。&#xD;&#xA;続行してもよろしいですか？</value></data>
+  <data name="Drawing" xml:space="preserve"><value>描画中...</value></data>
+  <data name="InvalidClipboard" xml:space="preserve"><value>クリップテキストが不正です</value></data>
+  <data name="BrowserExitFailure" xml:space="preserve"><value>ブラウザプロセスを終了できませんでした。&#xD;&#xA;ブラウザを終了する設定をオフにします。</value></data>
+  <data name="ExitFailure" xml:space="preserve"><value>終了失敗</value></data>
+  <data name="UnsavedContinue" xml:space="preserve"><value>データが保存されていません。&#xD;&#xA;保存していないデータは失われます。&#xD;&#xA;続行してよろしいですか？</value></data>
+  <data name="ConfirmSave" xml:space="preserve"><value>保存の確認</value></data>
+  <data name="ProjectFilter" xml:space="preserve"><value>{0} プロジェクト (*{1})|*{1}|全てのファイル|*.*</value></data>
+  <data name="ProjectOnlyFilter" xml:space="preserve"><value>{0} プロジェクト (*{1})|*{1}</value></data>
+  <data name="Saved" xml:space="preserve"><value>保存しました</value></data>
+  <data name="CopyFiles" xml:space="preserve"><value>ファイルのコピー</value></data>
+  <data name="CopyFilesPrompt" xml:space="preserve"><value>保存先のディレクトリに元のディレクトリのファイルをコピーしますか？&#xD;&#xA;移動しないとテスト実行に失敗したり、編集に失敗したりする恐れがあります。</value></data>
+  <data name="OverwritePrompt" xml:space="preserve"><value>{0}&#xD;&#xA;はすでに存在しています。&#xD;&#xA;上書きしてもよろしいですか？</value></data>
+  <data name="OverwriteWarning" xml:space="preserve"><value>上書きの警告</value></data>
+  <data name="OutputFilter" xml:space="preserve"><value>出力ファイル(*.{0})|*{0}</value></data>
+  <data name="OutputComplete" xml:space="preserve"><value>出力しました。</value></data>
+  <data name="Confirmation" xml:space="preserve"><value>確認</value></data>
+  <data name="JsonFilter" xml:space="preserve"><value>JSONファイル(*.json)|*.json|全てのファイル(*.*)|*.*</value></data>
+  <data name="UnsavedExit" xml:space="preserve"><value>編集データが保存されていません。&#xD;&#xA;終了してもよろしいですか？</value></data>
+  <data name="ExitTitle" xml:space="preserve"><value>{0}の終了</value></data>
+  <data name="SwitchingDrawMode" xml:space="preserve"><value>描画モードを切り替えています...</value></data>
+  <data name="SwitchingStage" xml:space="preserve"><value>ステージを切り替えています...</value></data>
+  <data name="UpdatingDisplay" xml:space="preserve"><value>描画を更新しています...</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>更新失敗</value></data>
+  <data name="ManualUpdate" xml:space="preserve"><value>アップデートの実行ができませんでした。&#xD;&#xA;手動更新してください。</value></data>
+  <data name="ImageFilter" xml:space="preserve"><value>PNG画像(*.png)|*.png|GIF画像(*.gif)|*.gif|JPEG画像(*.jpg)|*.jpg|ビットマップ(*.bmp)|*.bmp</value></data>
+  <data name="Untitled" xml:space="preserve"><value>無題</value></data>
+  <data name="IncludeExtended" xml:space="preserve"><value>拡張描画画像も一緒に書き込みますか？</value></data>
+  <data name="ExtendedTitle" xml:space="preserve"><value>拡張描画の選択</value></data>
+  <data name="SavedPeriod" xml:space="preserve"><value>保存しました。</value></data>
+  <data name="SaveStageImage" xml:space="preserve"><value>ステージ画像の保存</value></data>
+  <data name="DocumentFilter" xml:space="preserve"><value>HTML/XML/JS/JSON ドキュメント(*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|全てのファイル|*.*</value></data>
+  <data name="FlippingStage" xml:space="preserve"><value>ステージ反転処理中...</value></data>
+  <data name="Updating" xml:space="preserve"><value>更新しています...</value></data>
+</root>

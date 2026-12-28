@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>更新を確認しています...</value>
+  </data>
+  <data name="UpdateCheckingVersion" xml:space="preserve">
+    <value>更新をチェックしています...</value>
+  </data>
+  <data name="LatestVersionInUse" xml:space="preserve">
+    <value>最新版を利用しています。更新の必要はありません。</value>
+  </data>
+  <data name="UpdateUnsupported" xml:space="preserve">
+    <value>このバージョンからの更新は、自動アップデートでは対応していません。{0}公式サイトから手動で更新してください。</value>
+  </data>
+  <data name="VersionAvailablePrompt" xml:space="preserve">
+    <value>バージョン{0}がリリースされています。{1}ダウンロードしてインストールしてもよろしいですか？</value>
+  </data>
+  <data name="AppUpdateTitle" xml:space="preserve">
+    <value>{0}の更新</value>
+  </data>
+  <data name="DownloadingPackageFirst" xml:space="preserve">
+    <value>パッケージをダウンロードしています...[1/2]</value>
+  </data>
+  <data name="DownloadingPackageSecond" xml:space="preserve">
+    <value>パッケージをダウンロードしています...[2/2]</value>
+  </data>
+  <data name="PreparingUpdate" xml:space="preserve">
+    <value>更新の準備をしています...</value>
+  </data>
+  <data name="StartingUpdate" xml:space="preserve">
+    <value>更新を開始します...</value>
+  </data>
+  <data name="UpdatePackageExtractFailed" xml:space="preserve">
+    <value>更新パッケージを展開できませんでした。</value>
+  </data>
+  <data name="UpdatePreparationSaveFailed" xml:space="preserve">
+    <value>更新準備データを保存できませんでした。</value>
+  </data>
+  <data name="UpdateServerChangedPrompt" xml:space="preserve">
+    <value>アップデート接続先サーバーが変更されています。{0}既定のサーバーを利用しますか？</value>
+  </data>
+  <data name="UpdateServerChangedTitle" xml:space="preserve">
+    <value>更新先の変更の検知</value>
+  </data>
+  <data name="UpdateResultTitle" xml:space="preserve">
+    <value>更新結果</value>
+  </data>
+  <data name="AutoUpdateUnsupportedTitle" xml:space="preserve">
+    <value>自動更新非対応</value>
+  </data>
+  <data name="RuntimeLoading" xml:space="preserve">
+    <value>ランタイムをロードしています...</value>
+  </data>
+  <data name="RuntimeDefinitionErrorTitle" xml:space="preserve">
+    <value>ランタイム定義エラー</value>
+  </data>
+  <data name="RuntimeFolderMissing" xml:space="preserve">
+    <value>ランタイムフォルダが見つかりません。{0}Sideを再インストールしてください。</value>
+  </data>
+  <data name="RequiredFilesMissing" xml:space="preserve">
+    <value>必須ファイルが欠落しています。{0}{1} : {2}</value>
+  </data>
+  <data name="RuntimeFolderForFileMissing" xml:space="preserve">
+    <value>ランタイムフォルダが見つかりません:{0}</value>
+  </data>
+  <data name="RuntimeLoadFailed" xml:space="preserve">
+    <value>読み込めませんでした:{0}{1}{2}</value>
+  </data>
+  <data name="RuntimeManagerTitle" xml:space="preserve">
+    <value>ランタイム マネージャ</value>
+  </data>
+  <data name="NoAvailableRuntime" xml:space="preserve">
+    <value>利用可能なランタイムがありません。</value>
+  </data>
+  <data name="RuntimeLoadErrorTitle" xml:space="preserve">
+    <value>ランタイムロードエラー</value>
+  </data>
+  <data name="RuntimePackageFilter" xml:space="preserve">
+    <value>{0}ランタイムパッケージ(*{1})|*{1}</value>
+  </data>
+  <data name="RuntimeInstallProgress" xml:space="preserve">
+    <value>ランタイムをインストールしています...</value>
+  </data>
+  <data name="RuntimeInstallComplete" xml:space="preserve">
+    <value>ランタイムインストールが完了しました。</value>
+  </data>
+  <data name="InstallSuccessTitle" xml:space="preserve">
+    <value>インストール成功</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>対象が選択されていません。</value>
+  </data>
+  <data name="UpdateErrorTitle" xml:space="preserve">
+    <value>アップデートエラー</value>
+  </data>
+  <data name="UpdateTargetMissing" xml:space="preserve">
+    <value>更新先が記述されていません。</value>
+  </data>
+  <data name="UpdateConfirmationPrompt" xml:space="preserve">
+    <value>{0}の更新を確認しますか？</value>
+  </data>
+  <data name="UpdateConfirmationTitle" xml:space="preserve">
+    <value>アップデート確認</value>
+  </data>
+  <data name="ReceivingUpdate" xml:space="preserve">
+    <value>更新を受信しています...</value>
+  </data>
+  <data name="LatestRuntime" xml:space="preserve">
+    <value>最新のランタイムです。更新の必要はありません。</value>
+  </data>
+  <data name="RuntimeUpdateNotSupported" xml:space="preserve">
+    <value>最新のランタイムはこのバージョンの{0}には対応していません。{1}最新版へ更新してください。</value>
+  </data>
+  <data name="NewRuntimeAvailable" xml:space="preserve">
+    <value>新しいランタイムがリリースされています。{0}{1} -&gt; {2}{0}更新しますか？</value>
+  </data>
+  <data name="UpdateConfirmTitle" xml:space="preserve">
+    <value>更新の確認</value>
+  </data>
+  <data name="DownloadingRuntime" xml:space="preserve">
+    <value>ランタイムをダウンロードしています...</value>
+  </data>
+  <data name="UninstallErrorTitle" xml:space="preserve">
+    <value>アンインストールエラー</value>
+  </data>
+  <data name="UninstallPrompt" xml:space="preserve">
+    <value>{0} をアンインストールします。{1}本当によろしいですか？</value>
+  </data>
+  <data name="UninstallWarningTitle" xml:space="preserve">
+    <value>アンインストールの警告</value>
+  </data>
+  <data name="UninstallComplete" xml:space="preserve">
+    <value>アンインストールしました。</value>
+  </data>
+  <data name="UninstallCompleteTitle" xml:space="preserve">
+    <value>アンインストール完了</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>ロード中...</value>
+  </data>
+  <data name="RuntimeNotSelected" xml:space="preserve">
+    <value>ランタイムが選択されていません。</value>
+  </data>
+  <data name="SelectionErrorTitle" xml:space="preserve">
+    <value>選択エラー</value>
+  </data>
+  <data name="LayerMigrationInfo" xml:space="preserve">
+    <value>レイヤー未使用プロジェクトからレイヤー使用プロジェクトへ移行します。{0}レイヤー画像を指定してください。</value>
+  </data>
+  <data name="LayerMigrationTitle" xml:space="preserve">
+    <value>レイヤープロジェクトへの移行</value>
+  </data>
+  <data name="LayerImageFilter" xml:space="preserve">
+    <value>gif画像 (*.gif)|*.gif|png画像 (*.png)|*.png|全てのファイル (*.*)|*.*</value>
+  </data>
+  <data name="MigrationStartPrompt" xml:space="preserve">
+    <value>移行を開始します。この操作は取り消せません。{0}よろしいですか？</value>
+  </data>
+  <data name="OperationConfirmTitle" xml:space="preserve">
+    <value>操作の確認</value>
+  </data>
+  <data name="MigratingProject" xml:space="preserve">
+    <value>プロジェクトを移行しています...</value>
+  </data>
+  <data name="DataMigrationWarning" xml:space="preserve">
+    <value>データを移行しないと、編集できなくなったり、破損したりする恐れがあります。{0}データを完全を失ってしまう事もあるかもしれません。{0}本当にいいんですか？</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="MigrationFailed" xml:space="preserve">
+    <value>移行に失敗しました。{0}移行先の設定が読み込めませんでした。</value>
+  </data>
+  <data name="MigrationFailedTitle" xml:space="preserve">
+    <value>移行失敗</value>
+  </data>
+  <data name="MigratingSettings" xml:space="preserve">
+    <value>設定を移行しています...</value>
+  </data>
+  <data name="MigratingSettingsProgress" xml:space="preserve">
+    <value>設定を移行しています...({0}/{1})</value>
+  </data>
+  <data name="CopyingStages" xml:space="preserve">
+    <value>ステージをコピーしています...</value>
+  </data>
+  <data name="MigratingOtherData" xml:space="preserve">
+    <value>その他のデータを移行しています...</value>
+  </data>
+  <data name="CopyingRuntimeFiles" xml:space="preserve">
+    <value>新ランタイムのファイルをコピーしています...</value>
+  </data>
+  <data name="OverwriteExistingPrompt" xml:space="preserve">
+    <value>{0}{1}はすでに存在しています。{1}上書きしますか？</value>
+  </data>
+  <data name="FileCopyFailed" xml:space="preserve">
+    <value>ファイルのコピーに失敗しました。{0}{1}</value>
+  </data>
+  <data name="CopyFailedTitle" xml:space="preserve">
+    <value>コピー失敗</value>
+  </data>
+  <data name="ApplyingData" xml:space="preserve">
+    <value>データを反映しています...</value>
+  </data>
+  <data name="RestartingEditor" xml:space="preserve">
+    <value>編集システムを再スタートしています...</value>
+  </data>
+  <data name="MigratingStageProgress" xml:space="preserve">
+    <value>ステージを移行しています...({0}/{1})</value>
+  </data>
+  <data name="MigratingLayerProgress" xml:space="preserve">
+    <value>レイヤーを移行しています...({0}/{1})</value>
+  </data>
+  <data name="MigratingMapProgress" xml:space="preserve">
+    <value>地図画面を移行しています...({0}/{1})</value>
+  </data>
+  <data name="ProjectLoadFailed" xml:space="preserve">
+    <value>プロジェクトをロードできませんでした。{0}アプリケーションを再起動します。</value>
+  </data>
+  <data name="ProjectLoadErrorTitle" xml:space="preserve">
+    <value>プロジェクトロードエラー</value>
+  </data>
+  <data name="LegacyProjectNotice" xml:space="preserve">
+    <value>古いバージョンのプロジェクトファイルが指定されました。{0}プロジェクトファイルのアップグレードを試みます。</value>
+  </data>
+  <data name="LegacyProjectTitle" xml:space="preserve">
+    <value>レガシー プロジェクト ファイルの読み込み</value>
+  </data>
+  <data name="ConvertingProject" xml:space="preserve">
+    <value>プロジェクトをコンバートしています...</value>
+  </data>
+  <data name="LoadingProjectConfig" xml:space="preserve">
+    <value>プロジェクト設定を読み込んでいます...</value>
+  </data>
+  <data name="MissingRuntimeFiles" xml:space="preserve">
+    <value>必須ファイルが欠落しています。{0}{1}</value>
+  </data>
+  <data name="LoadingChipData" xml:space="preserve">
+    <value>チップデータを読み込んでいます...</value>
+  </data>
+  <data name="PreparingImages" xml:space="preserve">
+    <value>画像を準備しています...</value>
+  </data>
+  <data name="InitializingDesigner" xml:space="preserve">
+    <value>グラフィカルデザイナを初期化しています...</value>
+  </data>
+  <data name="CreatingChipList" xml:space="preserve">
+    <value>チップリストを作成しています...</value>
+  </data>
+  <data name="StartingEditing" xml:space="preserve">
+    <value>編集を開始します...</value>
+  </data>
+  <data name="ProjectLoadFailedWithDetails" xml:space="preserve">
+    <value>プロジェクトをロードできませんでした。{0}{1}{0}アプリケーションを再起動します。</value>
+  </data>
+  <data name="OutputInProgress" xml:space="preserve">
+    <value>出力中...</value>
+  </data>
+  <data name="OverwriteFilePrompt" xml:space="preserve">
+    <value>{0}はすでに存在しています。{1}上書きしてもよろしいですか？</value>
+  </data>
+  <data name="OverwriteConfirmTitle" xml:space="preserve">
+    <value>上書きの確認</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>お待ちください...</value>
+  </data>
+  <data name="ProjectRootDirectoryPrompt" xml:space="preserve">
+    <value>プロジェクトのルートディレクトリを選択してください。</value>
+  </data>
+  <data name="ImageFilterGifPngBmp" xml:space="preserve">
+    <value>画像(*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|全てのファイル (*.*)|*.*</value>
+  </data>
+  <data name="ImageFilterCommonFormats" xml:space="preserve">
+    <value>画像(*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|全てのファイル (*.*)|*.*</value>
+  </data>
+  <data name="GeneratingProject" xml:space="preserve">
+    <value>生成中...</value>
+  </data>
+  <data name="ExistingDirectoryWarning" xml:space="preserve">
+    <value>ディレクトリ{0}&quot;{1}&quot;{0}はすでに存在します。{0}中に含まれるファイルは上書きされてしまう事があります。{0}続行しますか？</value>
+  </data>
+  <data name="ProjectCreationWarningTitle" xml:space="preserve">
+    <value>プロジェクト生成警告</value>
+  </data>
+  <data name="ProjectCreationFailed" xml:space="preserve">
+    <value>プロジェクト生成に失敗しました。{0}{1}{0}{2}</value>
+  </data>
+  <data name="ProjectCreationErrorTitle" xml:space="preserve">
+    <value>プロジェクト生成エラー</value>
+  </data>
+  <data name="ProjectGenerationProgress" xml:space="preserve">
+    <value>プロジェクト生成準備中...</value>
+  </data>
+  <data name="HtmlDataPreparation" xml:space="preserve">
+    <value>HTMLデータ取得準備中...</value>
+  </data>
+  <data name="HtmlDataRetrieving" xml:space="preserve">
+    <value>HTMLデータ取得中...</value>
+  </data>
+  <data name="JsDataRetrieving" xml:space="preserve">
+    <value>JSデータ取得中...</value>
+  </data>
+  <data name="ScriptParameterParsing" xml:space="preserve">
+    <value>スクリプト内のパラメータ解析中...</value>
+  </data>
+  <data name="HtmlFileLoadFailed" xml:space="preserve">
+    <value>ファイルをロードできませんでした。</value>
+  </data>
+  <data name="ConversionFailedTitle" xml:space="preserve">
+    <value>コンバート失敗</value>
+  </data>
+  <data name="MapSourceGenerating" xml:space="preserve">
+    <value>マップソース生成中...</value>
+  </data>
+  <data name="CustomPartsParsing" xml:space="preserve">
+    <value>カスタムパーツ解析中...</value>
+  </data>
+  <data name="StageDataConverting" xml:space="preserve">
+    <value>ステージデータ変換中...</value>
+  </data>
+  <data name="StageSizeSetting" xml:space="preserve">
+    <value>ステージサイズ設定中...</value>
+  </data>
+  <data name="MaximumMapSizeWarning" xml:space="preserve">
+    <value>マップサイズがSideで扱える最大値({0}×{1})を超えています。{2}サイズを{0}×{1}に制限します。</value>
+  </data>
+  <data name="StageSourceGenerating" xml:space="preserve">
+    <value>ステージソース生成中[{0}/4]...</value>
+  </data>
+  <data name="LayerSourceGenerating" xml:space="preserve">
+    <value>レイヤーソース生成中[{0}/4]...</value>
+  </data>
+  <data name="ForegroundLayerProcessing" xml:space="preserve">
+    <value>前面レイヤー処理中...</value>
+  </data>
+  <data name="ConvertStageToMap3" xml:space="preserve">
+    <value>ステージデータを第3マップデータ形式に変換中...</value>
+  </data>
+  <data name="ApplyingParameters" xml:space="preserve">
+    <value>パラメータ反映中...</value>
+  </data>
+  <data name="MapDataParseFailed" xml:space="preserve">
+    <value>マップデータの解析に失敗しました。{0}{1}</value>
+  </data>
+  <data name="MapDataParseErrorTitle" xml:space="preserve">
+    <value>マップデータ解析エラー</value>
+  </data>
+  <data name="MapDowngradeWarning" xml:space="preserve">
+    <value>第3版マップデータから第2版マップデータに移行します。{0}移行すると設置済みの変種パーツやカスタムパーツが削除されます。{0}また、背景レイヤーを複数使用していた場合1つ目のみが変換されます。{0}本当に移行してもよろしいですか？</value>
+  </data>
+  <data name="MapMigrationWarningTitle" xml:space="preserve">
+    <value>移行の警告</value>
+  </data>
+  <data name="MapSizeReductionWarning" xml:space="preserve">
+    <value>マップサイズに現在のサイズよりも小さい値が入力されています。{0}変更後のマップサイズより外に設置されたパーツは削除されます。{0}マップサイズを変更してもよろしいですか？</value>
+  </data>
+  <data name="MapSizeWarningTitle" xml:space="preserve">
+    <value>マップサイズ変更の警告</value>
+  </data>
+  <data name="ProjectReadFailedDetails" xml:space="preserve">
+    <value>プロジェクトをロードできませんでした。{0}エラーの詳細: {1}</value>
+  </data>
+  <data name="OverwriteProjectWarning" xml:space="preserve">
+    <value>{0}{1}は同じディレクトリに既に存在しています。{2}上書きするとそのプロジェクトのデータを失ってしまいます。{2}本当に上書きしてもよろしいですか？</value>
+  </data>
+  <data name="ProjectOverwriteWarningTitle" xml:space="preserve">
+    <value>上書きの警告</value>
+  </data>
+  <data name="JsonDataRetrieving" xml:space="preserve">
+    <value>JSONデータ取得中...</value>
+  </data>
+  <data name="OverwriteFilePathPrompt" xml:space="preserve">
+    <value>{0}{1}はすでに存在しています。{1}上書きしてもよろしいですか？</value>
+  </data>
+</root>

@@ -1,0 +1,843 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="DesignerText_side_MainWindow_ChipPage_Text" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_PropertyTab_Text" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_CustomPartsTab_Text" xml:space="preserve">
+    <value>Custom Parts</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerObjectTab_Text" xml:space="preserve">
+    <value>Multiple Layers</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiEditor_Text" xml:space="preserve">
+    <value>Graphical Designer</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowGrid_Text" xml:space="preserve">
+    <value>Show Grid</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_StageZoom_Text" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_StageLayer_Text" xml:space="preserve">
+    <value>Change Layer</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_PatternChipLayer_Text" xml:space="preserve">
+    <value>Pattern Tile Layer (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BackgroundLayer_Text" xml:space="preserve">
+    <value>Background Tile Layer (&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MDUnactiveLayer_Text" xml:space="preserve">
+    <value>Draw Inactive Layers (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTUnactiveLayer_Text" xml:space="preserve">
+    <value>Make Inactive Layers Transparent (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemUndo_Text" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemRedo_Text" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemCursor_Text" xml:space="preserve">
+    <value>Cursor</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemPen_Text" xml:space="preserve">
+    <value>Pen</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemLine_Text" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemRect_Text" xml:space="preserve">
+    <value>Filled Rectangle</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemFill_Text" xml:space="preserve">
+    <value>Flood Fill</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiCut_Text" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiCopy_Text" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GuiPaste_Text" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ItemReload_Text" xml:space="preserve">
+    <value>Redraw Stage</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GUIProjConfig_Text" xml:space="preserve">
+    <value>Project Settings</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GUIProjTestRun_Text" xml:space="preserve">
+    <value>Test This Stage</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_CurrentStatus_Text" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TextEditor_Text" xml:space="preserve">
+    <value>Text Editor</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_IntegrateTestrun_Text" xml:space="preserve">
+    <value>Test Run</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MFile_Text" xml:space="preserve">
+    <value>File (&amp;F)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MNew_Text" xml:space="preserve">
+    <value>New (&amp;N)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_他の方法で新規MToolStripMenuItem_Text" xml:space="preserve">
+    <value>New from Other Sources (&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MProjectInheritNew_Text" xml:space="preserve">
+    <value>Create from Existing Project (&amp;I)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MConvertHTML_Text" xml:space="preserve">
+    <value>Create by Converting HTML/JS/JSON (&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MOpen_Text" xml:space="preserve">
+    <value>Open (&amp;O)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSave_Text" xml:space="preserve">
+    <value>Save (&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSaveAs_Text" xml:space="preserve">
+    <value>Save As (&amp;A)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MOutput_Text" xml:space="preserve">
+    <value>Export (&amp;O)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteHTML_Text" xml:space="preserve">
+    <value>Formatted HTML File (&amp;H)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteJSON_Text" xml:space="preserve">
+    <value>JSON File (&amp;J)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MWriteStagePicture_Text" xml:space="preserve">
+    <value>Full Stage Image (&amp;P)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MExit_Text" xml:space="preserve">
+    <value>Exit (&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMEdit_Text" xml:space="preserve">
+    <value>Edit (&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMUndo_Text" xml:space="preserve">
+    <value>Undo (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRedo_Text" xml:space="preserve">
+    <value>Redo (&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCut_Text" xml:space="preserve">
+    <value>Cut (&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCopy_Text" xml:space="preserve">
+    <value>Copy (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMPaste_Text" xml:space="preserve">
+    <value>Paste (&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMTestRun_Text" xml:space="preserve">
+    <value>Test Run (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMAllTestrun_Text" xml:space="preserve">
+    <value>Test All Stages (&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMEdit_Text" xml:space="preserve">
+    <value>Edit (&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMUndo_Text" xml:space="preserve">
+    <value>Undo (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMRedo_Text" xml:space="preserve">
+    <value>Redo (&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMCut_Text" xml:space="preserve">
+    <value>Cut (&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMCopy_Text" xml:space="preserve">
+    <value>Copy (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMPaste_Text" xml:space="preserve">
+    <value>Paste (&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMTestRun_Text" xml:space="preserve">
+    <value>Test Run (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TMAllTestrun_Text" xml:space="preserve">
+    <value>Test All Stages (&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMStage_Text" xml:space="preserve">
+    <value>Stage (&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage1_Text" xml:space="preserve">
+    <value>Stage &amp;1</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage2_Text" xml:space="preserve">
+    <value>Stage &amp;2</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage3_Text" xml:space="preserve">
+    <value>Stage &amp;3</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditStage4_Text" xml:space="preserve">
+    <value>Stage &amp;4</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MEditMap_Text" xml:space="preserve">
+    <value>Map Screen (&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSConfig_Text" xml:space="preserve">
+    <value>Settings (&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerMenu_Text" xml:space="preserve">
+    <value>Layer (&amp;L)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_EditPatternChip_Text" xml:space="preserve">
+    <value>Pattern Tile Layer (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_EditBackground_Text" xml:space="preserve">
+    <value>Background Tile Layer (&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ViewUnactiveLayer_Text" xml:space="preserve">
+    <value>Draw Inactive Layers (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_TransparentUnactiveLayer_Text" xml:space="preserve">
+    <value>Make Inactive Layers Transparent (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMTool_Text" xml:space="preserve">
+    <value>Tools (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMZoomIndexes_Text" xml:space="preserve">
+    <value>Zoom (&amp;Z)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMShowGrid_Text" xml:space="preserve">
+    <value>Grid (&amp;G)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRedraw_Text" xml:space="preserve">
+    <value>Refresh Drawing (&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMCursor_Text" xml:space="preserve">
+    <value>Cursor</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMPen_Text" xml:space="preserve">
+    <value>Pen</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMLine_Text" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMRect_Text" xml:space="preserve">
+    <value>Filled Rectangle</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_GMFill_Text" xml:space="preserve">
+    <value>Flood Fill</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MExEdit_Text" xml:space="preserve">
+    <value>Advanced Editing (&amp;E)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MStageRev_Text" xml:space="preserve">
+    <value>Flip Stage Horizontally (&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowOverView_Text" xml:space="preserve">
+    <value>Overview (&amp;O)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMView_Text" xml:space="preserve">
+    <value>View (&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMReload_Text" xml:space="preserve">
+    <value>Restart Test Run (&amp;R)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMBrowser_Text" xml:space="preserve">
+    <value>Run in Default Browser</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_BMTestEnd_Text" xml:space="preserve">
+    <value>Return to Editor</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MConfiguration_Text" xml:space="preserve">
+    <value>Settings (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MProjectConfig_Text" xml:space="preserve">
+    <value>Project Settings (&amp;C)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MSysConfig_Text" xml:space="preserve">
+    <value>Editor Settings (&amp;E)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MResetProjRuntime_Text" xml:space="preserve">
+    <value>Change Runtime for Current Project (&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MReloadImage_Text" xml:space="preserve">
+    <value>Reload Tile Images (&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MHelp_Text" xml:space="preserve">
+    <value>Help (&amp;H)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_InstalledRuntime_Text" xml:space="preserve">
+    <value>Runtime Manager (&amp;R)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MUpdateApp_Text" xml:space="preserve">
+    <value>Update to Latest Version (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MVersion_Text" xml:space="preserve">
+    <value>About (&amp;A)...</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTNew_Text" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOpen_Text" xml:space="preserve">
+    <value>Open Project</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTSave_Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTImgOut_Text" xml:space="preserve">
+    <value>Save Full Stage Image</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOutput_Text" xml:space="preserve">
+    <value>Export HTML</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTOutputJSON_Text" xml:space="preserve">
+    <value>Export JSON</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTEditConfig_Text" xml:space="preserve">
+    <value>Editor Settings</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_MTVersion_Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem9_Text" xml:space="preserve">
+    <value>Pattern Tile Layer (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem10_Text" xml:space="preserve">
+    <value>Background Tile Layer (&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem11_Text" xml:space="preserve">
+    <value>Pattern Tile Layer (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_toolStripMenuItem12_Text" xml:space="preserve">
+    <value>Background Tile Layer (&amp;B)</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_サムネイル" xml:space="preserve">
+    <value>Thumbnail</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_テキスト" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_チップ" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="DesignerText_MainWindow_DrawType_クラシック" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="DesignerText_MainWindow_LayerCount0_Text" xml:space="preserve">
+    <value>Layer 1</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerSelector_Text" xml:space="preserve">
+    <value>Background Tile Layer</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_LayerMenuSelector_Text" xml:space="preserve">
+    <value>Background Tile Layer</value>
+  </data>
+  <data name="DesignerText_side_MainWindow_ShowOverView_ShortcutKeyDisplayString" xml:space="preserve">
+    <value>(Space: Quick View)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_ToolTipTitle" xml:space="preserve">
+    <value>Project Creation Help</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_Light" xml:space="preserve">
+    <value>Light Mode</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_System" xml:space="preserve">
+    <value>Follow System Settings</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeComboBox_Dark" xml:space="preserve">
+    <value>Dark Mode</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_Side" xml:space="preserve">
+    <value>Side Original</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_MasaoTool" xml:space="preserve">
+    <value>Masao Tool ++ Style</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_MasaoStyle" xml:space="preserve">
+    <value>Masao Tool Style</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ClassicSelectionMode_NoSelection" xml:space="preserve">
+    <value>No Selection Highlight (Masao Studio Style)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_Text" xml:space="preserve">
+    <value>Match by Text</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_TilePosition" xml:space="preserve">
+    <value>Match by Tile Position</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipMethod_DefinitionOrder" xml:space="preserve">
+    <value>Match by Definition List Order</value>
+  </data>
+  <data name="DesignerText_side_OverViewWindow_Form_Text" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Cancel_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage1_Text" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_WrapPropText_Text" xml:space="preserve">
+    <value>Wrap Long Property Names (&amp;B)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_DarkModeLabel_Text" xml:space="preserve">
+    <value>Dark mode (restart required)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_OutPutInititalSourceCode_Text" xml:space="preserve">
+    <value>Output Parameters with Default Values (always output in 2.8) (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UsePropTextDialog_Text" xml:space="preserve">
+    <value>Edit Multiline Property Text in a Dialog (&amp;D)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_IntegrateEditorId_Text" xml:space="preserve">
+    <value>Embed the Editor Identifier in Output Files (&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_Text" xml:space="preserve">
+    <value>Check for Updates at Startup (&amp;A) [Unavailable in the Microsoft Store version]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_Text_2" xml:space="preserve">
+    <value>Check for Updates at Startup (&amp;A)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ReversePosition_Text" xml:space="preserve">
+    <value>Reverse the Editor and Tile List/Property Editor Layout (&amp;R) [Side must be restarted]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_OFELabel_Text" xml:space="preserve">
+    <value>Output File Encoding</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage2_Text" xml:space="preserve">
+    <value>Graphical Designer</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_WheelHorz_Text" xml:space="preserve">
+    <value>Scroll Horizontally with the Mouse Wheel (&amp;W)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_StartWithCL_Text" xml:space="preserve">
+    <value>Start with the Classic Tile List (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_groupBox1_Text" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ReuseDraw_Text" xml:space="preserve">
+    <value>Reuse Drawings (&amp;R) [May improve rendering speed; may not work correctly in this test build]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ChipSkip_Text" xml:space="preserve">
+    <value>Skip Drawing the First Tile in the Tile Definition (&amp;S) [May improve speed]&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_BufferingDraw_Text" xml:space="preserve">
+    <value>Buffer non-pen drawing (&amp;B) [Faster guides; slower operations]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label3_Text" xml:space="preserve">
+    <value>Classic selection style</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAlpha_Text" xml:space="preserve">
+    <value>Translucent lines and boxes (&amp;T)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_ExDraw_Text" xml:space="preserve">
+    <value>Enhanced drawing (&amp;X) [Highly recommended]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_RCContextMenu_Text" xml:space="preserve">
+    <value>Show a Menu on Right-Click (&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_CursorPageScroll_Text" xml:space="preserve">
+    <value>Scroll the Cursor by Page (&amp;P)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseClassicCLInterp_Text" xml:space="preserve">
+    <value>Interpolate Tiles in the Classic Tile List (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseZoomInterp_Text" xml:space="preserve">
+    <value>Interpolate When Scaling Drawings (&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_tabPage3_Text" xml:space="preserve">
+    <value>Test Run</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseQTRun_Text" xml:space="preserve">
+    <value>Middle-click to test (&amp;Q) [Masao must be the second tile]</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UnuseIntegBrow_Text" xml:space="preserve">
+    <value>Settings When Using an External Browser</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_KillExternalBrow_Text" xml:space="preserve">
+    <value>Automatically Close the External Browser When Focus Returns to Side (&amp;K)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_BPLabel_Text" xml:space="preserve">
+    <value>Browser path (blank = default)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UseIntegBrow_Text" xml:space="preserve">
+    <value>Use the Built-in Browser (&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_TFNLabel_Text" xml:space="preserve">
+    <value>Temp filename (no extension)</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Regist_Text" xml:space="preserve">
+    <value>File Associations</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label2_Text" xml:space="preserve">
+    <value>On Windows Vista, elevation through UAC may be required.&#xD;&#xA;If a button is disabled, you may not have sufficient permissions.&#xD;&#xA;Run with Power User permissions or higher.&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_UnregistProjFile_Text" xml:space="preserve">
+    <value>Remove File Association</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_RegistProjFile_Text" xml:space="preserve">
+    <value>Associate Files</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label1_Text" xml:space="preserve">
+    <value>In the Microsoft Store version, file associations are created automatically when the app is installed.</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_label1_Text_2" xml:space="preserve">
+    <value>Associate Side project and runtime files.&#xD;&#xA;</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_Form_Text" xml:space="preserve">
+    <value>Side Settings</value>
+  </data>
+  <data name="DesignerText_side_SideConfig_EnableAutoUpdate_ToolTip" xml:space="preserve">
+    <value>Automatic updates are unavailable in the Microsoft Store version.&#xD;&#xA;Updates are delivered through the Microsoft Store.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label1_Text" xml:space="preserve">
+    <value>Runtime</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_groupBox1_Text" xml:space="preserve">
+    <value>Analysis Options</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_SeekHeaderFooter_Text" xml:space="preserve">
+    <value>Parse header/footer too (applet only) (&amp;H)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_PNLabel_Text" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_RDLabel_Text" xml:space="preserve">
+    <value>Root Directory</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_button2_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label3_Text" xml:space="preserve">
+    <value>Source File</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_label2_Text" xml:space="preserve">
+    <value>The wrong runtime may prevent project creation&#xD;&#xA;or stop the project from opening.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_HTMLInheritance_Form_Text" xml:space="preserve">
+    <value>Create Project from HTML</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_groupBox2_Text" xml:space="preserve">
+    <value>Image Settings (leave blank to use the default image)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LPLabel_Text" xml:space="preserve">
+    <value>Layer Tile Image</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_label1_Text" xml:space="preserve">
+    <value>Selected images are copied to the project folder.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_GOLabel_Text" xml:space="preserve">
+    <value>Game Over Image</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_EILabel_Text" xml:space="preserve">
+    <value>Ending Image</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_TILabel_Text" xml:space="preserve">
+    <value>Title Image</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_MCLabel_Text" xml:space="preserve">
+    <value>Pattern Image</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RSLabel_Text" xml:space="preserve">
+    <value>Runtime</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_PNLabel_Text" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RDLabel_Text" xml:space="preserve">
+    <value>Root Directory</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Cancel_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_label2_Text" xml:space="preserve">
+    <value>Stages (changeable later)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LayerUnsupNotice_Text" xml:space="preserve">
+    <value>The selected runtime does not support layer editing</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Use3rdMapData_Text" xml:space="preserve">
+    <value>Enable Map Data Format 3 (can be changed later)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Form_Text" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_LayerPattern_ToolTip" xml:space="preserve">
+    <value>Select a GIF or PNG file to use as the pattern image.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_GameoverImage_ToolTip" xml:space="preserve">
+    <value>Select a GIF or PNG image to display when the game is over.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_EndingImage_ToolTip" xml:space="preserve">
+    <value>Select a GIF or PNG image to display after the game is cleared.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_TitleImage_ToolTip" xml:space="preserve">
+    <value>Select a GIF or PNG image to use as the title image.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_MapChip_ToolTip" xml:space="preserve">
+    <value>Select a GIF or PNG file to use as the pattern image.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RuntimeSet_ToolTip" xml:space="preserve">
+    <value>Select the Masao runtime definition to use.&#xD;&#xA;Definitions are loaded from the runtime folder under the installation directory.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_ProjectName_ToolTip" xml:space="preserve">
+    <value>Specify the project name.&#xD;&#xA;A folder and project will be created with this name.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_RootDir_ToolTip" xml:space="preserve">
+    <value>The project folder will be created directly inside this folder.&#xD;&#xA;The specified folder will be the root directory for the project.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_StageNum_ToolTip" xml:space="preserve">
+    <value>Specify a number of stages from 1 to 4.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_NewProject_Use3rdMapData_ToolTip" xml:space="preserve">
+    <value>Enable Map Data Format 3 from the start.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_label1_Text" xml:space="preserve">
+    <value>Copy the checked files to the output directory.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_Cancel_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllCheck_Text" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllUncheck_Text" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_AllWiseCheck_Text" xml:space="preserve">
+    <value>Select All Except Files That Appear Unnecessary</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_OutputControl_Form_Text" xml:space="preserve">
+    <value>Confirm Export</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Cancel_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_A_Text" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_UseWorldmap_Text" xml:space="preserve">
+    <value>Use a Map to Select Stages (&amp;M)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Use3rdMapData_Text" xml:space="preserve">
+    <value>Enable Map Data Format 3 (FX only; disables stage format settings) (&amp;L)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label18_Text" xml:space="preserve">
+    <value>Stage 1 Map Size</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label19_Text" xml:space="preserve">
+    <value>Stage 2 Map Size</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label20_Text" xml:space="preserve">
+    <value>Stage 3 Map Size</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label21_Text" xml:space="preserve">
+    <value>Stage 4 Map Size</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label17_Text" xml:space="preserve">
+    <value>Relative Path (can be blank)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label15_Text" xml:space="preserve">
+    <value>Stages</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label8_Text" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label2_Text" xml:space="preserve">
+    <value>Extension</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label1_Text" xml:space="preserve">
+    <value>Output folder</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Fom_Text" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label16_Text" xml:space="preserve">
+    <value>{0}: split, {1}: row, {2}: map</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label14_Text" xml:space="preserve">
+    <value>Layer 4</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label13_Text" xml:space="preserve">
+    <value>Layer 3</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label12_Text" xml:space="preserve">
+    <value>Layer 2</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label11_Text" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label10_Text" xml:space="preserve">
+    <value>Stage 4</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label7_Text" xml:space="preserve">
+    <value>Stage 3</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label6_Text" xml:space="preserve">
+    <value>Stage 2</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label5_Text" xml:space="preserve">
+    <value>Layers</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label4_Text" xml:space="preserve">
+    <value>Stage</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label3_Text" xml:space="preserve">
+    <value>{0}: row, {1}: map</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OH_Text" xml:space="preserve">
+    <value>Output Header</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextUndo_Text" xml:space="preserve">
+    <value>Undo (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextCut_Text" xml:space="preserve">
+    <value>Cut (&amp;X)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextCopy_Text" xml:space="preserve">
+    <value>Copy (&amp;C)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_TextPaste_Text" xml:space="preserve">
+    <value>Paste (&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OM_Text" xml:space="preserve">
+    <value>Output Middle</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OF_Text" xml:space="preserve">
+    <value>Output Footer</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_OutputReplace_Text" xml:space="preserve">
+    <value>Output Replacement</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_ReplName_HeaderText" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_ReplValue_HeaderText" xml:space="preserve">
+    <value>Replacement Value</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_label9_Text" xml:space="preserve">
+    <value>Header/footer &lt;?item name&gt; placeholders use the values below.&#xD;&#xA;Edit the last row to add an item; press Delete to remove a row.&#xD;&#xA;Rows with a blank item name are ignored.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_dataGridViewTextBoxColumn1_HeaderText" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_dataGridViewTextBoxColumn2_HeaderText" xml:space="preserve">
+    <value>Replacement Value</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectConfig_Form_Text" xml:space="preserve">
+    <value>Project Settings</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectLoading_WaiterText_Text" xml:space="preserve">
+    <value>Loading project...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjectLoading_Form_Text" xml:space="preserve">
+    <value>Please wait...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_label1_Text" xml:space="preserve">
+    <value>Specify a name for the new project.&#xD;&#xA;The project file will be created in the source project folder.&#xD;&#xA;Images and other assets will be shared with the source project.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_CancelBtn_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ProjInheritance_Form_Text" xml:space="preserve">
+    <value>Inherit Project</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_PropertyTextInputDialog_button2_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_PropertyTextInputDialog_Form_Text" xml:space="preserve">
+    <value>Enter Property Text</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_label1_Text" xml:space="preserve">
+    <value>Settings that cannot be migrated will be reset to their defaults.&#xD;&#xA;Files in the source may be overwritten.&#xD;&#xA;If enabling layers, configure their images.&#xD;&#xA;Some data may not be fully migrated. Use caution.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_RTN_Text" xml:space="preserve">
+    <value>Runtime Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Author_Text" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ELayer_Text" xml:space="preserve">
+    <value>Layers</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Cancel_Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_groupBox1_Text" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_label2_Text" xml:space="preserve">
+    <value>Update the runtime definition or switch to a different one.</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_groupBox2_Text" xml:space="preserve">
+    <value>Stage Data Migration Mode</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_NoTouch_Text" xml:space="preserve">
+    <value>Keep (&amp;N) [DANGER!]</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_PutNullChip_Text" xml:space="preserve">
+    <value>Replace unmatched tiles with first tile (&amp;S)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_ChipDefinitionValidation_Text" xml:space="preserve">
+    <value>Match tiles (&amp;V)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_ResetRuntime_Form_Text" xml:space="preserve">
+    <value>Change Runtime</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_RuntimeName_Text" xml:space="preserve">
+    <value>Runtime Name</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Author_Text" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Archive_Text" xml:space="preserve">
+    <value>Executable Archive</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Layer_Text" xml:space="preserve">
+    <value>Layers</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Version_Text" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_button1_Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_NetworkUpdate_Text" xml:space="preserve">
+    <value>Update over Network (&amp;N)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_NewRuntimeInstall_Text" xml:space="preserve">
+    <value>Install New Runtime (&amp;I)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Uninstall_Text" xml:space="preserve">
+    <value>Uninstall (&amp;U)</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_RuntimeManager_Form_Text" xml:space="preserve">
+    <value>Runtime Manager</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_WebUpdate_StateLabel_Text" xml:space="preserve">
+    <value>Preparing...</value>
+  </data>
+  <data name="DesignerText_side_Dialogs_WebUpdate_Form_Text" xml:space="preserve">
+    <value>Update Side</value>
+  </data>
+</root>

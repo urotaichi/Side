@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Core001" xml:space="preserve"><value>設定をロードできませんでした。</value></data>
+  <data name="Core002" xml:space="preserve"><value>設定読み込み失敗</value></data>
+  <data name="Core003" xml:space="preserve"><value>指定されたランタイム {0} をインストールしました。</value></data>
+  <data name="Core004" xml:space="preserve"><value>新しいランタイムのインストール</value></data>
+  <data name="Core005" xml:space="preserve"><value>Sideを起動するにはWebView2 ランタイムのインストールが必要です。{0}WebView2 ランタイムをインストールします。{1}(インストール後、PCの再起動が必要な場合があります)</value></data>
+  <data name="Core006" xml:space="preserve"><value>WebView2 ランタイムのインストール</value></data>
+  <data name="Core007" xml:space="preserve"><value>Sideを終了します。</value></data>
+  <data name="Core008" xml:space="preserve"><value>Sideの終了</value></data>
+  <data name="Core009" xml:space="preserve"><value>{0}に致命的な障害が発生しました。{1}{2}{3}{4}強制終了します。ご迷惑をお掛けし、申し訳ございません。{5}{6}{7}にエラーダンプを出力しました。</value></data>
+  <data name="Core010" xml:space="preserve"><value>プロジェクトフォルダの初期化に失敗しました: {0}</value></data>
+  <data name="Core011" xml:space="preserve"><value>初期化警告</value></data>
+  <data name="Core012" xml:space="preserve"><value>チップ定義を開けませんでした。{0}{1}</value></data>
+  <data name="Core013" xml:space="preserve"><value>設定定義ファイルを開けませんでした。{0}{1}</value></data>
+  <data name="Core014" xml:space="preserve"><value>プロジェクトファイルを開けませんでした。{0}{1}</value></data>
+  <data name="Core015" xml:space="preserve"><value>ランタイム定義を開けませんでした。{0}{1}</value></data>
+  <data name="Core016" xml:space="preserve"><value>アップデート定義を開けませんでした。{0}{1}</value></data>
+  <data name="Core017" xml:space="preserve"><value>オープン失敗</value></data>
+  <data name="Core018" xml:space="preserve"><value>プロジェクトの保存に失敗しました。{0}{1}</value></data>
+  <data name="Core019" xml:space="preserve"><value>更新データの保存に失敗しました。{0}{1}</value></data>
+  <data name="Core020" xml:space="preserve"><value>保存失敗</value></data>
+  <data name="Core021" xml:space="preserve"><value>必須設定が含まれていません。</value></data>
+  <data name="Core022" xml:space="preserve"><value>色の取得に失敗しました:{0}</value></data>
+  <data name="Core023" xml:space="preserve"><value>色の取得に失敗しました:{0}&#xA;{1}&#xA;st:{2}</value></data>
+  <data name="Core024" xml:space="preserve"><value>不明な型が含まれています:{0}</value></data>
+  <data name="Core025" xml:space="preserve"><value>分割数の設定が異常です。</value></data>
+  <data name="Core026" xml:space="preserve"><value>ファイルをロードできませんでした。</value></data>
+  <data name="Core027" xml:space="preserve"><value>ランタイムを特定できません。{0}インストールに失敗しました。</value></data>
+  <data name="Core028" xml:space="preserve"><value>定義ファイルの展開に失敗しました。{0}インストールに失敗しました。</value></data>
+  <data name="Core029" xml:space="preserve"><value>ランタイム インストール エラー</value></data>
+  <data name="Core030" xml:space="preserve"><value>定義ファイルはこのバージョンの{0}には対応していません。{1}{2}を最新のバージョンへ更新してください。</value></data>
+  <data name="Core031" xml:space="preserve"><value>インストール拒否</value></data>
+  <data name="Core032" xml:space="preserve"><value>{0}はすでに存在します。{1}上書きインストールして更新しますか?</value></data>
+  <data name="Core033" xml:space="preserve"><value>ランタイムパッケージの更新</value></data>
+  <data name="Core034" xml:space="preserve"><value>上書きインストールしようとしているランタイムは、{0}現在のランタイムと同等か、それより過去のバージョンです。{1}上書きしてよろしいですか？</value></data>
+  <data name="Core035" xml:space="preserve"><value>ダウングレード警告</value></data>
+  <data name="Core036" xml:space="preserve"><value>アップデート接続先サーバーが変更されています。{0}既定のサーバーを利用しますか？</value></data>
+  <data name="Core037" xml:space="preserve"><value>更新先の変更の検知</value></data>
+  <data name="Core038" xml:space="preserve"><value>Sideの新しいバージョンが公開されています。{0}(バージョン {1}){2}更新しますか？</value></data>
+  <data name="Core039" xml:space="preserve"><value>Sideの更新</value></data>
+  <data name="Core040" xml:space="preserve"><value>自動更新チェックはオフになります。{0}再度有効にする場合はエディタオプションより設定してください。</value></data>
+  <data name="Core041" xml:space="preserve"><value>更新の中止</value></data>
+  <data name="Core042" xml:space="preserve"><value>アップデートの確認に失敗しました。{0}{1}</value></data>
+  <data name="Core043" xml:space="preserve"><value>アップデート確認エラー</value></data>
+  <data name="Core044" xml:space="preserve"><value>統合ブラウザは利用不可能です。</value></data>
+  <data name="Core045" xml:space="preserve"><value>ブラウザを起動できませんでした。{0}{1}</value></data>
+  <data name="Core046" xml:space="preserve"><value>外部アプリケーション起動エラー</value></data>
+  <data name="Core047" xml:space="preserve"><value>戻る</value></data>
+  <data name="Core048" xml:space="preserve"><value>進む</value></data>
+  <data name="Core049" xml:space="preserve"><value>更新</value></data>
+  <data name="Core050" xml:space="preserve"><value>再度テストラン</value></data>
+  <data name="Core051" xml:space="preserve"><value>関連付けられたブラウザで開く</value></data>
+  <data name="Core052" xml:space="preserve"><value>完了</value></data>
+  <data name="Core053" xml:space="preserve"><value>WebView2 の初期化に失敗しました。{0}{1}</value></data>
+  <data name="Core054" xml:space="preserve"><value>WebView2 初期化エラー</value></data>
+  <data name="Core055" xml:space="preserve"><value>関連付けする [Microsoft Store版では自動]</value></data>
+  <data name="Core056" xml:space="preserve"><value>関連付けを解除する [Microsoft Store版では自動]</value></data>
+  <data name="Core057" xml:space="preserve"><value>Microsoft Store版では、ファイルの関連付けはアプリのインストール時に自動的に行われます。</value></data>
+  <data name="Core058" xml:space="preserve"><value>Microsoft Store版では、ファイルの関連付けはアプリのアンインストール時に自動的に解除されます。</value></data>
+  <data name="Core059" xml:space="preserve"><value>関連付け情報</value></data>
+  <data name="Core060" xml:space="preserve"><value>関連付けしました。</value></data>
+  <data name="Core061" xml:space="preserve"><value>関連付けを解除しました。</value></data>
+  <data name="Core062" xml:space="preserve"><value>関連付け処理成功</value></data>
+  <data name="Core063" xml:space="preserve"><value>関連付けを実行できませんでした。{0}{1}</value></data>
+  <data name="Core064" xml:space="preserve"><value>関連付け処理失敗</value></data>
+  <data name="Core065" xml:space="preserve"><value>この機能は未だ多くの問題を抱えています。{0}本当にオンにしますか？</value></data>
+  <data name="Core066" xml:space="preserve"><value>警告</value></data>
+  <data name="Core067" xml:space="preserve"><value>アプリケーション(*.exe)|*.exe</value></data>
+  <data name="Core068" xml:space="preserve"><value>(Spaceで閉じる)</value></data>
+  <data name="Core069" xml:space="preserve"><value>関連付けする権限がありません。</value></data>
+  <data name="Core070" xml:space="preserve"><value>関連付け失敗</value></data>
+  <data name="Core071" xml:space="preserve"><value>{0}で開く(&amp;O)</value></data>
+  <data name="Core072" xml:space="preserve"><value>関連付けに失敗しました。{0}{1}</value></data>
+  <data name="Core073" xml:space="preserve"><value>関連付けの解除に失敗しました。{0}{1}</value></data>
+  <data name="Core074" xml:space="preserve"><value>更新できませんでした。{0}{1}</value></data>
+  <data name="Core075" xml:space="preserve"><value>アップデートエラー</value></data>
+  <data name="Core076" xml:space="preserve"><value>ダウンロードURLが不正です。</value></data>
+  <data name="Core077" xml:space="preserve"><value>アップデートのダウンロードにはHTTPSが必要です。</value></data>
+  <data name="Core078" xml:space="preserve"><value>ダウンロード先URLを確認できません。</value></data>
+  <data name="Core079" xml:space="preserve"><value>HTTPS以外へのリダイレクトは許可されていません。</value></data>
+  <data name="Core080" xml:space="preserve"><value>ダウンロードファイルが許容サイズを超えています。</value></data>
+  <data name="Core081" xml:space="preserve"><value>描画しています...</value></data>
+  <data name="Core082" xml:space="preserve"><value>塗り潰しています...</value></data>
+  <data name="Core083" xml:space="preserve"><value>選択範囲が異常です。処理を実行できません</value></data>
+  <data name="Core084" xml:space="preserve"><value>切り取りしています...</value></data>
+  <data name="Core085" xml:space="preserve"><value>線を描画しています...</value></data>
+  <data name="Core086" xml:space="preserve"><value>ここからテスト実行(&amp;R)</value></data>
+  <data name="Core087" xml:space="preserve"><value>直下のチップを拾う(&amp;P)</value></data>
+  <data name="Core088" xml:space="preserve"><value>切り取り(&amp;X)</value></data>
+  <data name="Core089" xml:space="preserve"><value>コピー(&amp;C)</value></data>
+  <data name="Core090" xml:space="preserve"><value>貼り付け(&amp;V)</value></data>
+  <data name="Core091" xml:space="preserve"><value>テスト実行(&amp;T)</value></data>
+  <data name="Core092" xml:space="preserve"><value>プロジェクト設定(&amp;P)</value></data>
+  <data name="Core093" xml:space="preserve"><value>複製(&amp;C)</value></data>
+  <data name="Core094" xml:space="preserve"><value>削除</value></data>
+  <data name="Core095" xml:space="preserve"><value>入力がありません</value></data>
+  <data name="Core096" xml:space="preserve"><value>{0}行 {1}要素</value></data>
+  <data name="Core097" xml:space="preserve"><value>{0}行 {1}要素</value></data>
+  <data name="Core098" xml:space="preserve"><value>現在の行は{0}要素過剰です。</value></data>
+  <data name="Core099" xml:space="preserve"><value>現在の行は{0}要素足りていません。</value></data>
+  <data name="Core100" xml:space="preserve"><value>{0}行 {1}文字</value></data>
+  <data name="Core101" xml:space="preserve"><value>{0}行 {1}文字</value></data>
+  <data name="Core102" xml:space="preserve"><value>現在の行は{0}文字過剰です。</value></data>
+  <data name="Core103" xml:space="preserve"><value>現在の行は{0}文字足りていません。</value></data>
+  <data name="Core104" xml:space="preserve"><value>テストプレイ/GUIコンバート可能</value></data>
+  <data name="Core105" xml:space="preserve"><value>テストプレイ/GUIコンバート不可能</value></data>
+  <data name="Core106" xml:space="preserve"><value>0行 0文字</value></data>
+  <data name="Core107" xml:space="preserve"><value>レイヤーの変更</value></data>
+  <data name="Core108" xml:space="preserve"><value>パターンチップレイヤー(&amp;P)</value></data>
+  <data name="Core109" xml:space="preserve"><value>背景チップレイヤー(&amp;B)</value></data>
+  <data name="Core110" xml:space="preserve"><value>背景チップレイヤー</value></data>
+  <data name="Core111" xml:space="preserve"><value>レイヤー 1</value></data>
+  <data name="Core112" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Core113" xml:space="preserve"><value>やり直し</value></data>
+  <data name="Core114" xml:space="preserve"><value>切り取り</value></data>
+  <data name="Core115" xml:space="preserve"><value>コピー</value></data>
+  <data name="Core116" xml:space="preserve"><value>ペースト</value></data>
+  <data name="Core117" xml:space="preserve"><value>プロジェクトの設定</value></data>
+  <data name="Core118" xml:space="preserve"><value>テスト実行</value></data>
+  <data name="Core119" xml:space="preserve"><value>停止</value></data>
+  <data name="Core120" xml:space="preserve"><value>左右移動</value></data>
+  <data name="Core121" xml:space="preserve"><value>上下移動</value></data>
+  <data name="Core122" xml:space="preserve"><value>左回り</value></data>
+  <data name="Core123" xml:space="preserve"><value>右回り</value></data>
+  <data name="Core124" xml:space="preserve"><value>四角形左回り</value></data>
+  <data name="Core125" xml:space="preserve"><value>四角形右回り</value></data>
+  <data name="Core126" xml:space="preserve"><value>HPが半分になると左へ移動</value></data>
+  <data name="Core127" xml:space="preserve"><value>HPが減ると左と右へ移動</value></data>
+  <data name="Core128" xml:space="preserve"><value>HPが半分になると上へ移動</value></data>
+  <data name="Core129" xml:space="preserve"><value>HPが減ると上と下へ移動</value></data>
+  <data name="Core130" xml:space="preserve"><value>HPが半分になると下へ移動</value></data>
+  <data name="Core131" xml:space="preserve"><value>HPが減ると下と上へ移動</value></data>
+  <data name="Core132" xml:space="preserve"><value>画面の端で方向転換</value></data>
+  <data name="Core133" xml:space="preserve"><value>ジグザグ移動</value></data>
+  <data name="Core134" xml:space="preserve"><value>画面の内側を左回り</value></data>
+  <data name="Core135" xml:space="preserve"><value>画面の内側を右回り</value></data>
+  <data name="Core136" xml:space="preserve"><value>HPが半分以下になると左右移動</value></data>
+  <data name="Core137" xml:space="preserve"><value>HPが1/3以下になると左右移動</value></data>
+  <data name="Core138" xml:space="preserve"><value>HPが半分以下になると左回り</value></data>
+  <data name="Core139" xml:space="preserve"><value>HPが1/3以下になると左回り</value></data>
+  <data name="Core140" xml:space="preserve"><value>斜め上へ往復</value></data>
+  <data name="Core141" xml:space="preserve"><value>斜め下へ往復</value></data>
+  <data name="Core142" xml:space="preserve"><value>中央で停止</value></data>
+  <data name="Core143" xml:space="preserve"><value>中央で停止 主人公の方を向く</value></data>
+  <data name="Core144" xml:space="preserve"><value>巨大化  中央から</value></data>
+  <data name="Core145" xml:space="preserve"><value>巨大化  右から</value></data>
+  <data name="Core146" xml:space="preserve"><value>アップデート定義のURLはHTTPSである必要があります。</value></data>
+  <data name="Core147" xml:space="preserve"><value>アップデート定義のサイズが不正です。</value></data>
+  <data name="Core148" xml:space="preserve"><value>アップデート定義の署名が不正です。</value></data>
+  <data name="Core149" xml:space="preserve"><value>アップデート署名の公開鍵は3072ビット以上である必要があります。</value></data>
+  <data name="Core150" xml:space="preserve"><value>アップデート定義の署名を検証できませんでした。</value></data>
+  <data name="Core151" xml:space="preserve"><value>アップデート定義の形式が不正です。</value></data>
+  <data name="Core152" xml:space="preserve"><value>配布ファイルのURLはHTTPSである必要があります。</value></data>
+  <data name="Core153" xml:space="preserve"><value>署名済みアップデート定義に無効なサイズまたはハッシュ値があります。</value></data>
+  <data name="Core154" xml:space="preserve"><value>ダウンロードした配布ファイルのサイズが一致しません。</value></data>
+  <data name="Core155" xml:space="preserve"><value>ダウンロードした配布ファイルのハッシュが一致しません。</value></data>
+  <data name="Core156" xml:space="preserve"><value>アップデート定義のバージョン情報が不正です。</value></data>
+  <data name="Core157" xml:space="preserve"><value>配布ファイルのサイズまたはSHA-256が不正です。</value></data>
+  <data name="Core158" xml:space="preserve"><value>アップデート署名の公開鍵リソースが見つかりません。</value></data>
+  <data name="Core159" xml:space="preserve"><value>side\UpdateSigningPublicKey.pem にアップデート署名の公開鍵を設定してください。</value></data>
+</root>

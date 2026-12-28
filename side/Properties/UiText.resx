@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="StartupTitle" xml:space="preserve"><value>Sideの開始</value></data>
+  <data name="StartupExit" xml:space="preserve"><value>終了(&amp;X)</value></data>
+  <data name="StartupSettings" xml:space="preserve"><value>Sideの設定(&amp;C)</value></data>
+  <data name="StartupRuntimeManager" xml:space="preserve"><value>ランタイム マネージャ(&amp;R)</value></data>
+  <data name="StartupUpdate" xml:space="preserve"><value>Sideの更新(&amp;U)</value></data>
+  <data name="StartupUpdateStore" xml:space="preserve"><value>Sideの更新(&amp;U) [Microsoft Store版では無効]</value></data>
+  <data name="StartupMore" xml:space="preserve"><value>その他(&amp;O)</value></data>
+  <data name="StartupNewProject" xml:space="preserve"><value>新しいプロジェクト</value></data>
+  <data name="StartupNewProjectDescription" xml:space="preserve"><value>空のプロジェクトを作成し、ステージ編集を開始します。</value></data>
+  <data name="StartupOpenProject" xml:space="preserve"><value>プロジェクトや正男HTMLを開く</value></data>
+  <data name="StartupOpenProjectDescription" xml:space="preserve"><value>既存のプロジェクトを開いたり、&#xD;&#xA;正男HTML/JS/JSONから新しいプロジェクトを作成したりします。</value></data>
+  <data name="StartupInheritProject" xml:space="preserve"><value>過去のプロジェクトを継承して新規作成</value></data>
+  <data name="StartupInheritProjectDescription" xml:space="preserve"><value>既存のプロジェクトの設定を使って、新しいプロジェクトを作成します。</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>表示言語:</value></data>
+  <data name="LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="LanguageChangeTitle" xml:space="preserve"><value>言語の変更</value></data>
+  <data name="LanguageRestartPrompt" xml:space="preserve"><value>言語を切り替えるにはSideの再起動が必要です。今すぐ再起動しますか？</value></data>
+  <data name="StartupOpenFileFilter" xml:space="preserve"><value>{0}プロジェクト及びHTML/XML/JS/JSON(*.html,*.xml,*.js,*.json,*{1})|*.html;*.xml;*.js;*.json;*{1}|{0} プロジェクト (*{1})|*{1}|HTML/XML/JS/JSON ドキュメント(*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|全てのファイル|*.*</value></data>
+  <data name="StartupStoreFolderTitle" xml:space="preserve"><value>フォルダの作成について</value></data>
+  <data name="StartupStoreFolderMessage" xml:space="preserve"><value>Sideは、プロジェクトファイルやランタイムパッケージを保存するため、&#xD;&#xA;ドキュメント フォルダ内に「{0}」フォルダを作成しました。&#xD;&#xA;&#xD;&#xA;場所: {1}&#xD;&#xA;&#xD;&#xA;このフォルダはSideが作成・管理するファイルのみに使用され、&#xD;&#xA;他のドキュメントの読み取りやアップロードは行いません。</value></data>
+</root>
