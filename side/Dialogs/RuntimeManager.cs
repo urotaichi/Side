@@ -46,7 +46,7 @@ namespace MasaoPlus.Dialogs
                                     runtimefiles.Add(text);
                                     RuntimeViewer.Items.Add(new ListViewItem(
                                     [
-                                        runtime.Definitions.Name,
+                                        runtime.Definitions.DisplayName,
                                         runtime.Definitions.Author,
                                         runtime.Definitions.Package,
                                         (runtime.Definitions.LayerSize.bytesize != 0) ? "○" : "×",
@@ -138,7 +138,7 @@ namespace MasaoPlus.Dialogs
                 return;
             }
             ur = runtimedatas[RuntimeViewer.SelectedIndices[0]];
-            if (MessageBox.Show(DialogText.Get("UpdateConfirmationPrompt", ur.Definitions.Name), DialogText.Get("UpdateConfirmationTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            if (MessageBox.Show(DialogText.Get("UpdateConfirmationPrompt", ur.Definitions.DisplayName), DialogText.Get("UpdateConfirmationTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {
                 return;
             }
@@ -214,7 +214,7 @@ namespace MasaoPlus.Dialogs
                 return;
             }
             Runtime runtime = runtimedatas[RuntimeViewer.SelectedIndices[0]];
-            if (MessageBox.Show(DialogText.Get("UninstallPrompt", runtime.Definitions.Name, Environment.NewLine), DialogText.Get("UninstallWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+            if (MessageBox.Show(DialogText.Get("UninstallPrompt", runtime.Definitions.DisplayName, Environment.NewLine), DialogText.Get("UninstallWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
             {
                 return;
             }

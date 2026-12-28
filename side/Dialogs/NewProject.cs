@@ -51,7 +51,7 @@ namespace MasaoPlus.Dialogs
                                 runtimes.Add(text);
                                 runtimedatas.Add(runtime);
                                 runtimeuselayer.Add(runtime.Definitions.LayerSize.bytesize != 0);
-                                RuntimeSet.Items.Add($"{runtime.Definitions.Name} [Author:{runtime.Definitions.Author} Layer:"
+                                RuntimeSet.Items.Add($"{runtime.Definitions.DisplayName} [Author:{runtime.Definitions.Author} Layer:"
                                     + ((runtime.Definitions.LayerSize.bytesize != 0) ? "○" : "×")
                                     + $"] : {Path.GetFileName(text)}");
                             }

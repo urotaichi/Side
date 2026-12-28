@@ -11,6 +11,11 @@ namespace MasaoPlus.Controls
 {
     public class CustomPartsConfigList : ConfigList
     {
+        private sealed class BasePartsItem(string label)
+        {
+            public override string ToString() => label;
+        }
+
         private static readonly object AttackTimingRowTag = new();
         private Panel buttonPanel;
         private Button btnCopyParts;
@@ -30,7 +35,8 @@ namespace MasaoPlus.Controls
             {
                 if (int.Parse(Global.cpd.VarietyChip[i].code) > 5000)
                 {
-                    BasePartsTypes.Items.Add($"{Global.cpd.VarietyChip[i].Chips[0].name} {Global.cpd.VarietyChip[i].Chips[0].description}");
+                    ChipData chip = Global.cpd.VarietyChip[i].Chips[0];
+                    BasePartsTypes.Items.Add(new BasePartsItem($"{chip.DisplayName} {chip.DisplayDescription}"));
                     CustomizeParts.Add(Global.cpd.VarietyChip[i]);
                 }
             }
@@ -73,7 +79,7 @@ namespace MasaoPlus.Controls
                 if (CustomizeParts[i].code == Global.state.CurrentCustomPartsChip.basecode)
                 {
                     ConfView[1, 0].Value = Global.state.CurrentCustomPartsChip.Chips[0].name;
-                    BasePartsTypes.Value = BasePartsTypes.Items[i].ToString();
+                    BasePartsTypes.Value = BasePartsTypes.Items[i];
                     break;
                 }
             }
@@ -551,6 +557,7 @@ namespace MasaoPlus.Controls
                     for (i = 0; i < Global.cpd.CustomPartsChip[cs_i].Chips.Length; i++)
                     {
                         Global.cpd.CustomPartsChip[cs_i].Chips[i].name = row_text;
+                        Global.cpd.CustomPartsChip[cs_i].Chips[i].translations = null;
                     }
                     Global.state.CurrentCustomPartsChip = Global.cpd.CustomPartsChip[cs_i];
                     Global.MainWnd.MainDesigner.DrawItemCodeRef[Global.cpd.CustomPartsChip[cs_i].code] = Global.cpd.CustomPartsChip[cs_i];
@@ -583,6 +590,7 @@ namespace MasaoPlus.Controls
                         {
                             Global.cpd.CustomPartsChip[cs_i].Chips[j].name = name_temp;
                             Global.cpd.CustomPartsChip[cs_i].Chips[j].description = $"{CustomizeParts[i].Chips[j].name} {CustomizeParts[i].Chips[j].description}";
+                            Global.cpd.CustomPartsChip[cs_i].Chips[j].translations = null;
                         }
                         Global.cpd.CustomPartsChip[cs_i].basecode = CustomizeParts[i].code;
                         Global.cpd.CustomPartsChip[cs_i].code = code_temp;
@@ -1457,6 +1465,7 @@ namespace MasaoPlus.Controls
             for (int j = 0; j < Global.cpd.CustomPartsChip[^1].Chips.Length; j++)
             {
                 Global.cpd.CustomPartsChip[^1].Chips[j].name = name;
+                Global.cpd.CustomPartsChip[^1].Chips[j].translations = null;
             }
 
             Global.cpd.CustomPartsChip[^1].basecode = basedata.basecode;
@@ -1549,6 +1558,7 @@ namespace MasaoPlus.Controls
             {
                 Global.cpd.CustomPartsChip[^1].Chips[j].name = name;
                 Global.cpd.CustomPartsChip[^1].Chips[j].description = $"{data.Chips[j].name} {data.Chips[j].description}";
+                Global.cpd.CustomPartsChip[^1].Chips[j].translations = null;
             }
 
             Global.cpd.CustomPartsChip[^1].basecode = data.code;
@@ -1596,7 +1606,7 @@ namespace MasaoPlus.Controls
                     ConfView[1, 1].ReadOnly = false;
 
                     // BasePartsTypesの選択を設定
-                    BasePartsTypes.Value = BasePartsTypes.Items[0].ToString();
+                    BasePartsTypes.Value = BasePartsTypes.Items[0];
 
                     break;
                 }

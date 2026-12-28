@@ -50,7 +50,7 @@ namespace MasaoPlus.Dialogs
                                     runtimedatas.Add(runtime);
                                     RuntimeView.Items.Add(new ListViewItem(
                                     [
-                                        runtime.Definitions.Name,
+                                        runtime.Definitions.DisplayName,
                                         runtime.Definitions.Author,
                                         (runtime.Definitions.LayerSize.bytesize != 0) ? "○" : "×"
                                     ]));

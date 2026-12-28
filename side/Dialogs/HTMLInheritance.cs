@@ -58,7 +58,7 @@ namespace MasaoPlus.Dialogs
                                 runtimedatas.Add(runtime);
                                 runtimeuselayer.Add(runtime.Definitions.LayerSize.bytesize != 0);
                                 RuntimeSet.Items.Add(string.Concat(
-                                    runtime.Definitions.Name,
+                                    runtime.Definitions.DisplayName,
                                     " [Author:",
                                     runtime.Definitions.Author,
                                     " Layer:",
@@ -397,6 +397,7 @@ namespace MasaoPlus.Dialogs
                                     {
                                         chipData.Chips[j] = (ChipData)(baseChip?.Chips[j]);
                                         chipData.Chips[j].name = customPartName.Length > 0 ? customPartName : $"カスタムパーツ{i + 1}";
+                                        chipData.Chips[j].translations = null;
                                     }
                                 }
 

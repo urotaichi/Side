@@ -70,6 +70,13 @@ namespace MasaoPlus
         {
             public string Name = "";
 
+            [XmlArray("translations")]
+            [XmlArrayItem("text")]
+            public LocalizedRuntimeText[] translations;
+
+            [XmlIgnore]
+            public string DisplayName => LocalizedRuntimeText.Get(translations, Name, text => text.Name);
+
             public string Author = "";
 
             public string Update = "";
