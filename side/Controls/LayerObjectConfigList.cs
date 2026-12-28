@@ -1324,17 +1324,18 @@ namespace MasaoPlus.Controls
             btnDuplicateLayer.Location = new Point((buttonWidth + buttonSpacing) * 2 + buttonSpacing, LogicalToDeviceUnits(3));
             btnDuplicateLayer.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             btnDuplicateLayer.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnDuplicateLayer.Width = Math.Max(buttonWidth, btnDuplicateLayer.PreferredSize.Width);
             btnDuplicateLayer.Click += ButtonPanel_DuplicateLayer_Click;
 
             btnMoveUp.Text = "";
             btnMoveUp.Size = new Size(LogicalToDeviceUnits(25), buttonHeight);
-            btnMoveUp.Location = new Point((buttonWidth + buttonSpacing) * 3 + buttonSpacing, LogicalToDeviceUnits(3));
+            btnMoveUp.Location = new Point(btnDuplicateLayer.Right + buttonSpacing, LogicalToDeviceUnits(3));
             btnMoveUp.Image = new IconImageView(DeviceDpi, Resources.arrow_up).View();
             btnMoveUp.Click += ButtonPanel_MoveUp_Click;
 
             btnMoveDown.Text = "";
             btnMoveDown.Size = new Size(LogicalToDeviceUnits(25), buttonHeight);
-            btnMoveDown.Location = new Point((buttonWidth + buttonSpacing) * 3 + LogicalToDeviceUnits(25) + buttonSpacing * 2, LogicalToDeviceUnits(3));
+            btnMoveDown.Location = new Point(btnMoveUp.Right + buttonSpacing, LogicalToDeviceUnits(3));
             btnMoveDown.Image = new IconImageView(DeviceDpi, Resources.arrow_down).View();
             btnMoveDown.Click += ButtonPanel_MoveDown_Click;
 

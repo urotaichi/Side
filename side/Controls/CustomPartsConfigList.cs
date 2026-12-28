@@ -1324,11 +1324,12 @@ namespace MasaoPlus.Controls
             btnCopyParts.Location = new Point(buttonWidth + buttonSpacing * 2, LogicalToDeviceUnits(3));
             btnCopyParts.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             btnCopyParts.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnCopyParts.Width = Math.Max(buttonWidth, btnCopyParts.PreferredSize.Width);
             btnCopyParts.Click += BtnCopyParts_Click;
 
             btnDeleteParts.Text = ControlsText.Get("CustomPartsDelete");
             btnDeleteParts.Size = new Size(buttonWidth, buttonHeight);
-            btnDeleteParts.Location = new Point((buttonWidth + buttonSpacing) * 2 + buttonSpacing, LogicalToDeviceUnits(3));
+            btnDeleteParts.Location = new Point(btnCopyParts.Right + buttonSpacing, LogicalToDeviceUnits(3));
             btnDeleteParts.Image = new IconImageView(DeviceDpi, Resources.cross).View();
             btnDeleteParts.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnDeleteParts.Click += BtnDeleteParts_Click;
