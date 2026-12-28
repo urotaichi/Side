@@ -23,21 +23,18 @@ namespace MasaoPlus.Dialogs
                 Global.config.localSystem.UpdateServer = Global.definition.BaseUpdateServer;
             }
             HttpClientManager.InitializeDownloadProgress(progressBar1);
-            tempfile = Path.GetTempFileName();
             try
             {
-                await HttpClientManager.DownloadFileAsync(
-                    Global.config.localSystem.UpdateServer,
-                    tempfile);
+                ud = await UpdateManifestVerifier.DownloadAndVerifyAsync(Global.config.localSystem.UpdateServer);
                 await dlClient_DownloadFileCompleted();
             }
             catch (Exception ex)
             {
-                HttpClientManager.HandleDownloadError(ex, this);
+                HttpClientManager.HandleDownloadError(ex, this, DialogResult.Abort);
             }
             finally
             {
-                if (File.Exists(tempfile))
+                if (!string.IsNullOrEmpty(tempfile) && File.Exists(tempfile))
                 {
                     try { File.Delete(tempfile); } catch { }
                 }
@@ -47,8 +44,6 @@ namespace MasaoPlus.Dialogs
         private async Task dlClient_DownloadFileCompleted()
         {
             SUpdate("更新をチェックしています...");
-            ud = UpdateData.ParseXML(tempfile);
-            File.Delete(tempfile);
             if (ud.DefVersion <= Global.definition.CheckVersion)
             {
                 MessageBox.Show("最新版を利用しています。更新の必要はありません。", "更新結果", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
@@ -79,17 +74,21 @@ namespace MasaoPlus.Dialogs
                 TemporaryFolder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
             }
             Directory.CreateDirectory(TemporaryFolder);
-            tempfile = Path.Combine(TemporaryFolder, Path.GetFileName(ud.Update.Replace('/', '\\')));
+            Uri packageUri = UpdateManifestVerifier.ValidateArtifactUri(ud.Update);
+            tempfile = Path.Combine(TemporaryFolder, UpdateManifestVerifier.GetArtifactFileName(packageUri, "update.package"));
             try
             {
                 await HttpClientManager.DownloadFileAsync(
-                    ud.Update,
-                    tempfile);
+                    packageUri.AbsoluteUri,
+                    tempfile,
+                    UpdateManifestVerifier.MaxArtifactBytes,
+                    requireHttps: true);
+                UpdateManifestVerifier.VerifyFile(tempfile, ud.UpdateSize, ud.UpdateSha256);
                 await dlClient_DownloadFileCompleted2();
             }
             catch (Exception ex)
             {
-                HttpClientManager.HandleDownloadError(ex, this);
+                HttpClientManager.HandleDownloadError(ex, this, DialogResult.Abort);
             }
         }
 
@@ -97,17 +96,21 @@ namespace MasaoPlus.Dialogs
         {
             progressBar1.Value = 0;
             SUpdate("パッケージをダウンロードしています...[2/2]");
-            runfile = Path.Combine(TemporaryFolder, Path.GetFileName(ud.Installer.Replace('/', '\\')));
+            Uri installerUri = UpdateManifestVerifier.ValidateArtifactUri(ud.Installer);
+            runfile = Path.Combine(TemporaryFolder, UpdateManifestVerifier.GetArtifactFileName(installerUri, "update-installer.exe"));
             try
             {
                 await HttpClientManager.DownloadFileAsync(
-                    ud.Installer,
-                    runfile);
+                    installerUri.AbsoluteUri,
+                    runfile,
+                    UpdateManifestVerifier.MaxArtifactBytes,
+                    requireHttps: true);
+                UpdateManifestVerifier.VerifyFile(runfile, ud.InstallerSize, ud.InstallerSha256);
                 await dlClient_DownloadFileCompleted3();
             }
             catch (Exception ex)
             {
-                HttpClientManager.HandleDownloadError(ex, this);
+                HttpClientManager.HandleDownloadError(ex, this, DialogResult.Abort);
             }
         }
 
@@ -115,12 +118,22 @@ namespace MasaoPlus.Dialogs
         {
             TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
             SUpdate("更新の準備をしています...");
+            string extractedUpdate = Subsystem.ExtractZipArchive(tempfile);
+            if (string.IsNullOrWhiteSpace(extractedUpdate) || !Directory.Exists(extractedUpdate))
+            {
+                throw new InvalidDataException("更新パッケージを展開できませんでした。");
+            }
+            string updateDataPath = Path.Combine(TemporaryFolder, Global.definition.UpdateTempData);
             new UpdateData
             {
-                Installer = Subsystem.ExtractZipArchive(tempfile),
+                Installer = extractedUpdate,
                 Update = Application.StartupPath,
                 Name = Path.GetFileName(Application.ExecutablePath)
-            }.SaveXML(Path.Combine(TemporaryFolder, Global.definition.UpdateTempData));
+            }.SaveXML(updateDataPath);
+            if (!File.Exists(updateDataPath) || new FileInfo(updateDataPath).Length == 0)
+            {
+                throw new IOException("更新準備データを保存できませんでした。");
+            }
             SUpdate("更新を開始します...");
             DialogResult = DialogResult.Retry;
             Close();
@@ -133,7 +146,7 @@ namespace MasaoPlus.Dialogs
             StateLabel.Refresh();
         }
 
-        private string tempfile;
+        private string tempfile = "";
 
         public string runfile;
 
