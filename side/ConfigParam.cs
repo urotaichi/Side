@@ -61,6 +61,22 @@ namespace MasaoPlus
         [XmlElement("list")]
         public string[] ListItems;
 
+        [XmlArray("translations")]
+        [XmlArrayItem("text")]
+        public LocalizedRuntimeText[] Translations;
+
+        [XmlIgnore]
+        public readonly string DisplayDescription => LocalizedRuntimeText.Get(Translations, Description, text => text.Description);
+
+        [XmlIgnore]
+        public readonly string DisplayCategory => LocalizedRuntimeText.Get(Translations, Category, text => text.Category);
+
+        public readonly string GetDisplayListItem(int index)
+        {
+            return LocalizedRuntimeText.Get(Translations, ListItems[index], text =>
+                text.ListItems != null && index < text.ListItems.Length ? text.ListItems[index] : null);
+        }
+
         public enum Types
         {
             b, b2, b0,

@@ -15,6 +15,11 @@ namespace MasaoPlus.Controls
 {
     public partial class ConfigList : UserControl
     {
+        private sealed class ListItem(string label)
+        {
+            public override string ToString() => label;
+        }
+
         private class ComboBoxColumnHandler
         {
             private readonly DataGridView _dataGridView;
@@ -73,7 +78,17 @@ namespace MasaoPlus.Controls
             ConfigSelector.Items.Add(ControlsText.Get("ConfigCategoryAll"));
             foreach (string text in Global.cpd.project.Config.Categories)
             {
-                if (text != null) ConfigSelector.Items.Add(text);
+                if (text == null) continue;
+                string displayCategory = text;
+                foreach (ConfigParam parameter in Global.cpd.project.Config.Configurations)
+                {
+                    if (parameter.Category == text)
+                    {
+                        displayCategory = parameter.DisplayCategory;
+                        if (displayCategory != text) break;
+                    }
+                }
+                ConfigSelector.Items.Add(displayCategory);
             }
             ConfigSelector.SelectedIndex = 0;
         }
@@ -139,7 +154,7 @@ namespace MasaoPlus.Controls
         private void AddConfigurationRow(ConfigParam configParam, int originalIndex)
         {
             OrigIdx.Add(originalIndex);
-            ConfView.Rows.Add([configParam.Description, configParam.Value]);
+            ConfView.Rows.Add([configParam.DisplayDescription, configParam.Value]);
 
             int rowIndex = OrigIdx.Count - 1;
             SetupCellForConfigType(configParam, rowIndex);
@@ -245,15 +260,15 @@ namespace MasaoPlus.Controls
             {
                 FlatStyle = FlatStyle.Popup
             };
-            cell.Items.AddRange(configParam.ListItems);
+            AddListItems(cell, configParam);
 
             if (int.TryParse(configParam.Value, out int num) && num <= cell.Items.Count && num > 0)
             {
-                cell.Value = configParam.ListItems[num - 1];
+                cell.Value = cell.Items[num - 1];
             }
             else
             {
-                cell.Value = configParam.ListItems[0];
+                cell.Value = cell.Items[0];
             }
 
             ConfView[1, rowIndex] = cell;
@@ -265,7 +280,7 @@ namespace MasaoPlus.Controls
             {
                 FlatStyle = FlatStyle.Popup
             };
-            cell.Items.AddRange(configParam.ListItems);
+            AddListItems(cell, configParam);
 
             int MaxAthleticNumber = Global.cpd.runtime.Definitions.MaxAthleticNumber;
             if (int.TryParse(configParam.Value, out int num) &&
@@ -273,19 +288,27 @@ namespace MasaoPlus.Controls
             {
                 if (num <= MaxAthleticNumber)
                 {
-                    cell.Value = configParam.ListItems[num - 1];
+                    cell.Value = cell.Items[num - 1];
                 }
                 else
                 {
-                    cell.Value = configParam.ListItems[num - (1001 - MaxAthleticNumber)];
+                    cell.Value = cell.Items[num - (1001 - MaxAthleticNumber)];
                 }
             }
             else
             {
-                cell.Value = configParam.ListItems[0];
+                cell.Value = cell.Items[0];
             }
 
             ConfView[1, rowIndex] = cell;
+        }
+
+        private static void AddListItems(DataGridViewComboBoxCell cell, ConfigParam configParam)
+        {
+            for (int i = 0; i < configParam.ListItems.Length; i++)
+            {
+                cell.Items.Add(new ListItem(configParam.GetDisplayListItem(i)));
+            }
         }
 
         private void SetupColorCell(ConfigParam configParam, int rowIndex)

@@ -16,6 +16,12 @@ namespace MasaoPlus
         [XmlElement("description")]
         public string Description;
 
+        [XmlElement("category")]
+        public string Category;
+
+        [XmlElement("list")]
+        public string[] ListItems;
+
         internal static string Get(LocalizedRuntimeText[] translations, string fallback, Func<LocalizedRuntimeText, string> select)
         {
             for (CultureInfo culture = CultureInfo.CurrentUICulture; !culture.Equals(CultureInfo.InvariantCulture); culture = culture.Parent)
