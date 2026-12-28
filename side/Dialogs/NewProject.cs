@@ -19,7 +19,7 @@ namespace MasaoPlus.Dialogs
         {
             RuntimeSet.DropDownWidth = Width - RuntimeSet.Left;
             RootDir.Text = Global.config.lastData.ProjDirF;
-            OK.Text = "お待ちください...";
+            OK.Text = DialogText.Get("PleaseWait");
             OK.Enabled = false;
         }
 
@@ -29,7 +29,7 @@ namespace MasaoPlus.Dialogs
             string runtimeDirectory = Global.definition.GetRuntimeDirectoryPath();
             if (!Directory.Exists(runtimeDirectory))
             {
-                MessageBox.Show($"ランタイムフォルダが見つかりません。{Environment.NewLine}Sideを再インストールしてください。", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("RuntimeFolderMissing", Environment.NewLine), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Cancel;
                 Close();
                 return;
@@ -57,23 +57,23 @@ namespace MasaoPlus.Dialogs
                             }
                             else
                             {
-                                MessageBox.Show($"必須ファイルが欠落しています。{Environment.NewLine}{Path.GetFileName(text)} : {string.Join(",", array2)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                MessageBox.Show(DialogText.Get("RequiredFilesMissing", Environment.NewLine, Path.GetFileName(text), string.Join(",", array2)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                             }
                         }
                     }
                     else
                     {
-                        MessageBox.Show($"ランタイムフォルダが見つかりません:{Path.GetFileName(text)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("RuntimeFolderForFileMissing", Path.GetFileName(text)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"読み込めませんでした:{Path.GetFileName(text)}{Environment.NewLine}{ex.Message}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(DialogText.Get("RuntimeLoadFailed", Path.GetFileName(text), Environment.NewLine, ex.Message), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
             }
             if (RuntimeSet.Items.Count == 0)
             {
-                MessageBox.Show("利用可能なランタイムがありません。", "ランタイムロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("NoAvailableRuntime"), DialogText.Get("RuntimeLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Cancel;
                 Close();
             }
@@ -193,7 +193,7 @@ namespace MasaoPlus.Dialogs
         private void RootDirBrowse_Click(object sender, EventArgs e)
         {
             using FolderBrowserDialog folderBrowserDialog = new();
-            folderBrowserDialog.Description = "プロジェクトのルートディレクトリを選択してください。";
+            folderBrowserDialog.Description = DialogText.Get("ProjectRootDirectoryPrompt");
             folderBrowserDialog.SelectedPath = RootDir.Text;
             if (folderBrowserDialog.ShowDialog() == DialogResult.OK)
             {
@@ -205,7 +205,7 @@ namespace MasaoPlus.Dialogs
         {
             using OpenFileDialog openFileDialog = new();
             openFileDialog.DefaultExt = "*.gif";
-            openFileDialog.Filter = "画像(*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = DialogText.Get("ImageFilterGifPngBmp");
             if (MapChip.Text != "")
             {
                 openFileDialog.FileName = MapChip.Text;
@@ -224,7 +224,7 @@ namespace MasaoPlus.Dialogs
         {
             using OpenFileDialog openFileDialog = new();
             openFileDialog.DefaultExt = "*.gif";
-            openFileDialog.Filter = "画像(*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = DialogText.Get("ImageFilterGifPngBmp");
             if (MapChip.Text != "")
             {
                 openFileDialog.FileName = LayerPattern.Text;
@@ -243,7 +243,7 @@ namespace MasaoPlus.Dialogs
         {
             using OpenFileDialog openFileDialog = new();
             openFileDialog.DefaultExt = "*.gif";
-            openFileDialog.Filter = "画像(*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = DialogText.Get("ImageFilterCommonFormats");
             if (TitleImage.Text != "")
             {
                 openFileDialog.FileName = TitleImage.Text;
@@ -262,7 +262,7 @@ namespace MasaoPlus.Dialogs
         {
             using OpenFileDialog openFileDialog = new();
             openFileDialog.DefaultExt = "*.gif";
-            openFileDialog.Filter = "画像(*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = DialogText.Get("ImageFilterCommonFormats");
             if (EndingImage.Text != "")
             {
                 openFileDialog.FileName = EndingImage.Text;
@@ -281,7 +281,7 @@ namespace MasaoPlus.Dialogs
         {
             using OpenFileDialog openFileDialog = new();
             openFileDialog.DefaultExt = "*.gif";
-            openFileDialog.Filter = "画像(*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = DialogText.Get("ImageFilterCommonFormats");
             if (GameoverImage.Text != "")
             {
                 openFileDialog.FileName = GameoverImage.Text;
@@ -302,11 +302,11 @@ namespace MasaoPlus.Dialogs
             try
             {
                 Enabled = false;
-                OK.Text = "生成中...";
+                OK.Text = DialogText.Get("GeneratingProject");
                 OK.Refresh();
                 Global.config.lastData.ProjDir = RootDir.Text;
                 string text = Path.Combine(RootDir.Text, ProjectName.Text);
-                if (Directory.Exists(text) && MessageBox.Show($"ディレクトリ{Environment.NewLine}\"{text}\"{Environment.NewLine}はすでに存在します。{Environment.NewLine}中に含まれるファイルは上書きされてしまう事があります。{Environment.NewLine}続行しますか？", "プロジェクト生成警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+                if (Directory.Exists(text) && MessageBox.Show(DialogText.Get("ExistingDirectoryWarning", Environment.NewLine, text), DialogText.Get("ProjectCreationWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                 {
                     return;
                 }
@@ -356,7 +356,7 @@ namespace MasaoPlus.Dialogs
                     if (!(Path.GetFileName(text4) == project.Runtime.Definitions.Configurations) && !list.Contains(Path.GetFileName(text4)))
                     {
                         string text5 = Path.Combine(text, Path.GetFileName(text4));
-                        if (!File.Exists(text5) || MessageBox.Show($"{text5}{Environment.NewLine}はすでに存在しています。{Environment.NewLine}上書きしてもよろしいですか？", "上書きの警告", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
+                        if (!File.Exists(text5) || MessageBox.Show(DialogText.Get("OverwriteFilePathPrompt", text5, Environment.NewLine), DialogText.Get("ProjectOverwriteWarningTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
                         {
                             File.Copy(text4, text5, true);
                         }
@@ -395,7 +395,7 @@ namespace MasaoPlus.Dialogs
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクト生成に失敗しました。{Environment.NewLine}{ex.Message}{Environment.NewLine}{ex.StackTrace}", "プロジェクト生成エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("ProjectCreationFailed", Environment.NewLine, ex.Message, ex.StackTrace), DialogText.Get("ProjectCreationErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             finally

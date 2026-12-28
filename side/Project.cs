@@ -66,7 +66,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクトファイルを開けませんでした。{Environment.NewLine}{ex.Message}", "オープン失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core014", Environment.NewLine, ex.Message), CoreText.Get("Core017"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 result = null;
             }
             return result;
@@ -96,7 +96,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクトの保存に失敗しました。{Environment.NewLine}{ex.Message}", "保存失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core018", Environment.NewLine, ex.Message), CoreText.Get("Core020"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 

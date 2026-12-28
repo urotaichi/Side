@@ -39,12 +39,12 @@ namespace MasaoPlus
                     }
                     Process testrun = Global.state.Testrun;
                     Enabled = false;
-                    Status.Text = "統合ブラウザは利用不可能です。";
+                    Status.Text = CoreText.Get("Core044");
                     return false;
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"ブラウザを起動できませんでした。{Environment.NewLine}{ex.Message}", "外部アプリケーション起動エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(CoreText.Format("Core045", Environment.NewLine, ex.Message), CoreText.Get("Core046"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
                 return true;
             }
@@ -131,7 +131,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"ブラウザを起動できませんでした。{Environment.NewLine}{ex.Message}", "外部アプリケーション起動エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core045", Environment.NewLine, ex.Message), CoreText.Get("Core046"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 
@@ -189,14 +189,14 @@ namespace MasaoPlus
             Back.ImageTransparentColor = Color.Magenta;
             Back.Name = "Back";
             Back.Size = LogicalToDeviceUnits(new Size(23, 22));
-            Back.Text = "戻る";
+            Back.Text = CoreText.Get("Core047");
             Back.Click += Back_Click;
             Forward.DisplayStyle = ToolStripItemDisplayStyle.Image;
             Forward.Image = new IconImageView(DeviceDpi, Resources.next).View();
             Forward.ImageTransparentColor = Color.Magenta;
             Forward.Name = "Forward";
             Forward.Size = LogicalToDeviceUnits(new Size(23, 22));
-            Forward.Text = "進む";
+            Forward.Text = CoreText.Get("Core048");
             Forward.Click += Forward_Click;
             toolStripSeparator1.Name = "toolStripSeparator1";
             toolStripSeparator1.Size = LogicalToDeviceUnits(new Size(6, 25));
@@ -205,14 +205,14 @@ namespace MasaoPlus
             Reload.ImageTransparentColor = Color.Magenta;
             Reload.Name = "Reload";
             Reload.Size = LogicalToDeviceUnits(new Size(23, 22));
-            Reload.Text = "更新";
+            Reload.Text = CoreText.Get("Core049");
             Reload.Click += Reload_Click;
             ReRun.DisplayStyle = ToolStripItemDisplayStyle.Image;
             ReRun.Image = new IconImageView(DeviceDpi, Resources.testrunstage).View();
             ReRun.ImageTransparentColor = Color.Magenta;
             ReRun.Name = "ReRun";
             ReRun.Size = LogicalToDeviceUnits(new Size(23, 22));
-            ReRun.Text = "再度テストラン";
+            ReRun.Text = CoreText.Get("Core050");
             ReRun.Click += ReRun_Click;
             toolStripSeparator2.Name = "toolStripSeparator2";
             toolStripSeparator2.Size = new Size(6, 25);
@@ -226,7 +226,7 @@ namespace MasaoPlus
             OnWeb.ImageTransparentColor = Color.Magenta;
             OnWeb.Name = "OnWeb";
             OnWeb.Size = LogicalToDeviceUnits(new Size(23, 22));
-            OnWeb.Text = "関連付けられたブラウザで開く";
+            OnWeb.Text = CoreText.Get("Core051");
             OnWeb.Click += OnWeb_Click;
             MainStatusStrip.Items.AddRange(
             [
@@ -241,7 +241,7 @@ namespace MasaoPlus
             Status.Name = "Status";
             Status.Size = LogicalToDeviceUnits(new Size(297, 18));
             Status.Spring = true;
-            Status.Text = "完了";
+            Status.Text = CoreText.Get("Core052");
             Status.TextAlign = ContentAlignment.MiddleLeft;
             //this.Progress.Name = "Progress";
             //this.Progress.Size = new Size(100, 17);
@@ -297,7 +297,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"WebView2 の初期化に失敗しました。{Environment.NewLine}{ex.Message}", "WebView2 初期化エラー", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(CoreText.Format("Core053", Environment.NewLine, ex.Message), CoreText.Get("Core054"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

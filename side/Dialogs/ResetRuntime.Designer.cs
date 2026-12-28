@@ -38,7 +38,7 @@
 			this.label1.Name = "label1";
 			this.label1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(326, 48));
 			this.label1.TabIndex = 0;
-			this.label1.Text = "変更後、移行できない設定値は初期状態へ戻ります。\r\n移行元にあったファイルは上書きされることがあります。\r\nレイヤー未使用から使用へ移行する場合、画像の設定が必要です。\r\nまた、完全にデータを移行できないことがあります。ご注意ください。";
+			this.label1.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_label1_Text");
 			this.RuntimeView.Columns.AddRange(new global::System.Windows.Forms.ColumnHeader[]
 			{
 				this.RTN,
@@ -55,18 +55,18 @@
 			this.RuntimeView.TabIndex = 1;
 			this.RuntimeView.UseCompatibleStateImageBehavior = false;
 			this.RuntimeView.View = global::System.Windows.Forms.View.Details;
-			this.RTN.Text = "ランタイム名";
+			this.RTN.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_RTN_Text");
 			this.RTN.Width = base.LogicalToDeviceUnits(250);
-			this.Author.Text = "作者";
+			this.Author.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_Author_Text");
 			this.Author.Width = base.LogicalToDeviceUnits(100);
-			this.ELayer.Text = "レイヤー";
+			this.ELayer.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_ELayer_Text");
 			this.ELayer.Width = base.LogicalToDeviceUnits(60);
 			this.Cancel.DialogResult = global::System.Windows.Forms.DialogResult.Cancel;
 			this.Cancel.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(358), base.LogicalToDeviceUnits(290));
 			this.Cancel.Name = "Cancel";
 			this.Cancel.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(112, 28));
 			this.Cancel.TabIndex = 2;
-			this.Cancel.Text = "キャンセル";
+			this.Cancel.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_Cancel_Text");
 			this.Cancel.UseVisualStyleBackColor = true;
 			this.Accept.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(240), base.LogicalToDeviceUnits(290));
 			this.Accept.Name = "Accept";
@@ -87,14 +87,14 @@
 			this.groupBox1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(457, 86));
 			this.groupBox1.TabIndex = 5;
 			this.groupBox1.TabStop = false;
-			this.groupBox1.Text = "警告";
+			this.groupBox1.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_groupBox1_Text");
 			this.label2.AutoSize = true;
 			this.label2.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(12), base.LogicalToDeviceUnits(12));
 			this.label2.Margin = new global::System.Windows.Forms.Padding(3);
 			this.label2.Name = "label2";
 			this.label2.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(406, 12));
 			this.label2.TabIndex = 1;
-			this.label2.Text = "最新版のランタイム定義への差し替えや、別のランタイム定義への切り替えができます。";
+			this.label2.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_label2_Text");
 			this.groupBox2.Controls.Add(this.NoTouch);
 			this.groupBox2.Controls.Add(this.ChipMethod);
 			this.groupBox2.Controls.Add(this.PutNullChip);
@@ -104,22 +104,22 @@
 			this.groupBox2.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(456, 64));
 			this.groupBox2.TabIndex = 6;
 			this.groupBox2.TabStop = false;
-			this.groupBox2.Text = "ステージデータ移行モード";
+			this.groupBox2.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_groupBox2_Text");
 			this.NoTouch.AutoSize = true;
 			this.NoTouch.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(313), base.LogicalToDeviceUnits(44));
 			this.NoTouch.Name = "NoTouch";
 			this.NoTouch.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(137, 16));
 			this.NoTouch.TabIndex = 5;
-			this.NoTouch.Text = "手を加えない(&N)[!危険]";
+			this.NoTouch.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_NoTouch_Text");
 			this.NoTouch.UseVisualStyleBackColor = true;
 			this.NoTouch.CheckedChanged += new global::System.EventHandler(this.NoTouch_CheckedChanged);
 			this.ChipMethod.DropDownStyle = global::System.Windows.Forms.ComboBoxStyle.DropDownList;
 			this.ChipMethod.FormattingEnabled = true;
 			this.ChipMethod.Items.AddRange(new object[]
 			{
-				"文字で合わせる",
-				"マップチップの位置で合わせる",
-				"定義リストの順番で合わせる"
+				DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_ChipMethod_Text"),
+				DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_ChipMethod_TilePosition"),
+				DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_ChipMethod_DefinitionOrder")
 			});
 			this.ChipMethod.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(127), base.LogicalToDeviceUnits(18));
 			this.ChipMethod.Name = "ChipMethod";
@@ -133,7 +133,7 @@
 			this.PutNullChip.Name = "PutNullChip";
 			this.PutNullChip.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(291, 16));
 			this.PutNullChip.TabIndex = 3;
-			this.PutNullChip.Text = "適合しなかったら空白(新チップ定義の1番目)で埋める(&S)";
+			this.PutNullChip.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_PutNullChip_Text");
 			this.PutNullChip.UseVisualStyleBackColor = true;
 			this.ChipDefinitionValidation.AutoSize = true;
 			this.ChipDefinitionValidation.Checked = true;
@@ -142,7 +142,7 @@
 			this.ChipDefinitionValidation.Name = "ChipDefinitionValidation";
 			this.ChipDefinitionValidation.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(113, 16));
 			this.ChipDefinitionValidation.TabIndex = 2;
-			this.ChipDefinitionValidation.Text = "チップ定義照合(&V)";
+			this.ChipDefinitionValidation.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_ChipDefinitionValidation_Text");
 			this.ChipDefinitionValidation.UseVisualStyleBackColor = true;
 			this.ChipDefinitionValidation.CheckedChanged += new global::System.EventHandler(this.ChipDefinitionValidation_CheckedChanged);
 			base.AcceptButton = this.Accept;
@@ -163,7 +163,7 @@
 			base.ShowIcon = false;
 			base.ShowInTaskbar = false;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "ランタイムの再セット";
+			this.Text = DesignerText.Get("DesignerText_side_Dialogs_ResetRuntime_Form_Text");
 			base.Shown += new global::System.EventHandler(this.ResetRuntime_Shown);
 			this.groupBox1.ResumeLayout(false);
 			this.groupBox1.PerformLayout();

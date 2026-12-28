@@ -25,7 +25,7 @@ namespace MasaoPlus.Dialogs
             TargetFile.Text = ParseFile;
             ProjectName.Text = Path.GetFileNameWithoutExtension(ParseFile);
             RootDir.Text = Global.config.lastData.ProjDirF;
-            OK.Text = "お待ちください...";
+            OK.Text = DialogText.Get("PleaseWait");
             OK.Enabled = false;
         }
 
@@ -35,7 +35,7 @@ namespace MasaoPlus.Dialogs
             string runtimeDirectory = Global.definition.GetRuntimeDirectoryPath();
             if (!Directory.Exists(runtimeDirectory))
             {
-                MessageBox.Show($"ランタイムフォルダが見つかりません。{Environment.NewLine}Sideを再インストールしてください。", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("RuntimeFolderMissing", Environment.NewLine), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Cancel;
                 Close();
                 return;
@@ -69,23 +69,23 @@ namespace MasaoPlus.Dialogs
                             }
                             else
                             {
-                                MessageBox.Show($"必須ファイルが欠落しています。{Environment.NewLine}{Path.GetFileName(text)} : {string.Join(",", array2)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                MessageBox.Show(DialogText.Get("RequiredFilesMissing", Environment.NewLine, Path.GetFileName(text), string.Join(",", array2)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                             }
                         }
                     }
                     else
                     {
-                        MessageBox.Show($"ランタイムフォルダが見つかりません:{Path.GetFileName(text)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("RuntimeFolderForFileMissing", Path.GetFileName(text)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"読み込めませんでした:{Path.GetFileName(text)}{Environment.NewLine}{ex.Message}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(DialogText.Get("RuntimeLoadFailed", Path.GetFileName(text), Environment.NewLine, ex.Message), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
             }
             if (RuntimeSet.Items.Count == 0)
             {
-                MessageBox.Show("利用可能なランタイムがありません。", "ランタイムロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("NoAvailableRuntime"), DialogText.Get("RuntimeLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Cancel;
                 Close();
             }
@@ -100,7 +100,7 @@ namespace MasaoPlus.Dialogs
         private void RootDirBrowse_Click(object sender, EventArgs e)
         {
             using FolderBrowserDialog folderBrowserDialog = new();
-            folderBrowserDialog.Description = "プロジェクトのルートディレクトリを選択してください。";
+            folderBrowserDialog.Description = DialogText.Get("ProjectRootDirectoryPrompt");
             folderBrowserDialog.SelectedPath = RootDir.Text;
             if (folderBrowserDialog.ShowDialog() == DialogResult.OK)
             {
@@ -138,13 +138,13 @@ namespace MasaoPlus.Dialogs
             try
             {
                 Enabled = false;
-                OK.Text = "生成中...";
+                OK.Text = DialogText.Get("GeneratingProject");
                 OK.Refresh();
-                StatusText.Text = "プロジェクト生成準備中...";
+                StatusText.Text = DialogText.Get("ProjectGenerationProgress");
                 StatusText.Refresh();
                 Global.config.lastData.ProjDir = RootDir.Text;
                 string text = Path.Combine(RootDir.Text, ProjectName.Text);
-                if (Directory.Exists(text) && MessageBox.Show($"ディレクトリ{Environment.NewLine}\"{text}\"{Environment.NewLine}はすでに存在します。{Environment.NewLine}中に含まれるファイルは上書きされてしまう事があります。{Environment.NewLine}続行しますか？", "プロジェクト生成警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+                if (Directory.Exists(text) && MessageBox.Show(DialogText.Get("ExistingDirectoryWarning", Environment.NewLine, text), DialogText.Get("ProjectCreationWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                 {
                     return;
                 }
@@ -157,7 +157,7 @@ namespace MasaoPlus.Dialogs
                     Config = ConfigurationOwner.LoadXML(Path.Combine(text2, runtimedatas[RuntimeSet.SelectedIndex].Definitions.Configurations))
                 };
                 ChipDataClass chipDataClass = Project.SetAllStageData(project, text2);
-                StatusText.Text = "HTMLデータ取得準備中...";
+                StatusText.Text = DialogText.Get("HtmlDataPreparation");
                 StatusText.Refresh();
                 string input = "";
                 try
@@ -166,7 +166,7 @@ namespace MasaoPlus.Dialogs
                 }
                 catch
                 {
-                    MessageBox.Show("ファイルをロードできませんでした。", "コンバート失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(DialogText.Get("HtmlFileLoadFailed"), DialogText.Get("ConversionFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     DialogResult = DialogResult.Cancel;
                     Close();
                 }
@@ -186,7 +186,7 @@ namespace MasaoPlus.Dialogs
                         project.Runtime.DefaultConfigurations.FooterHTML = match.Value;
                     }
                 }
-                StatusText.Text = "HTMLデータ取得中...";
+                StatusText.Text = DialogText.Get("HtmlDataRetrieving");
                 StatusText.Refresh();
 
                 Dictionary<string, string> dictionary = [];
@@ -202,7 +202,7 @@ namespace MasaoPlus.Dialogs
                     if (jsEnd == -1) // scriptタグが見つからない場合（外部JSファイル）は最後まで読む
                     {
                         jsEnd = input.Length;
-                        StatusText.Text = "JSデータ取得中...";
+                        StatusText.Text = DialogText.Get("JsDataRetrieving");
                         StatusText.Refresh();
                     }
                     if (jsEnd > jsStart)
@@ -226,7 +226,7 @@ namespace MasaoPlus.Dialogs
                             if (scriptContent.Contains("\"" + param) || scriptContent.Contains("'" + param))
                             {
                                 // 正男パラメータを含むスクリプトを発見したので解析
-                                StatusText.Text = "スクリプト内のパラメータ解析中...";
+                                StatusText.Text = DialogText.Get("ScriptParameterParsing");
                                 StatusText.Refresh();
 
                                 // 共通関数を使用してJavaScriptコードを処理
@@ -251,7 +251,7 @@ namespace MasaoPlus.Dialogs
                         // フォーマットバージョンの確認
                         if (rootJsonElement.TryGetProperty("masao-json-format-version", out var formatVersion))
                         {
-                            StatusText.Text = "JSONデータ取得中...";
+                            StatusText.Text = DialogText.Get("JsonDataRetrieving");
                             StatusText.Refresh();
                             // パラメータの読み込み
                             if (rootJsonElement.TryGetProperty("params", out var parameters))
@@ -331,7 +331,7 @@ namespace MasaoPlus.Dialogs
                     }
                 }
 
-                StatusText.Text = "マップソース生成中...";
+                StatusText.Text = DialogText.Get("MapSourceGenerating");
                 StatusText.Refresh();
                 HtmlParserHelper.GetMapSource(ref project.MapData.Strings, project.Runtime.Definitions.MapName, project.Runtime.Definitions.MapSize, ref dictionary, chipDataClass.WorldChip);
 
@@ -341,7 +341,7 @@ namespace MasaoPlus.Dialogs
 
                     try
                     {
-                        StatusText.Text = "カスタムパーツ解析中...";
+                        StatusText.Text = DialogText.Get("CustomPartsParsing");
                         StatusText.Refresh();
                         // JavaScriptの文字列をJSONに変換
                         mapData = mapData.Trim();
@@ -472,7 +472,7 @@ namespace MasaoPlus.Dialogs
                             project.CustomPartsDefinition = [.. customPartsList];
                         }
 
-                        StatusText.Text = "ステージデータ変換中...";
+                        StatusText.Text = DialogText.Get("StageDataConverting");
                         StatusText.Refresh();
                         // ステージデータの読み込み
                         project.Use3rdMapData = true;
@@ -503,7 +503,7 @@ namespace MasaoPlus.Dialogs
                             stages.AddRange(Enumerable.Repeat(default(JsonElement), 4 - stages.Count));
                         }
 
-                        StatusText.Text = "ステージサイズ設定中...";
+                        StatusText.Text = DialogText.Get("StageSizeSetting");
                         StatusText.Refresh();
                         for (int stageIndex = 0; stageIndex < stages.Count; stageIndex++)
                         {
@@ -531,7 +531,7 @@ namespace MasaoPlus.Dialogs
                                         {
                                             sizeY = Global.state.MaximumStageSize.Height;
                                         }
-                                        MessageBox.Show($"マップサイズがSideで扱える最大値({Global.state.MaximumStageSize.Width}×{Global.state.MaximumStageSize.Height})を超えています。\nサイズを{Global.state.MaximumStageSize.Width}×{Global.state.MaximumStageSize.Height}に制限します。", "警告", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        MessageBox.Show(DialogText.Get("MaximumMapSizeWarning", Global.state.MaximumStageSize.Width, Global.state.MaximumStageSize.Height, Environment.NewLine), DialogText.Get("WarningTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                     }
                                     try
                                     {
@@ -726,7 +726,7 @@ namespace MasaoPlus.Dialogs
                                 }
                             }
 
-                            StatusText.Text = $"ステージソース生成中[{stageIndex + 1}/4]...";
+                            StatusText.Text = DialogText.Get("StageSourceGenerating", stageIndex + 1);
                             StatusText.Refresh();
                             // レイヤーデータの読み込み
                             try
@@ -789,36 +789,36 @@ namespace MasaoPlus.Dialogs
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"マップデータの解析に失敗しました。{Environment.NewLine}{ex.Message}",
-                            "マップデータ解析エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(DialogText.Get("MapDataParseFailed", Environment.NewLine, ex.Message),
+                            DialogText.Get("MapDataParseErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 else
                 {
-                    StatusText.Text = "ステージソース生成中[1/4]...";
+                    StatusText.Text = DialogText.Get("StageSourceGenerating", 1);
                     StatusText.Refresh();
                     HtmlParserHelper.GetMapSource(ref project.StageData.Strings, project.Runtime.Definitions.ParamName, project.Runtime.Definitions.StageSize, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
-                    StatusText.Text = "ステージソース生成中[2/4]...";
+                    StatusText.Text = DialogText.Get("StageSourceGenerating", 2);
                     StatusText.Refresh();
                     HtmlParserHelper.GetMapSource(ref project.StageData2.Strings, project.Runtime.Definitions.ParamName2, project.Runtime.Definitions.StageSize2, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
-                    StatusText.Text = "ステージソース生成中[3/4]...";
+                    StatusText.Text = DialogText.Get("StageSourceGenerating", 3);
                     StatusText.Refresh();
                     HtmlParserHelper.GetMapSource(ref project.StageData3.Strings, project.Runtime.Definitions.ParamName3, project.Runtime.Definitions.StageSize3, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
-                    StatusText.Text = "ステージソース生成中[4/4]...";
+                    StatusText.Text = DialogText.Get("StageSourceGenerating", 4);
                     StatusText.Refresh();
                     HtmlParserHelper.GetMapSource(ref project.StageData4.Strings, project.Runtime.Definitions.ParamName4, project.Runtime.Definitions.StageSize4, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
                     if (project.Runtime.Definitions.LayerSize.bytesize != 0)
                     {
-                        StatusText.Text = "レイヤーソース生成中[1/4]...";
+                        StatusText.Text = DialogText.Get("LayerSourceGenerating", 1);
                         StatusText.Refresh();
                         HtmlParserHelper.GetMapSource(ref project.LayerData[0].Strings, project.Runtime.Definitions.LayerName, project.Runtime.Definitions.LayerSize, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
-                        StatusText.Text = "レイヤーソース生成中[2/4]...";
+                        StatusText.Text = DialogText.Get("LayerSourceGenerating", 2);
                         StatusText.Refresh();
                         HtmlParserHelper.GetMapSource(ref project.LayerData2[0].Strings, project.Runtime.Definitions.LayerName2, project.Runtime.Definitions.LayerSize2, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
-                        StatusText.Text = "レイヤーソース生成中[3/4]...";
+                        StatusText.Text = DialogText.Get("LayerSourceGenerating", 3);
                         StatusText.Refresh();
                         HtmlParserHelper.GetMapSource(ref project.LayerData3[0].Strings, project.Runtime.Definitions.LayerName3, project.Runtime.Definitions.LayerSize3, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
-                        StatusText.Text = "レイヤーソース生成中[4/4]...";
+                        StatusText.Text = DialogText.Get("LayerSourceGenerating", 4);
                         StatusText.Refresh();
                         HtmlParserHelper.GetMapSource(ref project.LayerData4[0].Strings, project.Runtime.Definitions.LayerName4, project.Runtime.Definitions.LayerSize4, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
                     }
@@ -829,7 +829,7 @@ namespace MasaoPlus.Dialogs
                         var ForegroundMapData = new string[project.Runtime.Definitions.LayerSize.y];
                         if(HtmlParserHelper.GetMapSource(ref ForegroundMapData, "layer2-{0}-{1}", project.Runtime.Definitions.LayerSize, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit))
                         {
-                            StatusText.Text = "前面レイヤー処理中...";
+                            StatusText.Text = DialogText.Get("ForegroundLayerProcessing");
                             StatusText.Refresh();
 
                             project.Use3rdMapData = true;
@@ -841,7 +841,7 @@ namespace MasaoPlus.Dialogs
                                 }
                                 project.Runtime.Definitions.LayerSize.mainOrder = 1;
 
-                                StatusText.Text = "ステージデータを第3マップデータ形式に変換中...";
+                                StatusText.Text = DialogText.Get("ConvertStageToMap3");
                                 StatusText.Refresh();
 
                                 // ステージデータをLayerDataに追加
@@ -859,7 +859,7 @@ namespace MasaoPlus.Dialogs
                     }
                 }
 
-                StatusText.Text = "パラメータ反映中...";
+                StatusText.Text = DialogText.Get("ApplyingParameters");
                 StatusText.Refresh();
 
                 var s = string.Join(string.Empty, project.MapData);
@@ -1199,7 +1199,7 @@ namespace MasaoPlus.Dialogs
                     if (!(Path.GetFileName(text3) == project.Runtime.Definitions.Configurations))
                     {
                         string text4 = Path.Combine(text, Path.GetFileName(text3));
-                        if (!File.Exists(text4) || MessageBox.Show($"{text4}{Environment.NewLine}はすでに存在しています。{Environment.NewLine}上書きしてもよろしいですか？", "上書きの警告", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
+                        if (!File.Exists(text4) || MessageBox.Show(DialogText.Get("OverwriteFilePathPrompt", text4, Environment.NewLine), DialogText.Get("ProjectOverwriteWarningTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
                         {
                             File.Copy(text3, text4, true);
                         }
@@ -1216,7 +1216,7 @@ namespace MasaoPlus.Dialogs
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクト生成に失敗しました。{Environment.NewLine}{ex.Message}{Environment.NewLine}{ex.StackTrace}", "プロジェクト生成エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("ProjectCreationFailed", Environment.NewLine, ex.Message, ex.StackTrace), DialogText.Get("ProjectCreationErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             finally

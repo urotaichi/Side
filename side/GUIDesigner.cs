@@ -139,7 +139,7 @@ namespace MasaoPlus
         private void ApplyBuffer(int newBufferCurrent)
         {
             Global.state.EditFlag = true;
-            Global.MainWnd.UpdateStatus("描画しています...");
+            Global.MainWnd.UpdateStatus(CoreText.Get("Core081"));
             BufferCurrent = newBufferCurrent;
             LayerObject clonedBuffer = (LayerObject)StageBuffer[BufferCurrent].Clone();
 
@@ -194,7 +194,7 @@ namespace MasaoPlus
             ChangeBufferInvoke?.Invoke();
             StageSourceToDrawBuffer();
             Refresh();
-            Global.MainWnd.UpdateStatus("完了");
+            Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
         }
 
         public void Undo()
@@ -1470,7 +1470,7 @@ namespace MasaoPlus
                 case CopyPasteTool.Paste:
                     {
                         EnsureScroll(e.X, e.Y);
-                        Global.MainWnd.UpdateStatus("描画しています...");
+                        Global.MainWnd.UpdateStatus(CoreText.Get("Core081"));
                         Rectangle rectangle = new(MouseLastPoint, GetBufferSize());
                         string[] array = ClipedString.Split(
                         [
@@ -1518,7 +1518,7 @@ namespace MasaoPlus
                         AddBuffer();
                         MousePressed = false;
                         DrawMode = DirectDrawMode.None;
-                        Global.MainWnd.UpdateStatus("完了");
+                        Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                         Refresh();
                         return;
                     }
@@ -1541,7 +1541,7 @@ namespace MasaoPlus
                             MouseLastPoint = MouseStartPoint;
                             return;
                         case EditTool.Fill:
-                            Global.MainWnd.UpdateStatus("塗り潰しています...");
+                            Global.MainWnd.UpdateStatus(CoreText.Get("Core082"));
                             FillStart(Global.state.CurrentChip,
                                 new Point(
                                     (int)(
@@ -1555,7 +1555,7 @@ namespace MasaoPlus
                             StageSourceToDrawBuffer();
                             AddBuffer();
                             Refresh();
-                            Global.MainWnd.UpdateStatus("完了");
+                            Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                             return;
                         default:
                             return;
@@ -1940,13 +1940,13 @@ namespace MasaoPlus
                                 {
                                     Global.MainWnd.CopyPasteInit();
                                     Refresh();
-                                    Global.MainWnd.UpdateStatus("選択範囲が異常です。処理を実行できません");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core083"));
                                     break;
                                 }
                                 Clipboard.SetText(stringBuilder.ToString());
                                 if (CopyPaste == CopyPasteTool.Cut)
                                 {
-                                    Global.MainWnd.UpdateStatus("切り取りしています...");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core084"));
                                     for (int j = rectangle.Top; j <= rectangle.Bottom; j++)
                                     {
                                         if (Global.state.Use3rdMapDataCurrently)
@@ -1998,7 +1998,7 @@ namespace MasaoPlus
                                 }
                             }
                             Global.MainWnd.CopyPasteInit();
-                            Global.MainWnd.UpdateStatus("完了");
+                            Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                             Refresh();
                             return;
                         }
@@ -2011,7 +2011,7 @@ namespace MasaoPlus
                                 GUIDesigner_MouseMove(sender, e);
                                 AddBuffer();
                                 SavePrevDrawnLayer(Global.state.EditingForeground);
-                                Global.MainWnd.UpdateStatus("完了");
+                                Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                                 return;
                             case EditTool.Line:
                                 {
@@ -2042,7 +2042,7 @@ namespace MasaoPlus
                                         dr.Height = MouseLastPoint.Y - MouseStartPoint.Y;
                                         num2--;
                                     }
-                                    Global.MainWnd.UpdateStatus("線を描画しています...");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core085"));
                                     if (Global.state.EditingForeground)
                                     {
                                         using (Graphics graphics2 = Graphics.FromImage(ForeLayerBmp))
@@ -2057,14 +2057,14 @@ namespace MasaoPlus
                                     }
                                 IL_5AE:
                                     AddBuffer();
-                                    Global.MainWnd.UpdateStatus("完了");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                                     Refresh();
                                     return;
                                 }
                             case EditTool.Rect:
                                 {
                                     EnsureScroll(e.X, e.Y);
-                                    Global.MainWnd.UpdateStatus("描画しています...");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core081"));
                                     Rectangle rectangle2 = default;
                                     if (MouseStartPoint.X > MouseLastPoint.X)
                                     {
@@ -2116,7 +2116,7 @@ namespace MasaoPlus
                                     StageSourceToDrawBuffer();
                                     AddBuffer();
                                     DrawMode = DirectDrawMode.None;
-                                    Global.MainWnd.UpdateStatus("完了");
+                                    Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                                     Refresh();
                                     return;
                                 }
@@ -2753,12 +2753,12 @@ namespace MasaoPlus
             QuickTestRun.Name = "QuickTestRun";
             QuickTestRun.ShortcutKeyDisplayString = "MiddleClick";
             QuickTestRun.Size = LogicalToDeviceUnits(new Size(274, 22));
-            QuickTestRun.Text = "ここからテスト実行(&R)";
+            QuickTestRun.Text = CoreText.Get("Core086");
             QuickTestRun.Click += QuickTestRun_Click;
             PickChip.Name = "PickChip";
             PickChip.ShortcutKeyDisplayString = "";
             PickChip.Size = LogicalToDeviceUnits(new Size(274, 22));
-            PickChip.Text = "直下のチップを拾う(&P)";
+            PickChip.Text = CoreText.Get("Core087");
             PickChip.Click += PickChip_Click;
             toolStripMenuItem3.Name = "toolStripMenuItem3";
             toolStripMenuItem3.Size = LogicalToDeviceUnits(new Size(271, 6));
@@ -2766,19 +2766,19 @@ namespace MasaoPlus
             MenuCut.Name = "MenuCut";
             MenuCut.ShortcutKeyDisplayString = "Ctrl+X";
             MenuCut.Size = LogicalToDeviceUnits(new Size(274, 22));
-            MenuCut.Text = "切り取り(&X)";
+            MenuCut.Text = CoreText.Get("Core088");
             MenuCut.Click += MenuCut_Click;
             MenuCopy.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             MenuCopy.Name = "MenuCopy";
             MenuCopy.ShortcutKeyDisplayString = "Ctrl+C";
             MenuCopy.Size = LogicalToDeviceUnits(new Size(274, 22));
-            MenuCopy.Text = "コピー(&C)";
+            MenuCopy.Text = CoreText.Get("Core089");
             MenuCopy.Click += MenuCopy_Click;
             MenuPaste.Image = new IconImageView(DeviceDpi, Resources.paste).View();
             MenuPaste.Name = "MenuPaste";
             MenuPaste.ShortcutKeyDisplayString = "Ctrl+V";
             MenuPaste.Size = LogicalToDeviceUnits(new Size(274, 22));
-            MenuPaste.Text = "貼り付け(&V)";
+            MenuPaste.Text = CoreText.Get("Core090");
             MenuPaste.Click += MenuPaste_Click;
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = LogicalToDeviceUnits(new Size(271, 6));
@@ -2786,13 +2786,13 @@ namespace MasaoPlus
             DoTestrun.Name = "DoTestrun";
             DoTestrun.ShortcutKeyDisplayString = "Ctrl+Space";
             DoTestrun.Size = LogicalToDeviceUnits(new Size(274, 22));
-            DoTestrun.Text = "テスト実行(&T)";
+            DoTestrun.Text = CoreText.Get("Core091");
             DoTestrun.Click += DoTestrun_Click;
             ProjectConfig.Image = new IconImageView(DeviceDpi, Resources.map_edit).View();
             ProjectConfig.Name = "ProjectConfig";
             ProjectConfig.ShortcutKeyDisplayString = "F2";
             ProjectConfig.Size = LogicalToDeviceUnits(new Size(274, 22));
-            ProjectConfig.Text = "プロジェクト設定(&P)";
+            ProjectConfig.Text = CoreText.Get("Core092");
             ProjectConfig.Click += ProjectConfig_Click;
             Name = "GUIDesigner";
             Size = LogicalToDeviceUnits(new Size(315, 177));

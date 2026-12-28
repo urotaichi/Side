@@ -24,7 +24,7 @@
 			this.WaiterText.Name = "WaiterText";
 			this.WaiterText.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(155, 12));
 			this.WaiterText.TabIndex = 0;
-			this.WaiterText.Text = "プロジェクトを読み込んでいます...";
+			this.WaiterText.Text = DesignerText.Get("DesignerText_side_Dialogs_ProjectLoading_WaiterText_Text");
 			this.progressBar1.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(14), base.LogicalToDeviceUnits(24));
 			this.progressBar1.Name = "progressBar1";
 			this.progressBar1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(336, 21));
@@ -41,7 +41,7 @@
 			base.ShowIcon = false;
 			base.ShowInTaskbar = false;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "お待ちください...";
+			this.Text = DesignerText.Get("DesignerText_side_Dialogs_ProjectLoading_Form_Text");
 			base.Shown += new global::System.EventHandler(this.ProjectLoading_Shown);
 			base.ResumeLayout(false);
 			base.PerformLayout();

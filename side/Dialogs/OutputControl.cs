@@ -59,7 +59,7 @@ namespace MasaoPlus.Dialogs
         private void OK_Click(object sender, EventArgs e)
         {
             Enabled = false;
-            OK.Text = "出力中...";
+            OK.Text = DialogText.Get("OutputInProgress");
             OK.Refresh();
             Application.DoEvents();
             if (OutputSelector.CheckedItems.Count != 0)
@@ -68,7 +68,7 @@ namespace MasaoPlus.Dialogs
                 {
                     string sourceFileName = Path.Combine(Global.cpd.where, obj.ToString());
                     string text = Path.Combine(mdir, obj.ToString());
-                    if (!File.Exists(text) || MessageBox.Show($"{text}はすでに存在しています。{Environment.NewLine}上書きしてもよろしいですか？", "上書きの確認", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
+                    if (!File.Exists(text) || MessageBox.Show(DialogText.Get("OverwriteFilePrompt", text, Environment.NewLine), DialogText.Get("OverwriteConfirmTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
                     {
                         File.Copy(sourceFileName, text, true);
                     }

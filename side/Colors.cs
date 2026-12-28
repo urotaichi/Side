@@ -33,7 +33,7 @@ namespace MasaoPlus
             ]);
             if (array.Length < 3)
             {
-                throw new Exception($"色の取得に失敗しました:{color}");
+                throw new Exception(CoreText.Format("Core022", color));
             }
             try
             {
@@ -43,7 +43,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                throw new Exception($"色の取得に失敗しました:{color}\n{ex.Message}\nst:{ex.StackTrace}");
+                throw new Exception(CoreText.Format("Core023", color, ex.Message, ex.StackTrace));
             }
         }
 

@@ -21,7 +21,7 @@ namespace MasaoPlus.Controls
             {
                 if (value is not DataGridViewNumericUpdownCell)
                 {
-                    throw new InvalidCastException("DataGridViewNumericUpdownCellオブジェクトを指定してください。");
+                    throw new InvalidCastException(ControlsText.Get("NumericCellRequired"));
                 }
                 base.CellTemplate = value;
             }

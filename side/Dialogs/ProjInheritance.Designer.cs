@@ -26,7 +26,7 @@
 			this.label1.Name = "label1";
 			this.label1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(349, 46));
 			this.label1.TabIndex = 0;
-			this.label1.Text = "新しく作成するプロジェクトの名前を指定してください。\r\nこのプロジェクトファイルは、継承元プロジェクトのフォルダ内に作成されます。\r\nまた、画像などは継承元プロジェクトと同一のものを用います。";
+			this.label1.Text = DesignerText.Get("DesignerText_side_Dialogs_ProjInheritance_label1_Text");
 			this.NewProjName.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(14), base.LogicalToDeviceUnits(63));
 			this.NewProjName.Name = "NewProjName";
 			this.NewProjName.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(367, 19));
@@ -37,7 +37,7 @@
 			this.CancelBtn.Name = "CancelBtn";
 			this.CancelBtn.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(89, 25));
 			this.CancelBtn.TabIndex = 3;
-			this.CancelBtn.Text = "キャンセル";
+			this.CancelBtn.Text = DesignerText.Get("DesignerText_side_Dialogs_ProjInheritance_CancelBtn_Text");
 			this.CancelBtn.UseVisualStyleBackColor = true;
 			this.OKBtn.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(195), base.LogicalToDeviceUnits(88));
 			this.OKBtn.Name = "OKBtn";
@@ -61,7 +61,7 @@
 			base.ShowIcon = false;
 			base.ShowInTaskbar = false;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "プロジェクトの継承";
+			this.Text = DesignerText.Get("DesignerText_side_Dialogs_ProjInheritance_Form_Text");
 			base.ResumeLayout(false);
 			base.PerformLayout();
 		}

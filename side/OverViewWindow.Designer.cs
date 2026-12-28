@@ -38,7 +38,7 @@
 			base.ShowInTaskbar = false;
 			base.SizeGripStyle = global::System.Windows.Forms.SizeGripStyle.Hide;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "オーバービュー";
+			this.Text = DesignerText.Get("DesignerText_side_OverViewWindow_Form_Text");
 			base.Load += new global::System.EventHandler(this.OverViewWindow_Load);
 			base.Activated += new global::System.EventHandler(this.OverViewWindow_Activated);
 			base.KeyDown += new global::System.Windows.Forms.KeyEventHandler(this.OverViewWindow_KeyDown);

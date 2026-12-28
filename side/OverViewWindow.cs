@@ -39,7 +39,7 @@ namespace MasaoPlus
             ClientSize = OverViewViewer.Size;
             if (Global.MainWnd.ovw == null)
             {
-                Text += "(Spaceで閉じる)";
+                Text += CoreText.Get("Core068");
             }
         }
 

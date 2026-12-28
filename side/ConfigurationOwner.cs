@@ -62,8 +62,8 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"設定定義ファイルを開けませんでした。{Environment.NewLine}{ex.Message}",
-                    "オープン失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core013", Environment.NewLine, ex.Message),
+                    CoreText.Get("Core017"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return null;
             }
         }
@@ -147,7 +147,7 @@ namespace MasaoPlus
         {
             if (requiredFlags.Any(flag => !flag))
             {
-                throw new Exception("必須設定が含まれていません。");
+                throw new Exception(CoreText.Get("Core021"));
             }
         }
 

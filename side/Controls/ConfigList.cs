@@ -70,7 +70,7 @@ namespace MasaoPlus.Controls
         public virtual void Prepare()
         {
             ConfigSelector.Items.Clear();
-            ConfigSelector.Items.Add("全部");
+            ConfigSelector.Items.Add(ControlsText.Get("ConfigCategoryAll"));
             foreach (string text in Global.cpd.project.Config.Categories)
             {
                 if (text != null) ConfigSelector.Items.Add(text);
@@ -225,7 +225,7 @@ namespace MasaoPlus.Controls
                 ConfView[1, rowIndex].Value = configParam.Value;
                 ConfView[1, rowIndex].Style.WrapMode = DataGridViewTriState.True;
                 ConfView[1, rowIndex].Style.Alignment = DataGridViewContentAlignment.TopLeft;
-                ConfView[1, rowIndex].ToolTipText = "Shift+Enterで改行できます。";
+                ConfView[1, rowIndex].ToolTipText = ControlsText.Get("ConfigTextNewlineTooltip");
             }
         }
 
@@ -427,9 +427,9 @@ namespace MasaoPlus.Controls
 
             dialog.Filter = configParam.Type switch
             {
-                ConfigParam.Types.f_i => "画像(*.gif;*.png;*.jpg;*.bmp)|*.gif;*.png;*.jpg;*.bmp|全てのファイル (*.*)|*.*",
-                ConfigParam.Types.f_a => "音声(*.wav;*.mp3;*.ogg)|*.wav;*.mp3;*.ogg|全てのファイル (*.*)|*.*",
-                _ => "全てのファイル (*.*)|*.*"
+                ConfigParam.Types.f_i => ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png;*.jpg;*.bmp)|*.gif;*.png;*.jpg;*.bmp|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
+                ConfigParam.Types.f_a => ControlsText.Get("FileDialogAudioFiles") + "(*.wav;*.mp3;*.ogg)|*.wav;*.mp3;*.ogg|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
+                _ => ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*"
             };
         }
 
@@ -458,18 +458,15 @@ namespace MasaoPlus.Controls
 
         private static bool ConfirmFileCopy()
         {
-            string message = $"ファイルはプロジェクトディレクトリに含まれていません。{Environment.NewLine}" +
-                           $"プロジェクトディレクトリへコピーします。{Environment.NewLine}" +
-                           $"また、同じ名前のファイルがある場合は上書きされます。{Environment.NewLine}" +
-                           "よろしいですか？";
+            string message = ControlsText.Format("FileCopyConfirmMessage", Environment.NewLine);
 
-            return MessageBox.Show(message, "ファイルの追加", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+            return MessageBox.Show(message, ControlsText.Get("FileAddTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
         private static bool HandleFileCopyError(string sourceFile, ref string targetPath)
         {
-            MessageBox.Show($"ファイルをコピーできませんでした。{Environment.NewLine}ファイルのコピー先を再指定してください。",
-                          "コピー失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            MessageBox.Show(ControlsText.Format("FileCopyFailedMessage", Environment.NewLine),
+                          ControlsText.Get("FileCopyFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 
             return GetAlternativeFilePath(sourceFile, ref targetPath);
         }
@@ -497,7 +494,7 @@ namespace MasaoPlus.Controls
         {
             dialog.InitialDirectory = Path.GetDirectoryName(targetPath);
             dialog.FileName = Path.GetFileName(targetPath);
-            dialog.Filter = "保存ファイル|*" + Path.GetExtension(sourceFile);
+            dialog.Filter = ControlsText.Get("FileDialogSaveFile") + "|*" + Path.GetExtension(sourceFile);
             dialog.AddExtension = true;
             dialog.DefaultExt = Path.GetExtension(sourceFile);
         }
@@ -506,15 +503,15 @@ namespace MasaoPlus.Controls
         {
             if (File.Exists(selectedPath))
             {
-                MessageBox.Show($"上書きはできません。{Environment.NewLine}元のファイルを消すか、別のファイルを指定してください。",
-                              "選択エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Format("FileOverwriteDeniedMessage", Environment.NewLine),
+                              ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
 
             if (Path.GetDirectoryName(selectedPath) != Global.cpd.where)
             {
-                MessageBox.Show("プロジェクトディレクトリ内に保存してください。",
-                              "選択エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Get("ProjectDirectoryOnlyMessage"),
+                              ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
 
@@ -756,7 +753,7 @@ namespace MasaoPlus.Controls
         private static void PreviewAudio_error(object pMediaObject)
         {
 #if !MICROSOFT_STORE
-            MessageBox.Show("ファイルの読み込みに失敗しました。", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            MessageBox.Show(ControlsText.Get("FileReadFailedMessage"), ControlsText.Get("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 #endif
         }
 
@@ -882,7 +879,7 @@ namespace MasaoPlus.Controls
             string valueString = ConfView[e.ColumnIndex, e.RowIndex].Value.ToString();
             if (!int.TryParse(valueString, out int parsedValue))
             {
-                MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 if (configParam.Value == valueString)
                 {
                     return false;
@@ -927,8 +924,8 @@ namespace MasaoPlus.Controls
 
             if (lineList.Count > maxRows)
             {
-                MessageBox.Show($"行数が最大値を超えています。{Environment.NewLine}超えた行は削除されます。",
-                              "行の超過", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Format("TooManyRowsMessage", Environment.NewLine),
+                              ControlsText.Get("TooManyRowsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 lineList.RemoveRange(maxRows, lineList.Count - maxRows);
             }
             else if (lineList.Count < maxRows)
@@ -1269,12 +1266,12 @@ namespace MasaoPlus.Controls
             ConfView.CellDoubleClick += ConfView_PreviewAudio;
             ConfView.MouseDown += ConfView_MouseDown;
 
-            CNames.HeaderText = "項目名";
+            CNames.HeaderText = ControlsText.Get("ConfigItemNameHeader");
             CNames.Name = "CNames";
             CNames.ReadOnly = true;
             CNames.SortMode = DataGridViewColumnSortMode.NotSortable;
             CValues.FillWeight = 50f;
-            CValues.HeaderText = "値";
+            CValues.HeaderText = ControlsText.Get("ConfigValueHeader");
             CValues.Name = "CValues";
             CValues.SortMode = DataGridViewColumnSortMode.NotSortable;
             // AutoScaleDimensions = new SizeF(6f, 12f);
@@ -1297,14 +1294,14 @@ namespace MasaoPlus.Controls
             menuPlayAudio = new ToolStripMenuItem
             {
                 Name = "menuPlayAudio",
-                Text = "音声を再生",
+                Text = ControlsText.Get("AudioPlay"),
                 Size = LogicalToDeviceUnits(new Size(179, 22)),
                 Image = new IconImageView(DeviceDpi, Resources.control_play_blue).View()
             };
             menuStopAudio = new ToolStripMenuItem
             {
                 Name = "menuStopAudio",
-                Text = "音声を停止",
+                Text = ControlsText.Get("AudioStop"),
                 Size = LogicalToDeviceUnits(new Size(179, 22)),
                 Image = new IconImageView(DeviceDpi, Resources.control_stop_blue).View()
             };

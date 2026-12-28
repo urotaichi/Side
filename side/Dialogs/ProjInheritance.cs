@@ -19,7 +19,7 @@ namespace MasaoPlus.Dialogs
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクトをロードできませんでした。{Environment.NewLine}ErrorReason:{ex.Message}", "プロジェクトロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("ProjectReadFailedDetails", Environment.NewLine, ex.Message), DialogText.Get("ProjectLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Abort;
                 Close();
                 return;
@@ -40,12 +40,12 @@ namespace MasaoPlus.Dialogs
         private void OKBtn_Click(object sender, EventArgs e)
         {
             string text = Path.Combine(Path.GetDirectoryName(PrevProjPath), NewProjName.Text + Global.definition.ProjExt);
-            if (File.Exists(text) && MessageBox.Show($"{NewProjName.Text}{Global.definition.ProjExt}は同じディレクトリに既に存在しています。{Environment.NewLine}上書きするとそのプロジェクトのデータを失ってしまいます。{Environment.NewLine}本当に上書きしてもよろしいですか？", "上書きの警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+            if (File.Exists(text) && MessageBox.Show(DialogText.Get("OverwriteProjectWarning", NewProjName.Text, Global.definition.ProjExt, Environment.NewLine), DialogText.Get("ProjectOverwriteWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
             {
                 return;
             }
             Enabled = false;
-            OKBtn.Text = "生成中...";
+            OKBtn.Text = DialogText.Get("GeneratingProject");
             OKBtn.Refresh();
             Project project = new()
             {

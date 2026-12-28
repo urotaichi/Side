@@ -11,6 +11,7 @@ namespace MasaoPlus.Controls
 {
     public class CustomPartsConfigList : ConfigList
     {
+        private static readonly object AttackTimingRowTag = new();
         private Panel buttonPanel;
         private Button btnCopyParts;
         private Button btnDeleteParts;
@@ -153,7 +154,7 @@ namespace MasaoPlus.Controls
                         case 120: // 追跡亀
                             ConfView.Rows.Add(
                             [
-                                        "歩く速度",
+                                        ControlsText.Get("CustomPartsWalkSpeed"),
                                         c.Properties.walk_speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -164,7 +165,7 @@ namespace MasaoPlus.Controls
                         case 11: // 亀（落ちる）
                             ConfView.Rows.Add(
                             [
-                                        "歩く速度",
+                                        ControlsText.Get("CustomPartsWalkSpeed"),
                                         c.Properties.walk_speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -173,7 +174,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "落ちる速度",
+                                        ControlsText.Get("CustomPartsFallSpeed"),
                                         c.Properties.fall_speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -184,7 +185,7 @@ namespace MasaoPlus.Controls
                         case 20: // ピカチー
                             ConfView.Rows.Add(
                             [
-                                        "ジャンプの初速",
+                                        ControlsText.Get("CustomPartsInitialJumpVelocity"),
                                         c.Properties.jump_vy.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -193,7 +194,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "索敵範囲",
+                                        ControlsText.Get("CustomPartsDetectionRange"),
                                         c.Properties.search_range.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -202,7 +203,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "行動間隔",
+                                        ControlsText.Get("CustomPartsActionInterval"),
                                         c.Properties.interval.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -213,7 +214,7 @@ namespace MasaoPlus.Controls
                         case 30: // チコリン（はっぱカッター）
                             ConfView.Rows.Add(
                             [
-                                "行動周期",
+                                ControlsText.Get("CustomPartsActionCycle"),
                                 c.Properties.period.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -224,9 +225,10 @@ namespace MasaoPlus.Controls
                             {
                                 ConfView.Rows.Add(
                                 [
-                                    "葉っぱを投げるタイミング",
+                                    ControlsText.Get("CustomPartsLeafTiming"),
                                     c.Properties.attack_timing[j].AttackFrame.ToString()
                                 ]);
+                                ConfView.Rows[ConfView.Rows.Count - 1].Tag = AttackTimingRowTag;
                                 ConfView[1, j + 3] = new DataGridViewNumericUpdownCell
                                 {
                                     Value = c.Properties.attack_timing[j].AttackFrame.ToString()
@@ -249,7 +251,7 @@ namespace MasaoPlus.Controls
                             }
                             ConfView.Rows.Add(
                             [
-                                "葉っぱを投げるタイミング",
+                                ControlsText.Get("CustomPartsLeafTiming"),
                                 "＋"
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -267,7 +269,7 @@ namespace MasaoPlus.Controls
                         case 110: // クラゲッソ（バブル光線 水中専用）
                             ConfView.Rows.Add(
                             [
-                                        "行動間隔",
+                                        ControlsText.Get("CustomPartsActionInterval"),
                                         c.Properties.interval.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -281,7 +283,7 @@ namespace MasaoPlus.Controls
                         case 50: // ポッピー（上下移動）
                             ConfView.Rows.Add(
                             [
-                                        "飛行速度",
+                                        ControlsText.Get("CustomPartsFlightSpeed"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -290,7 +292,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "折り返し時の加速度",
+                                        ControlsText.Get("CustomPartsTurnaroundAcceleration"),
                                         c.Properties.accel.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -302,7 +304,7 @@ namespace MasaoPlus.Controls
                         case 93: // エアームズ（左右に動いて爆弾投下）
                             ConfView.Rows.Add(
                             [
-                                        "飛行速度",
+                                        ControlsText.Get("CustomPartsFlightSpeed"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -314,7 +316,7 @@ namespace MasaoPlus.Controls
                         case 140: // 重力無視の追跡ピカチー等
                             ConfView.Rows.Add(
                             [
-                                        "移動速度",
+                                        ControlsText.Get("CustomPartsMovementSpeed"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -325,7 +327,7 @@ namespace MasaoPlus.Controls
                         case 60: // マリリ（ジャンプ）
                             ConfView.Rows.Add(
                             [
-                                        "横方向の移動速度",
+                                        ControlsText.Get("CustomPartsHorizontalMovementSpeed"),
                                         c.Properties.jump_vy.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -334,7 +336,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "ジャンプの初速",
+                                        ControlsText.Get("CustomPartsInitialJumpVelocity"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -345,7 +347,7 @@ namespace MasaoPlus.Controls
                         case 66: // マリリ（左右移動）
                             ConfView.Rows.Add(
                             [
-                                        "移動速度",
+                                        ControlsText.Get("CustomPartsMovementSpeed"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -354,7 +356,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "移動距離",
+                                        ControlsText.Get("CustomPartsDistance"),
                                         c.Properties.distance.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -363,7 +365,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "行動間隔",
+                                        ControlsText.Get("CustomPartsActionInterval"),
                                         c.Properties.interval.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -374,7 +376,7 @@ namespace MasaoPlus.Controls
                         case 67: // マリリ（体当たり）
                             ConfView.Rows.Add(
                             [
-                                        "体当たりの速度",
+                                        ControlsText.Get("CustomPartsAttackSpeed"),
                                         c.Properties.attack_speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -383,7 +385,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "戻る速度",
+                                        ControlsText.Get("CustomPartsReturnSpeed"),
                                         c.Properties.return_speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -395,7 +397,7 @@ namespace MasaoPlus.Controls
                         case 95: // エアームズ（壁に当たると向きを変える）
                             ConfView.Rows.Add(
                             [
-                                        "飛行速度",
+                                        ControlsText.Get("CustomPartsFlightSpeed"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -404,7 +406,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "行動間隔",
+                                        ControlsText.Get("CustomPartsActionInterval"),
                                         c.Properties.interval.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -415,7 +417,7 @@ namespace MasaoPlus.Controls
                         case 105: // タイキング（はねる）
                             ConfView.Rows.Add(
                             [
-                                        "ジャンプの初速",
+                                        ControlsText.Get("CustomPartsInitialJumpVelocity"),
                                         c.Properties.jump_vy.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -424,7 +426,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "行動間隔",
+                                        ControlsText.Get("CustomPartsActionInterval"),
                                         c.Properties.interval.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -436,7 +438,7 @@ namespace MasaoPlus.Controls
                         case 116: // クラゲッソ（近づくと落ちる）
                             ConfView.Rows.Add(
                             [
-                                        "移動速度（横方向）",
+                                        ControlsText.Get("CustomPartsHorizontalSpeed"),
                                         c.Properties.speed_x.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -445,7 +447,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "移動速度（縦方向）",
+                                        ControlsText.Get("CustomPartsVerticalSpeed"),
                                         c.Properties.speed_y.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -459,7 +461,7 @@ namespace MasaoPlus.Controls
                         case 118: // クラゲッソ（右回り）
                             ConfView.Rows.Add(
                             [
-                                        "角速度",
+                                        ControlsText.Get("CustomPartsAngularVelocity"),
                                         c.Properties.speed.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -468,7 +470,7 @@ namespace MasaoPlus.Controls
                             };
                             ConfView.Rows.Add(
                             [
-                                        "回転半径",
+                                        ControlsText.Get("CustomPartsRotationRadius"),
                                         c.Properties.radius.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -479,7 +481,7 @@ namespace MasaoPlus.Controls
                         case 115: // クラゲッソ（近づくと落ちる）
                             ConfView.Rows.Add(
                             [
-                                        "落下の初速",
+                                        ControlsText.Get("CustomPartsInitialFallVelocity"),
                                         c.Properties.init_vy.ToString()
                             ]);
                             ConfView[1, ConfView.Rows.Count - 1] = new DataGridViewNumericUpdownCell
@@ -609,7 +611,7 @@ namespace MasaoPlus.Controls
                                     }
                                     if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                     {
-                                        MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                        MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                         if (c.Properties.walk_speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                         {
                                             return;
@@ -631,7 +633,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.walk_speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -648,7 +650,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.fall_speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -671,7 +673,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.jump_vy.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -688,7 +690,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.search_range.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -705,7 +707,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.interval.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -728,7 +730,7 @@ namespace MasaoPlus.Controls
                                         }
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.period.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -751,7 +753,7 @@ namespace MasaoPlus.Controls
                                             }
                                             if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                             {
-                                                MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                                MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                                 if (c.Properties.attack_timing[e.RowIndex - 3].AttackFrame.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                                 {
                                                     return;
@@ -774,7 +776,7 @@ namespace MasaoPlus.Controls
                                             }
                                             if (!bool.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out bool flag))
                                             {
-                                                MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                                MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                                 if (c.Properties.attack_timing[e.RowIndex - 3].IsPlaySoundFrame.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                                 {
                                                     return;
@@ -807,7 +809,7 @@ namespace MasaoPlus.Controls
                                     }
                                     if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                     {
-                                        MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                        MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                         if (c.Properties.interval.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                         {
                                             return;
@@ -832,7 +834,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -849,7 +851,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.accel.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -873,7 +875,7 @@ namespace MasaoPlus.Controls
                                     }
                                     if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                     {
-                                        MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                        MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                         if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                         {
                                             return;
@@ -895,7 +897,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.jump_vy.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -912,7 +914,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -935,7 +937,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -952,7 +954,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.distance.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -969,7 +971,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.interval.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -992,7 +994,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.attack_speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1009,7 +1011,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.return_speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1033,7 +1035,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1050,7 +1052,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.interval.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1073,7 +1075,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.jump_vy.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1090,7 +1092,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.interval.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1114,7 +1116,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed_x.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1131,7 +1133,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed_y.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1157,7 +1159,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.speed.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1174,7 +1176,7 @@ namespace MasaoPlus.Controls
                                     {
                                         if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                         {
-                                            MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                            MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                             if (c.Properties.radius.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                             {
                                                 return;
@@ -1195,7 +1197,7 @@ namespace MasaoPlus.Controls
                                     }
                                     if (!int.TryParse(ConfView[e.ColumnIndex, e.RowIndex].Value.ToString(), out num2))
                                     {
-                                        MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                        MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                         if (c.Properties.init_vy.ToString() == ConfView[e.ColumnIndex, e.RowIndex].Value.ToString())
                                         {
                                             return;
@@ -1257,9 +1259,10 @@ namespace MasaoPlus.Controls
                     }
                     ConfView.Rows.Insert(ConfView.Rows.Count - 1,
                     [
-                        "葉っぱを投げるタイミング",
+                        ControlsText.Get("CustomPartsLeafTiming"),
                         next.ToString()
                     ]);
+                    ConfView.Rows[ConfView.Rows.Count - 2].Tag = AttackTimingRowTag;
                     ConfView[1, ConfView.Rows.Count - 2] = new DataGridViewNumericUpdownCell
                     {
                         Value = next.ToString()
@@ -1309,21 +1312,21 @@ namespace MasaoPlus.Controls
             int buttonHeight = LogicalToDeviceUnits(24);
             int buttonSpacing = LogicalToDeviceUnits(2);
 
-            btnAddParts.Text = "追加";
+            btnAddParts.Text = ControlsText.Get("CustomPartsAdd");
             btnAddParts.Size = new Size(buttonWidth, buttonHeight);
             btnAddParts.Location = new Point(buttonSpacing, LogicalToDeviceUnits(3));
             btnAddParts.Image = new IconImageView(DeviceDpi, Resources.shape_square_add).View();
             btnAddParts.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnAddParts.Click += BtnAddParts_Click;
 
-            btnCopyParts.Text = "複製";
+            btnCopyParts.Text = ControlsText.Get("CustomPartsDuplicate");
             btnCopyParts.Size = new Size(buttonWidth, buttonHeight);
             btnCopyParts.Location = new Point(buttonWidth + buttonSpacing * 2, LogicalToDeviceUnits(3));
             btnCopyParts.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             btnCopyParts.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnCopyParts.Click += BtnCopyParts_Click;
 
-            btnDeleteParts.Text = "削除";
+            btnDeleteParts.Text = ControlsText.Get("CustomPartsDelete");
             btnDeleteParts.Size = new Size(buttonWidth, buttonHeight);
             btnDeleteParts.Location = new Point((buttonWidth + buttonSpacing) * 2 + buttonSpacing, LogicalToDeviceUnits(3));
             btnDeleteParts.Image = new IconImageView(DeviceDpi, Resources.cross).View();
@@ -1367,32 +1370,32 @@ namespace MasaoPlus.Controls
 
             menuDeleteTiming.Name = "menuDeleteTiming";
             menuDeleteTiming.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuDeleteTiming.Text = "葉っぱを投げるタイミングを削除";
+            menuDeleteTiming.Text = ControlsText.Get("CustomPartsDeleteLeafTiming");
             menuDeleteTiming.Image = new IconImageView(DeviceDpi, Resources.cross).View();
             menuDeleteTiming.Click += MenuDeleteTiming_Click;
 
             CNames.FillWeight = 30f;
-            CNames.HeaderText = "項目名";
+            CNames.HeaderText = ControlsText.Get("ConfigItemNameHeader");
             CNames.Name = "CNames";
             CNames.ReadOnly = true;
             CNames.SortMode = DataGridViewColumnSortMode.NotSortable;
             CValues.FillWeight = 50f;
-            CValues.HeaderText = "値";
+            CValues.HeaderText = ControlsText.Get("ConfigValueHeader");
             CValues.Name = "CValues";
             CValues.SortMode = DataGridViewColumnSortMode.NotSortable;
             SE.FillWeight = 15f;
-            SE.HeaderText = "効果音";
+            SE.HeaderText = ControlsText.Get("CustomPartsSoundEffectHeader");
             SE.Name = "SE";
             SE.SortMode = DataGridViewColumnSortMode.NotSortable;
             SE.ReadOnly = true;
             ConfView.Rows.Add(
             [
-                "カスタムパーツ名",
+                ControlsText.Get("CustomPartsNameLabel"),
                 "名前"
             ]);
             ConfView.Rows.Add(
             [
-                "ベース",
+                ControlsText.Get("CustomPartsBaseLabel"),
                 "ベースパーツ名"
             ]);
             ConfView[1, 0].Value = "";
@@ -1670,9 +1673,7 @@ namespace MasaoPlus.Controls
                 return false;
             }
 
-            // 「葉っぱを投げるタイミング」の行かチェック
-            var cellValue = ConfView[0, rowIndex].Value?.ToString();
-            return cellValue == "葉っぱを投げるタイミング" && ConfView[1, rowIndex].Value?.ToString() != "＋";
+            return ReferenceEquals(ConfView.Rows[rowIndex].Tag, AttackTimingRowTag);
         }
 
         protected override void ConfView_MouseDown(object sender, MouseEventArgs e)
