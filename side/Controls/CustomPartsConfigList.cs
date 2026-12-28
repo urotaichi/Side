@@ -11,11 +11,6 @@ namespace MasaoPlus.Controls
 {
     public class CustomPartsConfigList : ConfigList
     {
-        private sealed class BasePartsItem(string label)
-        {
-            public override string ToString() => label;
-        }
-
         private static readonly object AttackTimingRowTag = new();
         private Panel buttonPanel;
         private Button btnCopyParts;
@@ -27,7 +22,7 @@ namespace MasaoPlus.Controls
 
         public override void Prepare()
         {
-            BasePartsTypes = new DataGridViewComboBoxCell();
+            BasePartsTypes = new ListCell();
             BasePartsTypes.Items.Clear();
             CustomizeParts.Clear();
 
@@ -36,7 +31,7 @@ namespace MasaoPlus.Controls
                 if (int.Parse(Global.cpd.VarietyChip[i].code) > 5000)
                 {
                     ChipData chip = Global.cpd.VarietyChip[i].Chips[0];
-                    BasePartsTypes.Items.Add(new BasePartsItem($"{chip.DisplayName} {chip.DisplayDescription}"));
+                    BasePartsTypes.Items.Add(new ListItem(CustomizeParts.Count, $"{chip.DisplayName} {chip.DisplayDescription}"));
                     CustomizeParts.Add(Global.cpd.VarietyChip[i]);
                 }
             }
@@ -79,7 +74,7 @@ namespace MasaoPlus.Controls
                 if (CustomizeParts[i].code == Global.state.CurrentCustomPartsChip.basecode)
                 {
                     ConfView[1, 0].Value = Global.state.CurrentCustomPartsChip.Chips[0].name;
-                    BasePartsTypes.Value = BasePartsTypes.Items[i];
+                    BasePartsTypes.Value = i;
                     break;
                 }
             }
@@ -111,7 +106,7 @@ namespace MasaoPlus.Controls
             if (Global.cpd.CustomPartsChip == null || Global.cpd.CustomPartsChip.Length < 1)
             {
                 ConfView[1, 0].Value = "";
-                ConfView[1, 1].Value = "";
+                ConfView[1, 1].Value = null;
                 ConfView[1, 0].ReadOnly = true;
                 ConfView[1, 1].ReadOnly = true;
             }
@@ -126,7 +121,7 @@ namespace MasaoPlus.Controls
             }
             for (int i = 0; i < CustomizeParts.Count; i++)
             {
-                if (BasePartsTypes.Value != null && BasePartsTypes.Items.IndexOf(BasePartsTypes.Value) == i)
+                if (BasePartsTypes.Value is int selectedIndex && selectedIndex == i)
                 {
                     ChipsData c;
                     if (CustomizeParts[i].code == Global.state.CurrentCustomPartsChip.basecode)
@@ -511,7 +506,7 @@ namespace MasaoPlus.Controls
 
         protected override void ConfView_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
-            if (ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
+            if (!IsSynchronizingListSelection && ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
             {
                 ConfView.CommitEdit(DataGridViewDataErrorContexts.Commit);
                 if (ConfView.CurrentCellAddress.Y == 1)
@@ -568,7 +563,7 @@ namespace MasaoPlus.Controls
             {
                 for (i = 0; i < CustomizeParts.Count; i++)
                 {
-                    if (i == BasePartsTypes.Items.IndexOf(BasePartsTypes.Value))
+                    if (BasePartsTypes.Value is int selectedIndex && i == selectedIndex)
                     {
                         break;
                     }
@@ -1250,7 +1245,7 @@ namespace MasaoPlus.Controls
             int i, cs_i = Global.MainWnd.GuiCustomPartsChipList.SelectedIndex;
             for (i = 0; i < CustomizeParts.Count; i++)
             {
-                if (i == BasePartsTypes.Items.IndexOf(BasePartsTypes.Value))
+                if (BasePartsTypes.Value is int selectedIndex && i == selectedIndex)
                 {
                     break;
                 }
@@ -1606,7 +1601,7 @@ namespace MasaoPlus.Controls
                     ConfView[1, 1].ReadOnly = false;
 
                     // BasePartsTypesの選択を設定
-                    BasePartsTypes.Value = BasePartsTypes.Items[0];
+                    BasePartsTypes.Value = 0;
 
                     break;
                 }
@@ -1632,7 +1627,7 @@ namespace MasaoPlus.Controls
             int i;
             for (i = 0; i < CustomizeParts.Count; i++)
             {
-                if (i == BasePartsTypes.Items.IndexOf(BasePartsTypes.Value))
+                if (BasePartsTypes.Value is int selectedIndex && i == selectedIndex)
                 {
                     break;
                 }
@@ -1662,7 +1657,7 @@ namespace MasaoPlus.Controls
             int i;
             for (i = 0; i < CustomizeParts.Count; i++)
             {
-                if (i == BasePartsTypes.Items.IndexOf(BasePartsTypes.Value))
+                if (BasePartsTypes.Value is int selectedIndex && i == selectedIndex)
                 {
                     break;
                 }

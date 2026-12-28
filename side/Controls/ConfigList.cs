@@ -15,14 +15,42 @@ namespace MasaoPlus.Controls
 {
     public partial class ConfigList : UserControl
     {
-        private sealed class ListItem(string label)
+        protected sealed class ListItem(int index, string label)
         {
-            public override string ToString() => label;
+            public int Index { get; } = index;
+            public string Label { get; } = label;
+
+            public override string ToString() => Label;
+        }
+
+        protected sealed class ListCell : DataGridViewComboBoxCell
+        {
+            public ListCell()
+            {
+                FlatStyle = FlatStyle.Popup;
+                DisplayMember = nameof(ListItem.Label);
+                ValueMember = nameof(ListItem.Index);
+            }
+
+            public override object ParseFormattedValue(object formattedValue, DataGridViewCellStyle cellStyle,
+                TypeConverter formattedValueTypeConverter, TypeConverter valueTypeConverter)
+            {
+                if (DataGridView?.CurrentCell == this &&
+                    DataGridView.EditingControl is DataGridViewComboBoxEditingControl editor &&
+                    editor.SelectedIndex >= 0)
+                {
+                    return ((ListItem)Items[editor.SelectedIndex]).Index;
+                }
+
+                return base.ParseFormattedValue(formattedValue, cellStyle, formattedValueTypeConverter, valueTypeConverter);
+            }
         }
 
         private class ComboBoxColumnHandler
         {
             private readonly DataGridView _dataGridView;
+
+            public bool IsSynchronizingSelection { get; private set; }
 
             public ComboBoxColumnHandler(DataGridView dataGridView)
             {
@@ -37,6 +65,24 @@ namespace MasaoPlus.Controls
                     // 現在の列がComboBox列かチェック
                     if (_dataGridView.CurrentCell is DataGridViewComboBoxCell)
                     {
+                        if (_dataGridView.CurrentCell is ListCell listCell &&
+                            listCell.Value is int selectedIndex &&
+                            comboBox is DataGridViewComboBoxEditingControl editor &&
+                            editor.SelectedIndex != selectedIndex)
+                        {
+                            IsSynchronizingSelection = true;
+                            try
+                            {
+                                editor.SelectedIndex = selectedIndex;
+                                editor.EditingControlValueChanged = false;
+                                _dataGridView.NotifyCurrentCellDirty(false);
+                            }
+                            finally
+                            {
+                                IsSynchronizingSelection = false;
+                            }
+                        }
+
                         // 最大幅を計算
                         int maxWidth = CalculateMaxDropDownWidth(comboBox);
 
@@ -65,6 +111,8 @@ namespace MasaoPlus.Controls
         }
 
         private readonly ComboBoxColumnHandler _comboBoxHandler;
+
+        protected bool IsSynchronizingListSelection => _comboBoxHandler?.IsSynchronizingSelection == true;
 
         public ConfigList()
         {
@@ -256,19 +304,16 @@ namespace MasaoPlus.Controls
 
         private void SetupListCell(ConfigParam configParam, int rowIndex)
         {
-            DataGridViewComboBoxCell cell = new()
-            {
-                FlatStyle = FlatStyle.Popup
-            };
+            DataGridViewComboBoxCell cell = new ListCell();
             AddListItems(cell, configParam);
 
             if (int.TryParse(configParam.Value, out int num) && num <= cell.Items.Count && num > 0)
             {
-                cell.Value = cell.Items[num - 1];
+                cell.Value = num - 1;
             }
             else
             {
-                cell.Value = cell.Items[0];
+                cell.Value = 0;
             }
 
             ConfView[1, rowIndex] = cell;
@@ -276,10 +321,7 @@ namespace MasaoPlus.Controls
 
         private void SetupAthleticListCell(ConfigParam configParam, int rowIndex)
         {
-            DataGridViewComboBoxCell cell = new()
-            {
-                FlatStyle = FlatStyle.Popup
-            };
+            DataGridViewComboBoxCell cell = new ListCell();
             AddListItems(cell, configParam);
 
             int MaxAthleticNumber = Global.cpd.runtime.Definitions.MaxAthleticNumber;
@@ -288,16 +330,16 @@ namespace MasaoPlus.Controls
             {
                 if (num <= MaxAthleticNumber)
                 {
-                    cell.Value = cell.Items[num - 1];
+                    cell.Value = num - 1;
                 }
                 else
                 {
-                    cell.Value = cell.Items[num - (1001 - MaxAthleticNumber)];
+                    cell.Value = num - (1001 - MaxAthleticNumber);
                 }
             }
             else
             {
-                cell.Value = cell.Items[0];
+                cell.Value = 0;
             }
 
             ConfView[1, rowIndex] = cell;
@@ -307,7 +349,7 @@ namespace MasaoPlus.Controls
         {
             for (int i = 0; i < configParam.ListItems.Length; i++)
             {
-                cell.Items.Add(new ListItem(configParam.GetDisplayListItem(i)));
+                cell.Items.Add(new ListItem(i, configParam.GetDisplayListItem(i)));
             }
         }
 
@@ -825,7 +867,7 @@ namespace MasaoPlus.Controls
 
         protected virtual void ConfView_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
-            if (ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
+            if (!IsSynchronizingListSelection && ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
             {
                 ConfView.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
@@ -965,8 +1007,10 @@ namespace MasaoPlus.Controls
         private bool ProcessListValue(ConfigParam configParam, int configIndex, DataGridViewCellEventArgs e)
         {
             var comboCell = (DataGridViewComboBoxCell)ConfView[e.ColumnIndex, e.RowIndex];
-            int selectedIndex = comboCell.Items.IndexOf(ConfView[e.ColumnIndex, e.RowIndex].Value) + 1;
-            string newValue = selectedIndex.ToString();
+            if (comboCell.Value is not int selectedIndex || selectedIndex < 0 || selectedIndex >= comboCell.Items.Count)
+                throw new InvalidOperationException("The selected configuration item is invalid.");
+
+            string newValue = (selectedIndex + 1).ToString();
 
             if (configParam.Value == newValue)
             {
@@ -1191,7 +1235,10 @@ namespace MasaoPlus.Controls
         private bool ProcessAthleticListValue(ConfigParam configParam, int configIndex, DataGridViewCellEventArgs e)
         {
             var comboCell = (DataGridViewComboBoxCell)ConfView[e.ColumnIndex, e.RowIndex];
-            int configParamNum = comboCell.Items.IndexOf(ConfView[e.ColumnIndex, e.RowIndex].Value) + 1;
+            if (comboCell.Value is not int selectedIndex || selectedIndex < 0 || selectedIndex >= comboCell.Items.Count)
+                throw new InvalidOperationException("The selected configuration item is invalid.");
+
+            int configParamNum = selectedIndex + 1;
             int maxAthleticNumber = Global.cpd.runtime.Definitions.MaxAthleticNumber;
 
             string newValue = configParamNum <= maxAthleticNumber
