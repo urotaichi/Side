@@ -1503,29 +1503,9 @@ namespace MasaoPlus
                 Global.config.localSystem.UpdateServer = Global.definition.BaseUpdateServer;
             }
 
-            tempfile = Path.GetTempFileName();
             try
             {
-                await HttpClientManager.DownloadFileSimpleAsync(
-                    Global.config.localSystem.UpdateServer,
-                    tempfile);
-                await dlClient_DownloadFileCompleted();
-            }
-            catch
-            {
-                if (File.Exists(tempfile))
-                {
-                    File.Delete(tempfile);
-                }
-            }
-        }
-
-        private static async Task dlClient_DownloadFileCompleted()
-        {
-            try
-            {
-                var updateData = await Task.Run(() => UpdateData.ParseXML(tempfile));
-                File.Delete(tempfile);
+                UpdateData updateData = await UpdateManifestVerifier.DownloadAndVerifyAsync(Global.config.localSystem.UpdateServer);
                 if (updateData.DefVersion <= Global.definition.CheckVersion)
                 {
                     return;
@@ -1543,16 +1523,11 @@ namespace MasaoPlus
                     Global.MainWnd.Close();
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                if (File.Exists(tempfile))
-                {
-                    File.Delete(tempfile);
-                }
+                MessageBox.Show($"アップデートの確認に失敗しました。{Environment.NewLine}{ex.Message}", "アップデート確認エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
-
-        private static string tempfile;
 
         [GeneratedRegex(@"^item\.[0-9a-zA-Z]+$")]
         private static partial Regex reg_se_item();

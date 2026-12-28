@@ -181,6 +181,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Dialogs\VersionInfo.resx" />
     <EmbeddedResource Include="MainWindow.resx" />
+    <EmbeddedResource Include="UpdateSigningPublicKey.pem">
+      <LogicalName>MasaoPlus.UpdateSigningPublicKey.pem</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
     </EmbeddedResource>

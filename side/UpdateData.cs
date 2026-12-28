@@ -52,5 +52,13 @@ namespace MasaoPlus
         public double RequireLower;
 
         public string Installer = "";
+
+        public string UpdateSha256 = "";
+
+        public long UpdateSize;
+
+        public string InstallerSha256 = "";
+
+        public long InstallerSize;
     }
 }

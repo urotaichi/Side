@@ -78,35 +78,114 @@ namespace MasaoPlus
             taskbarManager.SetProgressValue(progress, 100);
         }
 
-        public static void HandleDownloadError(Exception ex, Form form)
+        public static void HandleDownloadError(Exception ex, Form form, DialogResult dialogResult = DialogResult.Retry)
         {
             var taskbarManager = TaskbarManager.Instance;
             taskbarManager.SetProgressState(TaskbarProgressBarState.Error);
             MessageBox.Show($"更新できませんでした。{Environment.NewLine}{ex.Message}", "アップデートエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             taskbarManager.SetProgressState(TaskbarProgressBarState.NoProgress);
-            form.DialogResult = DialogResult.Retry;
+            form.DialogResult = dialogResult;
             form.Close();
         }
 
-        private static async Task DownloadFileInternalAsync(HttpClient client, string url, string destinationPath)
+        private static Uri CreateRequestUri(string url, bool requireHttps)
         {
-            Uri address = new(url);
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri address) ||
+                (address.Scheme != Uri.UriSchemeHttps && address.Scheme != Uri.UriSchemeHttp) ||
+                !string.IsNullOrEmpty(address.UserInfo))
+            {
+                throw new ArgumentException("ダウンロードURLが不正です。", nameof(url));
+            }
+            if (requireHttps && address.Scheme != Uri.UriSchemeHttps)
+            {
+                throw new InvalidOperationException("アップデートのダウンロードにはHTTPSが必要です。");
+            }
+            return address;
+        }
 
-            using var response = await client.GetAsync(address);
+        private static void ValidateResponseUri(HttpResponseMessage response, bool requireHttps)
+        {
+            Uri responseUri = response.RequestMessage?.RequestUri
+                ?? throw new InvalidOperationException("ダウンロード先URLを確認できません。");
+            if (requireHttps && responseUri.Scheme != Uri.UriSchemeHttps)
+            {
+                throw new InvalidOperationException("HTTPS以外へのリダイレクトは許可されていません。");
+            }
+        }
+
+        private static void ValidateContentLength(HttpResponseMessage response, long maxBytes)
+        {
+            if (response.Content.Headers.ContentLength is long contentLength && contentLength > maxBytes)
+            {
+                throw new InvalidDataException("ダウンロードファイルが許容サイズを超えています。");
+            }
+        }
+
+        private static async Task<long> CopyResponseToStreamAsync(HttpResponseMessage response, Stream destination, long maxBytes)
+        {
             using var stream = await response.Content.ReadAsStreamAsync();
+            var buffer = new byte[81920];
+            long totalBytes = 0;
+            int bytesRead;
+            while ((bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length)) != 0)
+            {
+                if (totalBytes > maxBytes - bytesRead)
+                {
+                    throw new InvalidDataException("ダウンロードファイルが許容サイズを超えています。");
+                }
+                await destination.WriteAsync(buffer, 0, bytesRead);
+                totalBytes += bytesRead;
+            }
+            return totalBytes;
+        }
+
+        private static async Task<byte[]> DownloadBytesInternalAsync(HttpClient client, string url, long maxBytes, bool requireHttps)
+        {
+            if (maxBytes <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(maxBytes));
+            }
+            Uri address = CreateRequestUri(url, requireHttps);
+            using var response = await client.GetAsync(address, HttpCompletionOption.ResponseHeadersRead);
+            response.EnsureSuccessStatusCode();
+            ValidateResponseUri(response, requireHttps);
+            ValidateContentLength(response, maxBytes);
+
+            using var output = new MemoryStream();
+            await CopyResponseToStreamAsync(response, output, maxBytes);
+            return output.ToArray();
+        }
+
+        private static async Task DownloadFileInternalAsync(HttpClient client, string url, string destinationPath, long maxBytes, bool requireHttps)
+        {
+            if (maxBytes <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(maxBytes));
+            }
+            Uri address = CreateRequestUri(url, requireHttps);
+            using var response = await client.GetAsync(address, HttpCompletionOption.ResponseHeadersRead);
+            response.EnsureSuccessStatusCode();
+            ValidateResponseUri(response, requireHttps);
+            ValidateContentLength(response, maxBytes);
+
             using var fs = File.Create(destinationPath);
-            await stream.CopyToAsync(fs);
+            await CopyResponseToStreamAsync(response, fs, maxBytes);
             await fs.FlushAsync();
         }
 
-        public static Task DownloadFileAsync(string url, string destinationPath)
+        public static Task<byte[]> DownloadBytesAsync(string url, long maxBytes, bool requireHttps = false)
         {
-            return DownloadFileInternalAsync(ProgressClient, url, destinationPath);
+            return DownloadBytesInternalAsync(ProgressClient, url, maxBytes, requireHttps);
         }
 
-        public static Task DownloadFileSimpleAsync(string url, string destinationPath)
+        public static Task DownloadFileAsync(string url, string destinationPath, long maxBytes = long.MaxValue, bool requireHttps = false)
         {
-            return DownloadFileInternalAsync(DefaultClient, url, destinationPath);
+            return DownloadFileInternalAsync(ProgressClient, url, destinationPath, maxBytes, requireHttps);
+        }
+
+        public static Task DownloadFileSimpleAsync(string url, string destinationPath, long maxBytes = long.MaxValue, bool requireHttps = false)
+        {
+            return DownloadFileInternalAsync(DefaultClient, url, destinationPath, maxBytes, requireHttps);
         }
     }
 }
