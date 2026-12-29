@@ -5703,7 +5703,7 @@
     
     <!-- コインが出る？ブロックの設定ここから　ポイント７ -->
 
-    <chips char="k" rel="coin1" color="cyan">
+    <chips char="k" mode-item="true" rel="coin1" color="cyan">
       <chip value="1"><pattern><X>0</X><Y>288</Y></pattern>
         <xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック</name><description>コイン</description><translations><text lang="en-US"><name>? Block</name><description>Coin</description></text></translations></chip>
@@ -6617,7 +6617,7 @@
     
     <!-- コイン３枚が出る？ブロックの設定ここから　ポイント８ -->
     
-    <chips char="l" rel="coin3" color="cyan">
+    <chips char="l" mode-item="true" rel="coin3" color="cyan">
       <chip value="1"><pattern><X>0</X><Y>288</Y></pattern>
         <xdraw><X>192</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック</name><description>コイン3枚</description><translations><text lang="en-US"><name>? Block</name><description>Three coins</description></text></translations></chip>
@@ -7529,28 +7529,28 @@
     
     <!-- コイン３枚が出る？ブロックの設定ポイントここまで -->
     
-    <chips char="m" rel="FireT" color="cyan">
+    <chips char="m" mode-item="true" rel="FireT" color="cyan">
       <chip value="false"><pattern><X>64</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[水中で使えるファイアーボール]</name><description>スペースキーでファイアーボール発射</description><translations><text lang="en-US"><description>Press Space to fire a fireball</description><name>? block [fireball usable underwater]</name></text></translations></chip>
       <chip value="true"><pattern><X>64</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[水中で消えるファイアーボール]</name><description>スペースキーでファイアーボール発射</description><translations><text lang="en-US"><description>Press Space to fire a fireball</description><name>? block [fireball that disappears underwater]</name></text></translations></chip>
     </chips>
-    <chips char="n" color="cyan"><chip><pattern><X>96</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
+    <chips char="n" mode-item="true" color="cyan"><chip><pattern><X>96</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
       <name>？ブロック[バリア]</name><description>一定時間無敵</description><translations><text lang="en-US"><description>Invincible for a limited time</description><name>? block [barrier]</name></text></translations></chip>
     </chips>
-    <chips char="o" color="cyan"><chip><pattern><X>128</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
+    <chips char="o" mode-item="true" color="cyan"><chip><pattern><X>128</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
       <name>？ブロック[タイム]</name><description>制限時間延長</description><translations><text lang="en-US"><description>Extends the time limit</description><name>? block [time]</name></text></translations></chip>
     </chips>
-    <chips char="p" color="cyan"><chip><pattern><X>160</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
+    <chips char="p" mode-item="true" color="cyan"><chip><pattern><X>160</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
       <name>？ブロック[ジェット]</name><description>空中でスペースキーを押すと上昇</description><translations><text lang="en-US"><description>Press Space in midair to rise</description><name>? block [jet]</name></text></translations></chip>
     </chips>
-    <chips char="q" rel="Suberuyuka" color="cyan">
+    <chips char="q" mode-item="true" rel="Suberuyuka" color="cyan">
       <chip value="false"><pattern><X>192</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[ヘルメット]</name><description>頭突きでブロック１を破壊</description><translations><text lang="en-US"><description>Destroy block 1 with a headbutt</description><name>? block [helmet]</name></text></translations></chip>
       <chip value="true"><pattern><X>192</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[ヘルメット]</name><description>頭突きでブロック１、すべる床を破壊</description><translations><text lang="en-US"><description>Destroy block 1 and slippery floors with a headbutt</description><name>? block [helmet]</name></text></translations></chip>
     </chips>
-    <chips char="r" rel="TailT" color="cyan">
+    <chips char="r" mode-item="true" rel="TailT" color="cyan">
       <chip value="1"><pattern><X>224</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[しっぽ]</name><description>Ｘキーで前方の敵を攻撃</description><translations><text lang="en-US"><description>Press X to attack enemies ahead</description><name>? block [tail]</name></text></translations></chip>
       <chip value="2"><pattern><X>224</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
@@ -7558,13 +7558,13 @@
       <chip value="3"><pattern><X>224</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[しっぽ]</name><description>Ｘキーで前方の敵を攻撃、ブロック１を壊せる</description><translations><text lang="en-US"><description>Press X to attack enemies ahead and break block 1</description><name>? block [tail]</name></text></translations></chip>
     </chips>
-    <chips char="s" rel="Suberuyuka" color="cyan">
+    <chips char="s" mode-item="true" rel="Suberuyuka" color="cyan">
       <chip value="false"><pattern><X>256</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[ドリル]</name><description>Ｘキーで下のブロック１を破壊</description><translations><text lang="en-US"><description>Press X to destroy block 1 below</description><name>? block [drill]</name></text></translations></chip>
       <chip value="true"><pattern><X>256</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[ドリル]</name><description>Ｘキーで下のブロック１、すべる床を破壊</description><translations><text lang="en-US"><description>Press X to destroy block 1 and slippery floors below</description><name>? block [drill]</name></text></translations></chip>
     </chips>
-    <chips char="t" rel="GrenadeT" color="cyan">
+    <chips char="t" mode-item="true" rel="GrenadeT" color="cyan">
       <chip value="1"><pattern><X>288</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[グレネード（ボスを倒せる）]</name><description>Ｘキーで強力な弾を一発発射</description><translations><text lang="en-US"><description>Press X to fire one powerful shot</description><name>? block [grenade that can defeat bosses]</name></text></translations></chip>
       <chip value="2"><pattern><X>288</X><Y>128</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
@@ -11239,7 +11239,7 @@
          
     <!-- 設定ポイント　終了 -->
      
-    <chips char="y" rel="tokugi" color="cyan">
+    <chips char="y" mode-item="true" rel="tokugi" color="cyan">
       <chip value="1"><pattern><X>288</X><Y>160</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
         <name>？ブロック[１ｕｐキノコ]</name><description>残りの人数が１人増える</description><translations><text lang="en-US"><description>Adds one life</description><name>? block [1-up mushroom]</name></text></translations></chip>
       <chip value="17"><pattern><X>288</X><Y>160</Y></pattern><xdraw><X>160</X><Y>0</Y></xdraw><xdbackgrnd>true</xdbackgrnd>
