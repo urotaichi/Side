@@ -673,7 +673,7 @@
     <value>Format</value>
   </data>
   <data name="DesignerText_side_Dialogs_ProjectConfig_label16_Text" xml:space="preserve">
-    <value>{0}: split, {1}: row, {2}: map</value>
+    <value>{0} is replaced with split data, {1} with row number, and {2} with map data.</value>
   </data>
   <data name="DesignerText_side_Dialogs_ProjectConfig_label14_Text" xml:space="preserve">
     <value>Layer 4</value>
@@ -703,7 +703,7 @@
     <value>Stage</value>
   </data>
   <data name="DesignerText_side_Dialogs_ProjectConfig_label3_Text" xml:space="preserve">
-    <value>{0}: row, {1}: map</value>
+    <value>{0} is replaced with row number, and {1} with map data.</value>
   </data>
   <data name="DesignerText_side_Dialogs_ProjectConfig_OH_Text" xml:space="preserve">
     <value>Output Header</value>

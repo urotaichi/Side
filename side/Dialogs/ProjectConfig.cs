@@ -20,6 +20,10 @@ namespace MasaoPlus.Dialogs
 
         private void ProjectConfig_Load(object sender, EventArgs e)
         {
+            // 説明文の長さは言語によって異なるため、入力欄の右端に揃える
+            label16.Left = StageF.Right - label16.Width;
+            label3.Left = MapF.Right - label3.Width;
+
             ProjectName.Text = Global.cpd.project.Name;
             OutDir.Text = Global.cpd.runtime.DefaultConfigurations.OutputDir;
             OutExt.Text = Global.cpd.runtime.DefaultConfigurations.FileExt;
