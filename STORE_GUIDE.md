@@ -65,10 +65,10 @@ pwsh -File .\Build-Msix.ps1 -SkipBuild
 
 MSIX パッケージのインストールにはデジタル署名が必須です。
 
-### 方法 A: Visual Studio でデバッグ実行（署名不要・最も簡単）
+### 方法 A: Visual Studio でデバッグ実行
 
 1. Visual Studio で `side.sln` を開く
-2. Configuration を `Store`、Platform を `x64` に設定
+2. Configuration を `Store`、Platform を `Any CPU`（署名なし）または `x64`（証明書が必要）に設定
 3. F5 キーでデバッグ実行
 
 ### 方法 B: Sign-And-Install-MSIX.ps1 で署名＆インストール
