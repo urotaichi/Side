@@ -47,17 +47,17 @@ namespace MasaoPlus.Dialogs
                     bool isLegacyUpgrade = false;
                     if (Global.cpd.project.ProjVer != 0.0 && Global.cpd.project.ProjVer < Global.definition.CProjVer)
                     {
-                        MessageBox.Show($"古いバージョンのプロジェクトファイルが指定されました。{Environment.NewLine}プロジェクトファイルのアップグレードを試みます。", "レガシー プロジェクト ファイルの読み込み", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                        SetState("プロジェクトをコンバートしています...");
+                        MessageBox.Show(DialogText.Get("LegacyProjectNotice", Environment.NewLine), DialogText.Get("LegacyProjectTitle"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        SetState(DialogText.Get("ConvertingProject"));
                         isLegacyUpgrade = true;
                     }
                     if (Global.cpd.project == null)
                     {
-                        MessageBox.Show($"プロジェクトをロードできませんでした。{Environment.NewLine}アプリケーションを再起動します。", "プロジェクトロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("ProjectLoadFailed", Environment.NewLine), DialogText.Get("ProjectLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         DialogResult = DialogResult.Abort;
                         Close();
                     }
-                    SetState("プロジェクト設定を読み込んでいます...");
+                    SetState(DialogText.Get("LoadingProjectConfig"));
                     Global.cpd.where = Path.GetDirectoryName(load);
                     Global.cpd.filename = load;
                     Global.state.Background = Global.cpd.project.Config.Background;
@@ -69,8 +69,8 @@ namespace MasaoPlus.Dialogs
                     string[] array = Runtime.CheckFiles(Global.cpd.where, Global.cpd.runtime, false);
                     if (array.Length != 0)
                     {
-                        MessageBox.Show($"必須ファイルが欠落しています。{Environment.NewLine}{string.Join(",", array)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                        MessageBox.Show($"プロジェクトをロードできませんでした。{Environment.NewLine}アプリケーションを再起動します。", "プロジェクトロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("MissingRuntimeFiles", Environment.NewLine, string.Join(",", array)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("ProjectLoadFailed", Environment.NewLine), DialogText.Get("ProjectLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         DialogResult = DialogResult.Abort;
                         Close();
                     }
@@ -95,7 +95,7 @@ namespace MasaoPlus.Dialogs
                         setLayerSize(ref Global.cpd.project.Runtime.Definitions.LayerSize3);
                         setLayerSize(ref Global.cpd.project.Runtime.Definitions.LayerSize4);
                     }
-                    SetState("チップデータを読み込んでいます...");
+                    SetState(DialogText.Get("LoadingChipData"));
                     ChipDataClass chipDataClass = ChipDataClass.ParseXML(Path.Combine(Path.GetDirectoryName(load), Global.cpd.runtime.Definitions.ChipDefinition));
                     if (CurrentProjectData.UseLayer)
                     {
@@ -120,14 +120,14 @@ namespace MasaoPlus.Dialogs
                         Global.cpd.EditingLayer = Global.cpd.project.LayerData[0];
                     }
                     Global.MainWnd.MainDesigner.CreateDrawItemReference();
-                    SetState("画像を準備しています...");
+                    SetState(DialogText.Get("PreparingImages"));
                     SetStageDataSources();
                     if (CurrentProjectData.UseLayer)
                     {
                         SetLayerDataSources();
                     }
                     Global.MainWnd.MainDesigner.PrepareImages();
-                    SetState("グラフィカルデザイナを初期化しています...");
+                    SetState(DialogText.Get("InitializingDesigner"));
                     Global.MainWnd.MainDesigner.UpdateForegroundBuffer();
                     if (CurrentProjectData.UseLayer)
                     {
@@ -142,9 +142,9 @@ namespace MasaoPlus.Dialogs
                     {
                         Global.MainWnd.MainDesigner.InitTransparent();
                     }
-                    SetState("チップリストを作成しています...");
+                    SetState(DialogText.Get("CreatingChipList"));
                     Global.MainWnd.ChipItemReady();
-                    SetState("編集を開始します...");
+                    SetState(DialogText.Get("StartingEditing"));
                     Global.MainWnd.MasaoConfigList.Prepare();
                     Global.MainWnd.CustomPartsConfigList.Prepare();
                     if (isLegacyUpgrade) Global.state.EditFlag = true;
@@ -155,7 +155,7 @@ namespace MasaoPlus.Dialogs
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"プロジェクトをロードできませんでした。{Environment.NewLine}{ex.Message}{Environment.NewLine}アプリケーションを再起動します。", "プロジェクトロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("ProjectLoadFailedWithDetails", Environment.NewLine, ex.Message), DialogText.Get("ProjectLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Application.Restart();
                 Environment.Exit(-1);
             }

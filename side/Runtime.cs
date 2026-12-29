@@ -23,7 +23,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"ランタイム定義を開けませんでした。{Environment.NewLine}{ex.Message}", "オープン失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core015", Environment.NewLine, ex.Message), CoreText.Get("Core017"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 result = null;
             }
             return result;
@@ -69,6 +69,13 @@ namespace MasaoPlus
         public class DefinedData
         {
             public string Name = "";
+
+            [XmlArray("translations")]
+            [XmlArrayItem("text")]
+            public LocalizedRuntimeText[] translations;
+
+            [XmlIgnore]
+            public string DisplayName => LocalizedRuntimeText.Get(translations, Name, text => text.Name);
 
             public string Author = "";
 

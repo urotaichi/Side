@@ -23,7 +23,7 @@
 			this.StateLabel.Name = "StateLabel";
 			this.StateLabel.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(47, 12));
 			this.StateLabel.TabIndex = 0;
-			this.StateLabel.Text = "準備中...";
+			this.StateLabel.Text = DesignerText.Get("DesignerText_side_Dialogs_WebUpdate_StateLabel_Text");
 			this.progressBar1.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(14), base.LogicalToDeviceUnits(24));
 			this.progressBar1.Name = "progressBar1";
 			this.progressBar1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(281, 21));
@@ -39,7 +39,7 @@
 			base.ShowIcon = false;
 			base.ShowInTaskbar = false;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "Sideの更新";
+			this.Text = DesignerText.Get("DesignerText_side_Dialogs_WebUpdate_Form_Text");
 			base.Shown += new global::System.EventHandler(this.WebUpdate_Shown);
 			base.ResumeLayout(false);
 			base.PerformLayout();

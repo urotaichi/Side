@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ApplyingParameters" xml:space="preserve"><value>Applying parameters...</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="DoneTime" xml:space="preserve"><value>Done ({0} ms)</value></data>
+  <data name="UpdateStore" xml:space="preserve"><value>Update to Latest Version (&amp;U) [Disabled in Microsoft Store version]</value></data>
+  <data name="LoadError" xml:space="preserve"><value>Load Error</value></data>
+  <data name="OneStartupFile" xml:space="preserve"><value>Only one file can be specified at startup.</value></data>
+  <data name="InvalidStartupFile" xml:space="preserve"><value>The specified file does not exist or the path is invalid.&#xD;&#xA;{0}</value></data>
+  <data name="NotProjectFile" xml:space="preserve"><value>The specified file is not a project file.</value></data>
+  <data name="GraphicTitle" xml:space="preserve"><value> [Graphic Designer] - </value></data>
+  <data name="TextTitle" xml:space="preserve"><value> [Text Editor] - </value></data>
+  <data name="TestTitle" xml:space="preserve"><value> [Test Run] - </value></data>
+  <data name="LayerNumber" xml:space="preserve"><value>Layer {0}</value></data>
+  <data name="OriginalBoss" xml:space="preserve"><value>Original Boss</value></data>
+  <data name="ConversionError" xml:space="preserve"><value>Conversion Failed</value></data>
+  <data name="InvalidTextContinue" xml:space="preserve"><value>The stage text has an invalid format and cannot be edited in the designer or tested.&#xD;&#xA;Continuing will discard your text edits.&#xD;&#xA;Continue?</value></data>
+  <data name="InvalidTextLayer" xml:space="preserve"><value>The stage text has an invalid format and cannot be applied.&#xD;&#xA;Switching layers will discard your edits.&#xD;&#xA;Continue?</value></data>
+  <data name="Drawing" xml:space="preserve"><value>Drawing...</value></data>
+  <data name="InvalidClipboard" xml:space="preserve"><value>Invalid clipboard text</value></data>
+  <data name="BrowserExitFailure" xml:space="preserve"><value>Could not close the browser process.&#xD;&#xA;The option to close the browser will be disabled.</value></data>
+  <data name="ExitFailure" xml:space="preserve"><value>Close Failed</value></data>
+  <data name="UnsavedContinue" xml:space="preserve"><value>Your changes have not been saved.&#xD;&#xA;Unsaved changes will be lost.&#xD;&#xA;Continue?</value></data>
+  <data name="ConfirmSave" xml:space="preserve"><value>Unsaved Changes</value></data>
+  <data name="ProjectFilter" xml:space="preserve"><value>{0} Project (*{1})|*{1}|All Files|*.*</value></data>
+  <data name="ProjectOnlyFilter" xml:space="preserve"><value>{0} Project (*{1})|*{1}</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="CopyFiles" xml:space="preserve"><value>Copy Files</value></data>
+  <data name="CopyFilesPrompt" xml:space="preserve"><value>Copy files from the original directory to the destination directory?&#xD;&#xA;Otherwise, test runs or editing may fail.</value></data>
+  <data name="OverwritePrompt" xml:space="preserve"><value>{0}&#xD;&#xA;already exists.&#xD;&#xA;Overwrite it?</value></data>
+  <data name="OverwriteWarning" xml:space="preserve"><value>Overwrite Warning</value></data>
+  <data name="OutputFilter" xml:space="preserve"><value>Output File (*.{0})|*{0}</value></data>
+  <data name="OutputComplete" xml:space="preserve"><value>Export complete.</value></data>
+  <data name="Confirmation" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="JsonFilter" xml:space="preserve"><value>JSON Files (*.json)|*.json|All Files (*.*)|*.*</value></data>
+  <data name="UnsavedExit" xml:space="preserve"><value>Your edits have not been saved.&#xD;&#xA;Exit anyway?</value></data>
+  <data name="ExitTitle" xml:space="preserve"><value>Exit {0}</value></data>
+  <data name="SwitchingDrawMode" xml:space="preserve"><value>Switching drawing mode...</value></data>
+  <data name="SwitchingStage" xml:space="preserve"><value>Switching stage...</value></data>
+  <data name="UpdatingDisplay" xml:space="preserve"><value>Updating display...</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Update Failed</value></data>
+  <data name="ManualUpdate" xml:space="preserve"><value>Could not run the update.&#xD;&#xA;Please update manually.</value></data>
+  <data name="ImageFilter" xml:space="preserve"><value>PNG Image (*.png)|*.png|GIF Image (*.gif)|*.gif|JPEG Image (*.jpg)|*.jpg|Bitmap (*.bmp)|*.bmp</value></data>
+  <data name="Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="IncludeExtended" xml:space="preserve"><value>Include extended drawing images?</value></data>
+  <data name="ExtendedTitle" xml:space="preserve"><value>Extended Drawing</value></data>
+  <data name="SavedPeriod" xml:space="preserve"><value>Saved.</value></data>
+  <data name="SaveStageImage" xml:space="preserve"><value>Save Stage Image</value></data>
+  <data name="DocumentFilter" xml:space="preserve"><value>HTML/XML/JS/JSON Documents (*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|All Files|*.*</value></data>
+  <data name="FlippingStage" xml:space="preserve"><value>Flipping stage...</value></data>
+  <data name="Updating" xml:space="preserve"><value>Updating...</value></data>
+</root>

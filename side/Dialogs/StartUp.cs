@@ -10,10 +10,78 @@ namespace MasaoPlus.Dialogs
 {
     public partial class StartUp : Form
     {
+        private readonly Label languageLabel = new();
+
+        private readonly ComboBox languageSelector = new();
+
         public StartUp()
         {
             InitializeComponent();
+            ApplyLocalization();
+            InitializeLanguageSelector();
             DialogResult = DialogResult.None;
+        }
+
+        private void ApplyLocalization()
+        {
+            Text = Localization.Get("StartupTitle");
+            Exit.Text = Localization.Get("StartupExit");
+            CallConfig.Text = Localization.Get("StartupSettings");
+            CallRuntimeManager.Text = Localization.Get("StartupRuntimeManager");
+#if MICROSOFT_STORE
+            CallSideUpdate.Text = Localization.Get("StartupUpdateStore");
+#else
+            CallSideUpdate.Text = Localization.Get("StartupUpdate");
+#endif
+            ExMenu.Text = Localization.Get("StartupMore");
+            CmdNewProj.Text = Localization.Get("StartupNewProject");
+            CmdNewProj.Description = Localization.Get("StartupNewProjectDescription");
+            CmdOpenFile.Text = Localization.Get("StartupOpenProject");
+            CmdOpenFile.Description = Localization.Get("StartupOpenProjectDescription");
+            CmdInheritNew.Text = Localization.Get("StartupInheritProject");
+            CmdInheritNew.Description = Localization.Get("StartupInheritProjectDescription");
+        }
+
+        private void InitializeLanguageSelector()
+        {
+            languageLabel.AutoSize = true;
+            languageLabel.Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(201));
+            languageLabel.Text = Localization.Get("LanguageLabel");
+
+            languageSelector.DropDownStyle = ComboBoxStyle.DropDownList;
+            languageSelector.Items.Add(Localization.Get("LanguageJapanese"));
+            languageSelector.Items.Add(Localization.Get("LanguageEnglish"));
+            languageSelector.Location = new Point(LogicalToDeviceUnits(150), LogicalToDeviceUnits(196));
+            languageSelector.Size = LogicalToDeviceUnits(new Size(234, 23));
+            languageSelector.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
+            languageSelector.SelectedIndexChanged += LanguageSelector_SelectedIndexChanged;
+
+            ClientSize = LogicalToDeviceUnits(new Size(396, 232));
+            Controls.Add(languageLabel);
+            Controls.Add(languageSelector);
+        }
+
+        private void LanguageSelector_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string language = languageSelector.SelectedIndex == 1 ? "en-US" : "ja-JP";
+            if (language == Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage))
+            {
+                return;
+            }
+
+            if (MessageBox.Show(
+                Localization.Get("LanguageRestartPrompt"),
+                Localization.Get("LanguageChangeTitle"),
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                languageSelector.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
+                return;
+            }
+
+            Global.config.localSystem.UiLanguage = language;
+            Global.config.SaveXML(Global.definition.GetUserDataPath(Global.definition.ConfigFile));
+            Application.Restart();
         }
 
         private void StartUp_Load(object sender, EventArgs e)
@@ -29,12 +97,8 @@ namespace MasaoPlus.Dialogs
             {
                 string sideDataRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Global.definition.StoreDataDir);
                 MessageBox.Show(
-                    $"Sideは、プロジェクトファイルやランタイムパッケージを保存するため、{Environment.NewLine}" +
-                    $"ドキュメント フォルダ内に「{Global.definition.StoreDataDir}」フォルダを作成しました。{Environment.NewLine}{Environment.NewLine}" +
-                    $"場所: {sideDataRoot}{Environment.NewLine}{Environment.NewLine}" +
-                    $"このフォルダはSideが作成・管理するファイルのみに使用され、{Environment.NewLine}" +
-                    $"他のドキュメントの読み取りやアップロードは行いません。",
-                    "フォルダの作成について",
+                    string.Format(Localization.Get("StartupStoreFolderMessage"), Global.definition.StoreDataDir, sideDataRoot),
+                    Localization.Get("StartupStoreFolderTitle"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Asterisk);
             }
@@ -72,7 +136,10 @@ namespace MasaoPlus.Dialogs
         private void OpenFile_Click(object sender, EventArgs e)
         {
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = $"{Global.definition.AppName}プロジェクト及びHTML/XML/JS/JSON(*.html,*.xml,*.js,*.json,*{Global.definition.ProjExt})|*.html;*.xml;*.js;*.json;*{Global.definition.ProjExt}|{Global.definition.AppName} プロジェクト (*{Global.definition.ProjExt})|*{Global.definition.ProjExt}|HTML/XML/JS/JSON ドキュメント(*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|全てのファイル|*.*";
+            openFileDialog.Filter = string.Format(
+                Localization.Get("StartupOpenFileFilter"),
+                Global.definition.AppName,
+                Global.definition.ProjExt);
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -104,6 +171,7 @@ namespace MasaoPlus.Dialogs
         {
             using SideConfig sideConfig = new();
             sideConfig.ShowDialog();
+            languageSelector.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
         }
 
         private void CallRuntimeManager_Click(object sender, EventArgs e)
@@ -129,7 +197,7 @@ namespace MasaoPlus.Dialogs
         private void InheritNew_Click(object sender, EventArgs e)
         {
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = $"{Global.definition.AppName} プロジェクト (*{Global.definition.ProjExt})|*{Global.definition.ProjExt}";
+            openFileDialog.Filter = MainText.Format("ProjectOnlyFilter", Global.definition.AppName, Global.definition.ProjExt);
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {

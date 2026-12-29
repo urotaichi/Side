@@ -48,6 +48,7 @@ namespace MasaoPlus
             OutPutInititalSourceCode.Checked = Global.config.localSystem.OutPutInititalSourceCode;
             WrapPropText.Checked = Global.config.localSystem.WrapPropText;
             DarkModeComboBox.SelectedIndex = (int)Global.config.localSystem.DarkMode;
+            LanguageComboBox.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
             StartWithCL.Checked = Global.config.draw.StartUpWithClassicCL;
             WheelHorz.Checked = Global.config.draw.HScrollDefault;
             if (!Native.CheckRegistryAddmittion())
@@ -61,8 +62,8 @@ namespace MasaoPlus
                         // Microsoft Store版では関連付けはマニフェストで自動処理
                         RegistProjFile.Enabled = false;
                         UnregistProjFile.Enabled = false;
-                        RegistProjFile.Text = "関連付けする [Microsoft Store版では自動]";
-                        UnregistProjFile.Text = "関連付けを解除する [Microsoft Store版では自動]";
+                        RegistProjFile.Text = CoreText.Get("Core055");
+                        UnregistProjFile.Text = CoreText.Get("Core056");
 #else
                         Native.USER32.SendMessage(RegistProjFile.Handle, 5644U, 0, 1);
                         Native.USER32.SendMessage(UnregistProjFile.Handle, 5644U, 0, 1);
@@ -114,6 +115,7 @@ namespace MasaoPlus
             Global.config.localSystem.OutPutInititalSourceCode = OutPutInititalSourceCode.Checked;
             Global.config.localSystem.WrapPropText = WrapPropText.Checked;
             Global.config.localSystem.DarkMode = (SystemColorMode)DarkModeComboBox.SelectedIndex;
+            Global.config.localSystem.UiLanguage = LanguageComboBox.SelectedIndex == 1 ? "en-US" : "ja-JP";
             Global.config.draw.StartUpWithClassicCL = StartWithCL.Checked;
             Global.config.draw.HScrollDefault = WheelHorz.Checked;
             Close();
@@ -127,8 +129,8 @@ namespace MasaoPlus
         private void RegistProjFile_Click(object sender, EventArgs e)
         {
 #if MICROSOFT_STORE
-            MessageBox.Show("Microsoft Store版では、ファイルの関連付けはアプリのインストール時に自動的に行われます。", 
-                "関連付け情報", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(CoreText.Get("Core057"),
+                CoreText.Get("Core059"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
 #endif
             try
@@ -149,12 +151,12 @@ namespace MasaoPlus
                     {
                         Process process = Process.Start(processStartInfo);
                         process.WaitForExit();
-                        MessageBox.Show("関連付けしました。", "関連付け処理成功", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                        MessageBox.Show(CoreText.Get("Core060"), CoreText.Get("Core062"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                         goto IL_AE;
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"関連付けを実行できませんでした。{Environment.NewLine}{ex.Message}", "関連付け処理失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(CoreText.Format("Core063", Environment.NewLine, ex.Message), CoreText.Get("Core064"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         goto IL_AE;
                     }
                 }
@@ -171,8 +173,8 @@ namespace MasaoPlus
         private void UnregistProjFile_Click(object sender, EventArgs e)
         {
 #if MICROSOFT_STORE
-            MessageBox.Show("Microsoft Store版では、ファイルの関連付けはアプリのアンインストール時に自動的に解除されます。", 
-                "関連付け情報", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(CoreText.Get("Core058"),
+                CoreText.Get("Core059"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
 #endif
             try
@@ -193,12 +195,12 @@ namespace MasaoPlus
                     {
                         Process process = Process.Start(processStartInfo);
                         process.WaitForExit();
-                        MessageBox.Show("関連付けを解除しました。", "関連付け処理成功", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                        MessageBox.Show(CoreText.Get("Core061"), CoreText.Get("Core062"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                         goto IL_AE;
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"関連付けを実行できませんでした。{Environment.NewLine}{ex.Message}", "関連付け処理失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(CoreText.Format("Core063", Environment.NewLine, ex.Message), CoreText.Get("Core064"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         goto IL_AE;
                     }
                 }
@@ -224,7 +226,7 @@ namespace MasaoPlus
         {
             if (ReuseDraw.Checked)
             {
-                if (FormShown && MessageBox.Show($"この機能は未だ多くの問題を抱えています。{Environment.NewLine}本当にオンにしますか？", "警告", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+                if (FormShown && MessageBox.Show(CoreText.Format("Core065", Environment.NewLine), CoreText.Get("Core066"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
                 {
                     ReuseDraw.Checked = false;
                     return;
@@ -237,7 +239,7 @@ namespace MasaoPlus
         {
             using System.Windows.Forms.OpenFileDialog openFileDialog = new();
             openFileDialog.CheckFileExists = true;
-            openFileDialog.Filter = "アプリケーション(*.exe)|*.exe";
+            openFileDialog.Filter = CoreText.Get("Core067");
             openFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {

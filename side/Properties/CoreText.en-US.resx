@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Core001" xml:space="preserve"><value>Could not load the settings.</value></data>
+  <data name="Core002" xml:space="preserve"><value>Settings Load Error</value></data>
+  <data name="Core003" xml:space="preserve"><value>Installed the specified runtime: {0}.</value></data>
+  <data name="Core004" xml:space="preserve"><value>Install New Runtime</value></data>
+  <data name="Core005" xml:space="preserve"><value>Side requires the WebView2 Runtime to start.{0}The WebView2 Runtime will be installed.{1}(You may need to restart your PC after installation.)</value></data>
+  <data name="Core006" xml:space="preserve"><value>Install WebView2 Runtime</value></data>
+  <data name="Core007" xml:space="preserve"><value>Side will close.</value></data>
+  <data name="Core008" xml:space="preserve"><value>Exit Side</value></data>
+  <data name="Core009" xml:space="preserve"><value>{0} encountered a fatal error.{1}{2}{3}{4}The application will close. We apologize for the inconvenience.{5}{6}An error dump was written to {7}.</value></data>
+  <data name="Core010" xml:space="preserve"><value>Failed to initialize the project folder: {0}</value></data>
+  <data name="Core011" xml:space="preserve"><value>Initialization Warning</value></data>
+  <data name="Core012" xml:space="preserve"><value>Could not open the chip definition.{0}{1}</value></data>
+  <data name="Core013" xml:space="preserve"><value>Could not open the settings definition file.{0}{1}</value></data>
+  <data name="Core014" xml:space="preserve"><value>Could not open the project file.{0}{1}</value></data>
+  <data name="Core015" xml:space="preserve"><value>Could not open the runtime definition.{0}{1}</value></data>
+  <data name="Core016" xml:space="preserve"><value>Could not open the update definition.{0}{1}</value></data>
+  <data name="Core017" xml:space="preserve"><value>Open Error</value></data>
+  <data name="Core018" xml:space="preserve"><value>Could not save the project.{0}{1}</value></data>
+  <data name="Core019" xml:space="preserve"><value>Could not save the update data.{0}{1}</value></data>
+  <data name="Core020" xml:space="preserve"><value>Save Error</value></data>
+  <data name="Core021" xml:space="preserve"><value>Required settings are missing.</value></data>
+  <data name="Core022" xml:space="preserve"><value>Could not retrieve the color: {0}</value></data>
+  <data name="Core023" xml:space="preserve"><value>Could not retrieve the color: {0}&#xA;{1}&#xA;st:{2}</value></data>
+  <data name="Core024" xml:space="preserve"><value>Unknown type: {0}</value></data>
+  <data name="Core025" xml:space="preserve"><value>The subdivision count setting is invalid.</value></data>
+  <data name="Core026" xml:space="preserve"><value>Could not load the file.</value></data>
+  <data name="Core027" xml:space="preserve"><value>Could not identify the runtime.{0}Installation failed.</value></data>
+  <data name="Core028" xml:space="preserve"><value>Could not extract the definition file.{0}Installation failed.</value></data>
+  <data name="Core029" xml:space="preserve"><value>Runtime Installation Error</value></data>
+  <data name="Core030" xml:space="preserve"><value>The definition file is not compatible with this version of {0}.{1}Please update {2} to the latest version.</value></data>
+  <data name="Core031" xml:space="preserve"><value>Installation Refused</value></data>
+  <data name="Core032" xml:space="preserve"><value>{0} already exists.{1}Overwrite it to install the update?</value></data>
+  <data name="Core033" xml:space="preserve"><value>Update Runtime Package</value></data>
+  <data name="Core034" xml:space="preserve"><value>The runtime you are installing is the same version as or older than{0}the current runtime.{1}Overwrite it anyway?</value></data>
+  <data name="Core035" xml:space="preserve"><value>Downgrade Warning</value></data>
+  <data name="Core036" xml:space="preserve"><value>The update server has been changed.{0}Use the default server?</value></data>
+  <data name="Core037" xml:space="preserve"><value>Update Server Changed</value></data>
+  <data name="Core038" xml:space="preserve"><value>A new version of Side is available.{0}(Version {1}){2}Update now?</value></data>
+  <data name="Core039" xml:space="preserve"><value>Update Side</value></data>
+  <data name="Core040" xml:space="preserve"><value>Automatic update checks will be disabled.{0}You can re-enable them in the editor options.</value></data>
+  <data name="Core041" xml:space="preserve"><value>Update Cancelled</value></data>
+  <data name="Core042" xml:space="preserve"><value>Could not check for updates.{0}{1}</value></data>
+  <data name="Core043" xml:space="preserve"><value>Update Check Error</value></data>
+  <data name="Core044" xml:space="preserve"><value>The integrated browser is unavailable.</value></data>
+  <data name="Core045" xml:space="preserve"><value>Could not launch the browser.{0}{1}</value></data>
+  <data name="Core046" xml:space="preserve"><value>External Application Launch Error</value></data>
+  <data name="Core047" xml:space="preserve"><value>Back</value></data>
+  <data name="Core048" xml:space="preserve"><value>Forward</value></data>
+  <data name="Core049" xml:space="preserve"><value>Reload</value></data>
+  <data name="Core050" xml:space="preserve"><value>Run Test Again</value></data>
+  <data name="Core051" xml:space="preserve"><value>Open in Default Browser</value></data>
+  <data name="Core052" xml:space="preserve"><value>Done</value></data>
+  <data name="Core053" xml:space="preserve"><value>Could not initialize WebView2.{0}{1}</value></data>
+  <data name="Core054" xml:space="preserve"><value>WebView2 Initialization Error</value></data>
+  <data name="Core055" xml:space="preserve"><value>Associate [automatic in Microsoft Store version]</value></data>
+  <data name="Core056" xml:space="preserve"><value>Remove association [automatic in Microsoft Store version]</value></data>
+  <data name="Core057" xml:space="preserve"><value>In the Microsoft Store version, file associations are created automatically when the app is installed.</value></data>
+  <data name="Core058" xml:space="preserve"><value>In the Microsoft Store version, file associations are removed automatically when the app is uninstalled.</value></data>
+  <data name="Core059" xml:space="preserve"><value>File Association</value></data>
+  <data name="Core060" xml:space="preserve"><value>File association created.</value></data>
+  <data name="Core061" xml:space="preserve"><value>File association removed.</value></data>
+  <data name="Core062" xml:space="preserve"><value>File Association Successful</value></data>
+  <data name="Core063" xml:space="preserve"><value>Could not change the file association.{0}{1}</value></data>
+  <data name="Core064" xml:space="preserve"><value>File Association Error</value></data>
+  <data name="Core065" xml:space="preserve"><value>This feature still has many problems.{0}Are you sure you want to enable it?</value></data>
+  <data name="Core066" xml:space="preserve"><value>Warning</value></data>
+  <data name="Core067" xml:space="preserve"><value>Applications (*.exe)|*.exe</value></data>
+  <data name="Core068" xml:space="preserve"><value> (Press Space to close)</value></data>
+  <data name="Core069" xml:space="preserve"><value>You do not have permission to change file associations.</value></data>
+  <data name="Core070" xml:space="preserve"><value>File Association Error</value></data>
+  <data name="Core071" xml:space="preserve"><value>Open with {0} (&amp;O)</value></data>
+  <data name="Core072" xml:space="preserve"><value>Could not create the file association.{0}{1}</value></data>
+  <data name="Core073" xml:space="preserve"><value>Could not remove the file association.{0}{1}</value></data>
+  <data name="Core074" xml:space="preserve"><value>Could not update.{0}{1}</value></data>
+  <data name="Core075" xml:space="preserve"><value>Update Error</value></data>
+  <data name="Core076" xml:space="preserve"><value>The download URL is invalid.</value></data>
+  <data name="Core077" xml:space="preserve"><value>HTTPS is required to download updates.</value></data>
+  <data name="Core078" xml:space="preserve"><value>Could not verify the download URL.</value></data>
+  <data name="Core079" xml:space="preserve"><value>Redirects to non-HTTPS URLs are not allowed.</value></data>
+  <data name="Core080" xml:space="preserve"><value>The downloaded file exceeds the maximum allowed size.</value></data>
+  <data name="Core081" xml:space="preserve"><value>Drawing...</value></data>
+  <data name="Core082" xml:space="preserve"><value>Filling...</value></data>
+  <data name="Core083" xml:space="preserve"><value>The selection is invalid. The operation cannot be performed.</value></data>
+  <data name="Core084" xml:space="preserve"><value>Cutting...</value></data>
+  <data name="Core085" xml:space="preserve"><value>Drawing line...</value></data>
+  <data name="Core086" xml:space="preserve"><value>Test from Here (&amp;R)</value></data>
+  <data name="Core087" xml:space="preserve"><value>Pick Chip Under Cursor (&amp;P)</value></data>
+  <data name="Core088" xml:space="preserve"><value>Cut (&amp;X)</value></data>
+  <data name="Core089" xml:space="preserve"><value>Copy (&amp;C)</value></data>
+  <data name="Core090" xml:space="preserve"><value>Paste (&amp;V)</value></data>
+  <data name="Core091" xml:space="preserve"><value>Run Test (&amp;T)</value></data>
+  <data name="Core092" xml:space="preserve"><value>Project Settings (&amp;P)</value></data>
+  <data name="Core093" xml:space="preserve"><value>Duplicate (&amp;C)</value></data>
+  <data name="Core094" xml:space="preserve"><value>Delete</value></data>
+  <data name="Core095" xml:space="preserve"><value>No input</value></data>
+  <data name="Core096" xml:space="preserve"><value>Line {0}, {1} elements</value></data>
+  <data name="Core097" xml:space="preserve"><value>{0} lines, {1} elements</value></data>
+  <data name="Core098" xml:space="preserve"><value>The current line has {0} excess elements.</value></data>
+  <data name="Core099" xml:space="preserve"><value>The current line is missing {0} elements.</value></data>
+  <data name="Core100" xml:space="preserve"><value>Line {0}, {1} characters</value></data>
+  <data name="Core101" xml:space="preserve"><value>{0} lines, {1} characters</value></data>
+  <data name="Core102" xml:space="preserve"><value>The current line has {0} excess characters.</value></data>
+  <data name="Core103" xml:space="preserve"><value>The current line is missing {0} characters.</value></data>
+  <data name="Core104" xml:space="preserve"><value>Test play / GUI conversion available</value></data>
+  <data name="Core105" xml:space="preserve"><value>Test play / GUI conversion unavailable</value></data>
+  <data name="Core106" xml:space="preserve"><value>0 lines, 0 characters</value></data>
+  <data name="Core107" xml:space="preserve"><value>Change Layer</value></data>
+  <data name="Core108" xml:space="preserve"><value>Pattern Chip Layer (&amp;P)</value></data>
+  <data name="Core109" xml:space="preserve"><value>Background Chip Layer (&amp;B)</value></data>
+  <data name="Core110" xml:space="preserve"><value>Background Chip Layer</value></data>
+  <data name="Core111" xml:space="preserve"><value>Layer 1</value></data>
+  <data name="Core112" xml:space="preserve"><value>Undo</value></data>
+  <data name="Core113" xml:space="preserve"><value>Redo</value></data>
+  <data name="Core114" xml:space="preserve"><value>Cut</value></data>
+  <data name="Core115" xml:space="preserve"><value>Copy</value></data>
+  <data name="Core116" xml:space="preserve"><value>Paste</value></data>
+  <data name="Core117" xml:space="preserve"><value>Project Settings</value></data>
+  <data name="Core118" xml:space="preserve"><value>Run Test</value></data>
+  <data name="Core119" xml:space="preserve"><value>Stationary</value></data>
+  <data name="Core120" xml:space="preserve"><value>Move horizontally</value></data>
+  <data name="Core121" xml:space="preserve"><value>Move vertically</value></data>
+  <data name="Core122" xml:space="preserve"><value>Counterclockwise</value></data>
+  <data name="Core123" xml:space="preserve"><value>Clockwise</value></data>
+  <data name="Core124" xml:space="preserve"><value>Counterclockwise in a square</value></data>
+  <data name="Core125" xml:space="preserve"><value>Clockwise in a square</value></data>
+  <data name="Core126" xml:space="preserve"><value>Move left at half HP</value></data>
+  <data name="Core127" xml:space="preserve"><value>Move left and right as HP decreases</value></data>
+  <data name="Core128" xml:space="preserve"><value>Move up at half HP</value></data>
+  <data name="Core129" xml:space="preserve"><value>Move up and down as HP decreases</value></data>
+  <data name="Core130" xml:space="preserve"><value>Move down at half HP</value></data>
+  <data name="Core131" xml:space="preserve"><value>Move down and up as HP decreases</value></data>
+  <data name="Core132" xml:space="preserve"><value>Turn around at the edge of the screen</value></data>
+  <data name="Core133" xml:space="preserve"><value>Move in a zigzag</value></data>
+  <data name="Core134" xml:space="preserve"><value>Move counterclockwise inside the screen</value></data>
+  <data name="Core135" xml:space="preserve"><value>Move clockwise inside the screen</value></data>
+  <data name="Core136" xml:space="preserve"><value>Move horizontally at half HP or less</value></data>
+  <data name="Core137" xml:space="preserve"><value>Move horizontally at one-third HP or less</value></data>
+  <data name="Core138" xml:space="preserve"><value>Move counterclockwise at half HP or less</value></data>
+  <data name="Core139" xml:space="preserve"><value>Move counterclockwise at one-third HP or less</value></data>
+  <data name="Core140" xml:space="preserve"><value>Move diagonally up and back</value></data>
+  <data name="Core141" xml:space="preserve"><value>Move diagonally down and back</value></data>
+  <data name="Core142" xml:space="preserve"><value>Stop in the center</value></data>
+  <data name="Core143" xml:space="preserve"><value>Stop in the center and face the player</value></data>
+  <data name="Core144" xml:space="preserve"><value>Grow from the center</value></data>
+  <data name="Core145" xml:space="preserve"><value>Grow from the right</value></data>
+  <data name="Core146" xml:space="preserve"><value>The update definition URL must use HTTPS.</value></data>
+  <data name="Core147" xml:space="preserve"><value>The update definition size is invalid.</value></data>
+  <data name="Core148" xml:space="preserve"><value>The update definition signature is invalid.</value></data>
+  <data name="Core149" xml:space="preserve"><value>The update signing public key must be at least 3072 bits.</value></data>
+  <data name="Core150" xml:space="preserve"><value>Could not verify the update definition signature.</value></data>
+  <data name="Core151" xml:space="preserve"><value>The update definition format is invalid.</value></data>
+  <data name="Core152" xml:space="preserve"><value>The distribution file URL must use HTTPS.</value></data>
+  <data name="Core153" xml:space="preserve"><value>The signed update definition contains an invalid size or hash.</value></data>
+  <data name="Core154" xml:space="preserve"><value>The downloaded distribution file size does not match.</value></data>
+  <data name="Core155" xml:space="preserve"><value>The downloaded distribution file hash does not match.</value></data>
+  <data name="Core156" xml:space="preserve"><value>The update definition version is invalid.</value></data>
+  <data name="Core157" xml:space="preserve"><value>The distribution file size or SHA-256 is invalid.</value></data>
+  <data name="Core158" xml:space="preserve"><value>The update signing public key resource could not be found.</value></data>
+  <data name="Core159" xml:space="preserve"><value>Configure the update signing public key in side\UpdateSigningPublicKey.pem.</value></data>
+    <data name="Core160" xml:space="preserve"><value>Side Project File</value></data>
+    <data name="Core161" xml:space="preserve"><value>Side Runtime Package</value></data>
+    <data name="Core162" xml:space="preserve"><value>Custom Part {0}</value></data>
+    <data name="Core163" xml:space="preserve"><value>{0} (Copy)</value></data>
+    <data name="Core164" xml:space="preserve"><value>Uncategorized</value></data>
+</root>

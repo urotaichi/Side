@@ -825,7 +825,7 @@ namespace MasaoPlus
                             goto IL_SKIP;
                         }
                 }
-                throw new Exception($"不明な型が含まれています:{configParam.Typestr}");
+                throw new Exception(CoreText.Format("Core024", configParam.Typestr));
             }
             if (isJSON)
             {
@@ -1202,7 +1202,7 @@ namespace MasaoPlus
             {
                 if (StageSplit != 0 && text.Length % (StageSplit + 1) != 0)
                 {
-                    throw new Exception("分割数の設定が異常です。");
+                    throw new Exception(CoreText.Get("Core025"));
                 }
                 if (StageSplit != 0 && !Global.config.localSystem.OutPutInititalSourceCode && !Global.cpd.runtime.Definitions.Package.Contains("28")
                         && text == null_string_all.ToString()) goto SKIP1; // 全部空白の行を省略
@@ -1277,7 +1277,7 @@ namespace MasaoPlus
         {
             if (!File.Exists(path))
             {
-                throw new FileNotFoundException("ファイルをロードできませんでした。");
+                throw new FileNotFoundException(CoreText.Get("Core026"));
             }
             byte[] array = [];
             using (FileStream fileStream = new(path, FileMode.Open))
@@ -1435,26 +1435,26 @@ namespace MasaoPlus
             string[] files = Directory.GetFiles(text, "*.xml", SearchOption.TopDirectoryOnly);
             if (files.Length != 1)
             {
-                MessageBox.Show($"ランタイムを特定できません。{Environment.NewLine}インストールに失敗しました。", "ランタイム インストール エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core027", Environment.NewLine), CoreText.Get("Core029"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
             string fileName = Path.GetFileName(files[0]);
             if (!File.Exists(Path.Combine(text, fileName)))
             {
-                MessageBox.Show($"定義ファイルの展開に失敗しました。{Environment.NewLine}インストールに失敗しました。", "ランタイム インストール エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core028", Environment.NewLine), CoreText.Get("Core029"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
             Runtime runtime = Runtime.ParseXML(Path.Combine(text, fileName));
             if (Global.definition.CheckVersion < runtime.Definitions.RequireLower)
             {
-                MessageBox.Show($"定義ファイルはこのバージョンの{Global.definition.AppName}には対応していません。{Environment.NewLine}{Global.definition.AppName}を最新のバージョンへ更新してください。", "インストール拒否", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core030", Global.definition.AppName, Environment.NewLine, Global.definition.AppName), CoreText.Get("Core031"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
             string text2 = Global.definition.GetRuntimeDirectoryPath();
             string text3 = Path.Combine(text2, fileName);
             if (File.Exists(text3))
             {
-                if (MessageBox.Show($"{fileName}はすでに存在します。{Environment.NewLine}上書きインストールして更新しますか?", "ランタイムパッケージの更新", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                if (MessageBox.Show(CoreText.Format("Core032", fileName, Environment.NewLine), CoreText.Get("Core033"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                 {
                     using (SaveFileDialog saveFileDialog = new())
                     {
@@ -1470,7 +1470,7 @@ namespace MasaoPlus
                     }
                 }
                 Runtime runtime2 = Runtime.ParseXML(text3);
-                if (runtime2.Definitions.DefVersion >= runtime.Definitions.DefVersion && MessageBox.Show($"上書きインストールしようとしているランタイムは、{Environment.NewLine}現在のランタイムと同等か、それより過去のバージョンです。{Environment.NewLine}上書きしてよろしいですか？", "ダウングレード警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+                if (runtime2.Definitions.DefVersion >= runtime.Definitions.DefVersion && MessageBox.Show(CoreText.Format("Core034", Environment.NewLine, Environment.NewLine), CoreText.Get("Core035"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                 {
                     return false;
                 }
@@ -1498,7 +1498,7 @@ namespace MasaoPlus
             {
                 return;
             }
-            if (Global.config.localSystem.UpdateServer != Global.definition.BaseUpdateServer && MessageBox.Show($"アップデート接続先サーバーが変更されています。{Environment.NewLine}既定のサーバーを利用しますか？", "更新先の変更の検知", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (Global.config.localSystem.UpdateServer != Global.definition.BaseUpdateServer && MessageBox.Show(CoreText.Format("Core036", Environment.NewLine), CoreText.Get("Core037"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 Global.config.localSystem.UpdateServer = Global.definition.BaseUpdateServer;
             }
@@ -1510,9 +1510,9 @@ namespace MasaoPlus
                 {
                     return;
                 }
-                if (MessageBox.Show($"Sideの新しいバージョンが公開されています。{Environment.NewLine}(バージョン {updateData.Name}){Environment.NewLine}更新しますか？", "Sideの更新", MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk) == DialogResult.No)
+                if (MessageBox.Show(CoreText.Format("Core038", Environment.NewLine, updateData.Name, Environment.NewLine), CoreText.Get("Core039"), MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk) == DialogResult.No)
                 {
-                    MessageBox.Show($"自動更新チェックはオフになります。{Environment.NewLine}再度有効にする場合はエディタオプションより設定してください。", "更新の中止", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                    MessageBox.Show(CoreText.Format("Core040", Environment.NewLine), CoreText.Get("Core041"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                     Global.config.localSystem.CheckAutoUpdate = false;
                     return;
                 }
@@ -1525,7 +1525,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"アップデートの確認に失敗しました。{Environment.NewLine}{ex.Message}", "アップデート確認エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core042", Environment.NewLine, ex.Message), CoreText.Get("Core043"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 

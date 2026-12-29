@@ -23,12 +23,12 @@ namespace MasaoPlus.Dialogs
                 Application.DoEvents();
                 Enabled = false;
                 ChipMethod.SelectedIndex = 0;
-                StateLabel.Text = "ロード中...";
+                StateLabel.Text = DialogText.Get("Loading");
                 StateLabel.Refresh();
                 string runtimeDirectory = Global.definition.GetRuntimeDirectoryPath();
                 if (!Directory.Exists(runtimeDirectory))
                 {
-                    MessageBox.Show($"ランタイムフォルダが見つかりません。{Environment.NewLine}Sideを再インストールしてください。", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(DialogText.Get("RuntimeFolderMissing", Environment.NewLine), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     DialogResult = DialogResult.Cancel;
                     Close();
                 }
@@ -50,29 +50,29 @@ namespace MasaoPlus.Dialogs
                                     runtimedatas.Add(runtime);
                                     RuntimeView.Items.Add(new ListViewItem(
                                     [
-                                        runtime.Definitions.Name,
+                                        runtime.Definitions.DisplayName,
                                         runtime.Definitions.Author,
                                         (runtime.Definitions.LayerSize.bytesize != 0) ? "○" : "×"
                                     ]));
                                 }
                                 else
                                 {
-                                    MessageBox.Show($"必須ファイルが欠落しています。{Environment.NewLine}{Path.GetFileName(text)} : {string.Join(",", array2)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                    MessageBox.Show(DialogText.Get("RequiredFilesMissing", Environment.NewLine, Path.GetFileName(text), string.Join(",", array2)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                 }
                             }
                             else
                             {
-                                MessageBox.Show($"ランタイムフォルダが見つかりません:{Path.GetFileName(text)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                MessageBox.Show(DialogText.Get("RuntimeFolderForFileMissing", Path.GetFileName(text)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                             }
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show($"読み込めませんでした:{Path.GetFileName(text)}{Environment.NewLine}{ex.Message}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                            MessageBox.Show(DialogText.Get("RuntimeLoadFailed", Path.GetFileName(text), Environment.NewLine, ex.Message), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         }
                     }
                     if (RuntimeView.Items.Count == 0)
                     {
-                        MessageBox.Show("利用可能なランタイムがありません。", "ランタイムロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("NoAvailableRuntime"), DialogText.Get("RuntimeLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         DialogResult = DialogResult.Cancel;
                         Close();
                     }
@@ -93,7 +93,7 @@ namespace MasaoPlus.Dialogs
             {
                 if (RuntimeView.SelectedIndices.Count == 0)
                 {
-                    MessageBox.Show("ランタイムが選択されていません。", "選択エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(DialogText.Get("RuntimeNotSelected"), DialogText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
                 else
                 {
@@ -102,10 +102,10 @@ namespace MasaoPlus.Dialogs
                     bool isLayerMigration = !CurrentProjectData.UseLayer && runtime.Definitions.LayerSize.bytesize != 0;
                     if (isLayerMigration)
                     {
-                        MessageBox.Show($"レイヤー未使用プロジェクトからレイヤー使用プロジェクトへ移行します。{Environment.NewLine}レイヤー画像を指定してください。", "レイヤープロジェクトへの移行", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                        MessageBox.Show(DialogText.Get("LayerMigrationInfo", Environment.NewLine), DialogText.Get("LayerMigrationTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                         using OpenFileDialog openFileDialog = new();
                         openFileDialog.DefaultExt = "*.gif";
-                        openFileDialog.Filter = "gif画像 (*.gif)|*.gif|png画像 (*.png)|*.png|全てのファイル (*.*)|*.*";
+                        openFileDialog.Filter = DialogText.Get("LayerImageFilter");
                         openFileDialog.InitialDirectory = Global.cpd.where;
                         if (openFileDialog.ShowDialog() != DialogResult.OK)
                         {
@@ -113,9 +113,9 @@ namespace MasaoPlus.Dialogs
                         }
                         Global.cpd.project.Config.LayerImage = Path.GetFileName(openFileDialog.FileName);
                     }
-                    if (MessageBox.Show($"移行を開始します。この操作は取り消せません。{Environment.NewLine}よろしいですか？", "操作の確認", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.Cancel)
+                    if (MessageBox.Show(DialogText.Get("MigrationStartPrompt", Environment.NewLine), DialogText.Get("OperationConfirmTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.Cancel)
                     {
-                        StateLabel.Text = "プロジェクトを移行しています...";
+                        StateLabel.Text = DialogText.Get("MigratingProject");
                         StateLabel.Refresh();
                         MoveProject(nRPath, runtime, isLayerMigration);
                     }
@@ -135,7 +135,7 @@ namespace MasaoPlus.Dialogs
 
         private void NoTouch_CheckedChanged(object sender, EventArgs e)
         {
-            if (NoTouch.Checked && MessageBox.Show($"データを移行しないと、編集できなくなったり、破損したりする恐れがあります。{Environment.NewLine}データを完全を失ってしまう事もあるかもしれません。{Environment.NewLine}本当にいいんですか？", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+            if (NoTouch.Checked && MessageBox.Show(DialogText.Get("DataMigrationWarning", Environment.NewLine), DialogText.Get("WarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
             {
                 NoTouch.Checked = false;
             }
@@ -155,16 +155,16 @@ namespace MasaoPlus.Dialogs
             }
             catch
             {
-                MessageBox.Show($"移行に失敗しました。{Environment.NewLine}移行先の設定が読み込めませんでした。", "移行失敗", MessageBoxButtons.OKCancel, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("MigrationFailed", Environment.NewLine), DialogText.Get("MigrationFailedTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Hand);
                 return;
             }
-            StateLabel.Text = "設定を移行しています...";
+            StateLabel.Text = DialogText.Get("MigratingSettings");
             StateLabel.Refresh();
             int num = 0;
             int num2 = 0;
             foreach (ConfigParam configParam in project.Config.Configurations)
             {
-                StateLabel.Text = $"設定を移行しています...({num2}/{project.Config.Configurations.Length})";
+                StateLabel.Text = DialogText.Get("MigratingSettingsProgress", num2, project.Config.Configurations.Length);
                 StateLabel.Refresh();
                 bool flag = false;
                 foreach (ConfigParam configParam2 in Global.cpd.project.Config.Configurations)
@@ -216,7 +216,7 @@ namespace MasaoPlus.Dialogs
             }
             if (NoTouch.Checked) // 手を加えない（全部そのままコピー）
             {
-                StateLabel.Text = "ステージをコピーしています...";
+                StateLabel.Text = DialogText.Get("CopyingStages");
                 StateLabel.Refresh();
                 project.StageData = (LayerObject)Global.cpd.project.StageData.Clone();
                 project.StageData2 = (LayerObject)Global.cpd.project.StageData2.Clone();
@@ -301,7 +301,7 @@ namespace MasaoPlus.Dialogs
                 NullChip = chipDataClass.WorldChip[0];
                 project.MapData = MapDataCopy(project, Global.cpd.project.MapData, chipDataClass.WorldChip, NullChip);
             }
-            StateLabel.Text = "その他のデータを移行しています...";
+            StateLabel.Text = DialogText.Get("MigratingOtherData");
             StateLabel.Refresh();
             project.Config.ConfigReady();
             project.Config.PatternImage = Global.cpd.project.Config.PatternImage;
@@ -313,7 +313,7 @@ namespace MasaoPlus.Dialogs
             }
             project.Name = Global.cpd.project.Name;
             project.Config.TitleImage = Global.cpd.project.Config.TitleImage;
-            StateLabel.Text = "新ランタイムのファイルをコピーしています...";
+            StateLabel.Text = DialogText.Get("CopyingRuntimeFiles");
             StateLabel.Refresh();
             foreach (string text2 in Directory.GetFiles(Path.Combine(Path.GetDirectoryName(nRPath), Path.GetFileNameWithoutExtension(nRPath)), "*", SearchOption.TopDirectoryOnly))
             {
@@ -322,7 +322,7 @@ namespace MasaoPlus.Dialogs
                     string text3 = Path.Combine(Global.cpd.where, Path.GetFileName(text2));
                     if (File.Exists(text3))
                     {
-                        if (MessageBox.Show($"{text3}{Environment.NewLine}はすでに存在しています。{Environment.NewLine}上書きしますか？", "上書きの警告", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+                        if (MessageBox.Show(DialogText.Get("OverwriteExistingPrompt", text3, Environment.NewLine), DialogText.Get("ProjectOverwriteWarningTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
                         {
                             goto IL_B9B;
                         }
@@ -333,12 +333,12 @@ namespace MasaoPlus.Dialogs
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"ファイルのコピーに失敗しました。{Environment.NewLine}{ex.Message}", "コピー失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("FileCopyFailed", Environment.NewLine, ex.Message), DialogText.Get("CopyFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
             IL_B9B:;
             }
-            StateLabel.Text = "データを反映しています...";
+            StateLabel.Text = DialogText.Get("ApplyingData");
             StateLabel.Refresh();
             Global.cpd.project = project;
             Global.state.Background = Global.cpd.project.Config.Background;
@@ -357,7 +357,7 @@ namespace MasaoPlus.Dialogs
             {
                 Global.cpd.EditingLayer = Global.cpd.project.LayerData[0];
             }
-            StateLabel.Text = "編集システムを再スタートしています...";
+            StateLabel.Text = DialogText.Get("RestartingEditor");
             StateLabel.Refresh();
             Global.MainWnd.MainDesigner.PrepareImages();
             Global.MainWnd.MainDesigner.CreateDrawItemReference();
@@ -405,7 +405,7 @@ namespace MasaoPlus.Dialogs
 
             for (int k = 0; k < size.y; k++)
             {
-                StateLabel.Text = $"ステージを移行しています...({k}/{size.y})";
+                StateLabel.Text = DialogText.Get("MigratingStageProgress", k, size.y);
                 StateLabel.Refresh();
                 StringBuilder stringBuilder = new();
                 string[] stagearray = new string[size.x];
@@ -552,7 +552,7 @@ namespace MasaoPlus.Dialogs
 
             for (int num6 = 0; num6 < size.y; num6++)
             {
-                StateLabel.Text = $"レイヤーを移行しています...({num6}/{size.y})";
+                StateLabel.Text = DialogText.Get("MigratingLayerProgress", num6, size.y);
                 StateLabel.Refresh();
                 StringBuilder stringBuilder = new();
                 string[] stagearray = new string[size.x];
@@ -711,7 +711,7 @@ namespace MasaoPlus.Dialogs
 
             for (int k = 0; k < project.Runtime.Definitions.MapSize.y; k++)
             {
-                StateLabel.Text = $"地図画面を移行しています...({k}/{project.Runtime.Definitions.MapSize.y})";
+                StateLabel.Text = DialogText.Get("MigratingMapProgress", k, project.Runtime.Definitions.MapSize.y);
                 StateLabel.Refresh();
                 StringBuilder stringBuilder = new();
                 if (k < MapData.Length)

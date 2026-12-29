@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Checking for updates...</value>
+  </data>
+  <data name="UpdateCheckingVersion" xml:space="preserve">
+    <value>Checking for updates...</value>
+  </data>
+  <data name="LatestVersionInUse" xml:space="preserve">
+    <value>You are using the latest version. No update is needed.</value>
+  </data>
+  <data name="UpdateUnsupported" xml:space="preserve">
+    <value>This version cannot be updated automatically.{0}Please update manually from the official website.</value>
+  </data>
+  <data name="VersionAvailablePrompt" xml:space="preserve">
+    <value>Version {0} is available.{1}Would you like to download and install it?</value>
+  </data>
+  <data name="AppUpdateTitle" xml:space="preserve">
+    <value>Update {0}</value>
+  </data>
+  <data name="DownloadingPackageFirst" xml:space="preserve">
+    <value>Downloading package...[1/2]</value>
+  </data>
+  <data name="DownloadingPackageSecond" xml:space="preserve">
+    <value>Downloading package...[2/2]</value>
+  </data>
+  <data name="PreparingUpdate" xml:space="preserve">
+    <value>Preparing the update...</value>
+  </data>
+  <data name="StartingUpdate" xml:space="preserve">
+    <value>Starting the update...</value>
+  </data>
+  <data name="UpdatePackageExtractFailed" xml:space="preserve">
+    <value>Could not extract the update package.</value>
+  </data>
+  <data name="UpdatePreparationSaveFailed" xml:space="preserve">
+    <value>Could not save the update preparation data.</value>
+  </data>
+  <data name="UpdateServerChangedPrompt" xml:space="preserve">
+    <value>The update server has been changed from the default.{0}Would you like to use the default server instead?</value>
+  </data>
+  <data name="UpdateServerChangedTitle" xml:space="preserve">
+    <value>Update server changed</value>
+  </data>
+  <data name="UpdateResultTitle" xml:space="preserve">
+    <value>Update result</value>
+  </data>
+  <data name="AutoUpdateUnsupportedTitle" xml:space="preserve">
+    <value>Automatic update unavailable</value>
+  </data>
+  <data name="RuntimeLoading" xml:space="preserve">
+    <value>Loading runtimes...</value>
+  </data>
+  <data name="RuntimeDefinitionErrorTitle" xml:space="preserve">
+    <value>Runtime definition error</value>
+  </data>
+  <data name="RuntimeFolderMissing" xml:space="preserve">
+    <value>Runtime folder not found.{0}Please reinstall Side.</value>
+  </data>
+  <data name="RequiredFilesMissing" xml:space="preserve">
+    <value>Required files are missing.{0}{1}: {2}</value>
+  </data>
+  <data name="RuntimeFolderForFileMissing" xml:space="preserve">
+    <value>Runtime folder not found: {0}</value>
+  </data>
+  <data name="RuntimeLoadFailed" xml:space="preserve">
+    <value>Could not load {0}.{1}{2}</value>
+  </data>
+  <data name="RuntimeManagerTitle" xml:space="preserve">
+    <value>Runtime Manager</value>
+  </data>
+  <data name="NoAvailableRuntime" xml:space="preserve">
+    <value>No runtimes are available.</value>
+  </data>
+  <data name="RuntimeLoadErrorTitle" xml:space="preserve">
+    <value>Runtime loading error</value>
+  </data>
+  <data name="RuntimePackageFilter" xml:space="preserve">
+    <value>{0} runtime package (*{1})|*{1}</value>
+  </data>
+  <data name="RuntimeInstallProgress" xml:space="preserve">
+    <value>Installing runtime...</value>
+  </data>
+  <data name="RuntimeInstallComplete" xml:space="preserve">
+    <value>Runtime installation completed.</value>
+  </data>
+  <data name="InstallSuccessTitle" xml:space="preserve">
+    <value>Installation complete</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>No item is selected.</value>
+  </data>
+  <data name="UpdateErrorTitle" xml:space="preserve">
+    <value>Update error</value>
+  </data>
+  <data name="UpdateTargetMissing" xml:space="preserve">
+    <value>No update source is specified.</value>
+  </data>
+  <data name="UpdateConfirmationPrompt" xml:space="preserve">
+    <value>Check for updates to {0}?</value>
+  </data>
+  <data name="UpdateConfirmationTitle" xml:space="preserve">
+    <value>Update confirmation</value>
+  </data>
+  <data name="ReceivingUpdate" xml:space="preserve">
+    <value>Receiving update...</value>
+  </data>
+  <data name="LatestRuntime" xml:space="preserve">
+    <value>This is the latest runtime. No update is needed.</value>
+  </data>
+  <data name="RuntimeUpdateNotSupported" xml:space="preserve">
+    <value>The latest runtime is not compatible with this version of {0}.{1}Please update Side to the latest version.</value>
+  </data>
+  <data name="NewRuntimeAvailable" xml:space="preserve">
+    <value>A new runtime is available.{0}{1} -&gt; {2}{0}Would you like to update?</value>
+  </data>
+  <data name="UpdateConfirmTitle" xml:space="preserve">
+    <value>Confirm update</value>
+  </data>
+  <data name="DownloadingRuntime" xml:space="preserve">
+    <value>Downloading runtime...</value>
+  </data>
+  <data name="UninstallErrorTitle" xml:space="preserve">
+    <value>Uninstall error</value>
+  </data>
+  <data name="UninstallPrompt" xml:space="preserve">
+    <value>Uninstall {0}?{1}Are you sure?</value>
+  </data>
+  <data name="UninstallWarningTitle" xml:space="preserve">
+    <value>Confirm uninstall</value>
+  </data>
+  <data name="UninstallComplete" xml:space="preserve">
+    <value>Runtime uninstalled.</value>
+  </data>
+  <data name="UninstallCompleteTitle" xml:space="preserve">
+    <value>Uninstall complete</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="RuntimeNotSelected" xml:space="preserve">
+    <value>No runtime is selected.</value>
+  </data>
+  <data name="SelectionErrorTitle" xml:space="preserve">
+    <value>Selection error</value>
+  </data>
+  <data name="LayerMigrationInfo" xml:space="preserve">
+    <value>This project will be migrated from a project without layers to one that uses layers.{0}Select a layer image.</value>
+  </data>
+  <data name="LayerMigrationTitle" xml:space="preserve">
+    <value>Migrate to a layered project</value>
+  </data>
+  <data name="LayerImageFilter" xml:space="preserve">
+    <value>GIF images (*.gif)|*.gif|PNG images (*.png)|*.png|All files (*.*)|*.*</value>
+  </data>
+  <data name="MigrationStartPrompt" xml:space="preserve">
+    <value>Migration will begin. This action cannot be undone.{0}Do you want to continue?</value>
+  </data>
+  <data name="OperationConfirmTitle" xml:space="preserve">
+    <value>Confirm operation</value>
+  </data>
+  <data name="MigratingProject" xml:space="preserve">
+    <value>Migrating project...</value>
+  </data>
+  <data name="DataMigrationWarning" xml:space="preserve">
+    <value>If you do not migrate the data, you may no longer be able to edit it, or it may become corrupted.{0}You could even lose all of your data.{0}Are you sure you want to continue?</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="MigrationFailed" xml:space="preserve">
+    <value>Migration failed.{0}Could not load the destination configuration.</value>
+  </data>
+  <data name="MigrationFailedTitle" xml:space="preserve">
+    <value>Migration failed</value>
+  </data>
+  <data name="MigratingSettings" xml:space="preserve">
+    <value>Migrating settings...</value>
+  </data>
+  <data name="MigratingSettingsProgress" xml:space="preserve">
+    <value>Migrating settings... ({0}/{1})</value>
+  </data>
+  <data name="CopyingStages" xml:space="preserve">
+    <value>Copying stages...</value>
+  </data>
+  <data name="MigratingOtherData" xml:space="preserve">
+    <value>Migrating other data...</value>
+  </data>
+  <data name="CopyingRuntimeFiles" xml:space="preserve">
+    <value>Copying files for the new runtime...</value>
+  </data>
+  <data name="OverwriteExistingPrompt" xml:space="preserve">
+    <value>{0}{1}already exists.{1}Overwrite it?</value>
+  </data>
+  <data name="FileCopyFailed" xml:space="preserve">
+    <value>Could not copy the file.{0}{1}</value>
+  </data>
+  <data name="CopyFailedTitle" xml:space="preserve">
+    <value>Copy failed</value>
+  </data>
+  <data name="ApplyingData" xml:space="preserve">
+    <value>Applying data...</value>
+  </data>
+  <data name="RestartingEditor" xml:space="preserve">
+    <value>Restarting the editor...</value>
+  </data>
+  <data name="MigratingStageProgress" xml:space="preserve">
+    <value>Migrating stage... ({0}/{1})</value>
+  </data>
+  <data name="MigratingLayerProgress" xml:space="preserve">
+    <value>Migrating layer... ({0}/{1})</value>
+  </data>
+  <data name="MigratingMapProgress" xml:space="preserve">
+    <value>Migrating world map... ({0}/{1})</value>
+  </data>
+  <data name="ProjectLoadFailed" xml:space="preserve">
+    <value>Could not load the project.{0}The application will restart.</value>
+  </data>
+  <data name="ProjectLoadErrorTitle" xml:space="preserve">
+    <value>Project loading error</value>
+  </data>
+  <data name="LegacyProjectNotice" xml:space="preserve">
+    <value>An older project file was specified.{0}Side will try to upgrade it.</value>
+  </data>
+  <data name="LegacyProjectTitle" xml:space="preserve">
+    <value>Loading legacy project file</value>
+  </data>
+  <data name="ConvertingProject" xml:space="preserve">
+    <value>Converting project...</value>
+  </data>
+  <data name="LoadingProjectConfig" xml:space="preserve">
+    <value>Loading project settings...</value>
+  </data>
+  <data name="MissingRuntimeFiles" xml:space="preserve">
+    <value>Required files are missing.{0}{1}</value>
+  </data>
+  <data name="LoadingChipData" xml:space="preserve">
+    <value>Loading tile data...</value>
+  </data>
+  <data name="PreparingImages" xml:space="preserve">
+    <value>Preparing images...</value>
+  </data>
+  <data name="InitializingDesigner" xml:space="preserve">
+    <value>Initializing the graphical designer...</value>
+  </data>
+  <data name="CreatingChipList" xml:space="preserve">
+    <value>Creating tile list...</value>
+  </data>
+  <data name="StartingEditing" xml:space="preserve">
+    <value>Starting editing...</value>
+  </data>
+  <data name="ProjectLoadFailedWithDetails" xml:space="preserve">
+    <value>Could not load the project.{0}{1}{0}The application will restart.</value>
+  </data>
+  <data name="OutputInProgress" xml:space="preserve">
+    <value>Exporting...</value>
+  </data>
+  <data name="OverwriteFilePrompt" xml:space="preserve">
+    <value>{0} already exists.{1}Would you like to overwrite it?</value>
+  </data>
+  <data name="OverwriteConfirmTitle" xml:space="preserve">
+    <value>Confirm overwrite</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>Please wait...</value>
+  </data>
+  <data name="ProjectRootDirectoryPrompt" xml:space="preserve">
+    <value>Select the project root directory.</value>
+  </data>
+  <data name="ImageFilterGifPngBmp" xml:space="preserve">
+    <value>Images (*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|All files (*.*)|*.*</value>
+  </data>
+  <data name="ImageFilterCommonFormats" xml:space="preserve">
+    <value>Images (*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|All files (*.*)|*.*</value>
+  </data>
+  <data name="GeneratingProject" xml:space="preserve">
+    <value>Creating...</value>
+  </data>
+  <data name="ExistingDirectoryWarning" xml:space="preserve">
+    <value>The directory{0}&quot;{1}&quot;{0}already exists.{0}Files inside it may be overwritten.{0}Do you want to continue?</value>
+  </data>
+  <data name="ProjectCreationWarningTitle" xml:space="preserve">
+    <value>Project creation warning</value>
+  </data>
+  <data name="ProjectCreationFailed" xml:space="preserve">
+    <value>Could not create the project.{0}{1}{0}{2}</value>
+  </data>
+  <data name="ProjectCreationErrorTitle" xml:space="preserve">
+    <value>Project creation error</value>
+  </data>
+  <data name="ProjectGenerationProgress" xml:space="preserve">
+    <value>Preparing project creation...</value>
+  </data>
+  <data name="HtmlDataPreparation" xml:space="preserve">
+    <value>Preparing to read HTML data...</value>
+  </data>
+  <data name="HtmlDataRetrieving" xml:space="preserve">
+    <value>Reading HTML data...</value>
+  </data>
+  <data name="JsDataRetrieving" xml:space="preserve">
+    <value>Reading JavaScript data...</value>
+  </data>
+  <data name="ScriptParameterParsing" xml:space="preserve">
+    <value>Parsing parameters in the script...</value>
+  </data>
+  <data name="HtmlFileLoadFailed" xml:space="preserve">
+    <value>Could not load the file.</value>
+  </data>
+  <data name="ConversionFailedTitle" xml:space="preserve">
+    <value>Conversion failed</value>
+  </data>
+  <data name="MapSourceGenerating" xml:space="preserve">
+    <value>Generating map source...</value>
+  </data>
+  <data name="CustomPartsParsing" xml:space="preserve">
+    <value>Parsing custom parts...</value>
+  </data>
+  <data name="StageDataConverting" xml:space="preserve">
+    <value>Converting stage data...</value>
+  </data>
+  <data name="StageSizeSetting" xml:space="preserve">
+    <value>Setting stage size...</value>
+  </data>
+  <data name="MaximumMapSizeWarning" xml:space="preserve">
+    <value>The map size exceeds the maximum supported by Side ({0} × {1}).{2}The size will be limited to {0} × {1}.</value>
+  </data>
+  <data name="StageSourceGenerating" xml:space="preserve">
+    <value>Generating stage source [{0}/4]...</value>
+  </data>
+  <data name="LayerSourceGenerating" xml:space="preserve">
+    <value>Generating layer source [{0}/4]...</value>
+  </data>
+  <data name="ForegroundLayerProcessing" xml:space="preserve">
+    <value>Processing foreground layer...</value>
+  </data>
+  <data name="ConvertStageToMap3" xml:space="preserve">
+    <value>Converting stage data to map data format 3...</value>
+  </data>
+  <data name="ApplyingParameters" xml:space="preserve">
+    <value>Applying parameters...</value>
+  </data>
+  <data name="MapDataParseFailed" xml:space="preserve">
+    <value>Could not parse map data.{0}{1}</value>
+  </data>
+  <data name="MapDataParseErrorTitle" xml:space="preserve">
+    <value>Map data parsing error</value>
+  </data>
+  <data name="MapDowngradeWarning" xml:space="preserve">
+    <value>Map data will be migrated from format 3 to format 2.{0}Placed variant and custom parts will be removed.{0}If multiple background layers are used, only the first will be converted.{0}Are you sure you want to continue?</value>
+  </data>
+  <data name="MapMigrationWarningTitle" xml:space="preserve">
+    <value>Migration warning</value>
+  </data>
+  <data name="MapSizeReductionWarning" xml:space="preserve">
+    <value>A map size smaller than the current size has been entered.{0}Parts outside the new map size will be removed.{0}Would you like to change the map size?</value>
+  </data>
+  <data name="MapSizeWarningTitle" xml:space="preserve">
+    <value>Map size change warning</value>
+  </data>
+  <data name="ProjectReadFailedDetails" xml:space="preserve">
+    <value>Could not load the project.{0}Error details: {1}</value>
+  </data>
+  <data name="OverwriteProjectWarning" xml:space="preserve">
+    <value>{0}{1} already exists in this directory.{2}Overwriting it will permanently delete that project's data.{2}Are you sure you want to overwrite it?</value>
+  </data>
+  <data name="ProjectOverwriteWarningTitle" xml:space="preserve">
+    <value>Overwrite warning</value>
+  </data>
+  <data name="JsonDataRetrieving" xml:space="preserve">
+    <value>Reading JSON data...</value>
+  </data>
+  <data name="OverwriteFilePathPrompt" xml:space="preserve">
+    <value>{0}{1} already exists.{1}Would you like to overwrite it?</value>
+  </data>
+</root>

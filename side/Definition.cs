@@ -26,13 +26,13 @@ namespace MasaoPlus
 
         public string ProjFileType = "Project";
 
-        public string ProjFileDescription = "Side プロジェクトファイル";
+        public string ProjFileDescription => CoreText.Get("Core160");
 
         public string RuntimeArchiveExt = ".srp";
 
         public string RuntimeFileType = "RuntimePackage";
 
-        public string RuntimeFileDescription = "Side ランタイムパッケージ";
+        public string RuntimeFileDescription => CoreText.Get("Core161");
 
         public string Dump = "dmp.txt";
 

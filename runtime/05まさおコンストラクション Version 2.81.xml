@@ -2,6 +2,7 @@
 <MasaoRuntime xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Definitions>
     <Name>まさおコンストラクション Version 2.81</Name>
+    <translations><text lang="en-US"><name>Masao Construction Version 2.81</name></text></translations>
     <DefVersion>5.06</DefVersion>
     <RequireLower>2.4</RequireLower>
     <Author>RYO</Author>

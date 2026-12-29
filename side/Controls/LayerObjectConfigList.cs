@@ -37,7 +37,7 @@ namespace MasaoPlus.Controls
             {
                 for (int i = 0; i < 4; i++)  // 最大4ステージ分
                 {
-                    ConfigSelector.Items.Add($"ステージ{i + 1}のレイヤー設定");
+                    ConfigSelector.Items.Add(ControlsText.Format("LayerStageSelector", i + 1));
                 }
             }
             ConfigSelector.SelectedIndex = 0;
@@ -110,13 +110,13 @@ namespace MasaoPlus.Controls
             // 背景レイヤーを順番に追加
             for (int i = 0; i < layerData.Count; i++)
             {
-                string name = $"背景レイヤーチップ{i + 1}のファイル名";
+                string name = ControlsText.Format("LayerBackgroundChipFilename", i + 1);
                 orderedLayers.Add((name, layerData[i].Source, $"layer:{i}", layerData[i].Source == Global.cpd.project.Config.LayerImage));
             }
 
             // メインレイヤーをmainOrderの位置に挿入
             mainOrder = Math.Max(0, Math.Min(layerSize.mainOrder, orderedLayers.Count));
-            orderedLayers.Insert(mainOrder, ("キャラクターパターンのファイル名", stageData.Source, "stage", stageData.Source == Global.cpd.project.Config.PatternImage));
+            orderedLayers.Insert(mainOrder, (ControlsText.Get("LayerCharacterPatternFilename"), stageData.Source, "stage", stageData.Source == Global.cpd.project.Config.PatternImage));
 
             // 各レイヤーオブジェクトの設定行を追加
             for (int i = 0; i < orderedLayers.Count; i++)
@@ -346,7 +346,7 @@ namespace MasaoPlus.Controls
             using OpenFileDialog openFileDialog = new();
             openFileDialog.InitialDirectory = Global.cpd.where;
             openFileDialog.FileName = currentSource; // 現在の値を初期ファイル名に
-            openFileDialog.Filter = "画像(*.gif;*.png)|*.gif;*.png|全てのファイル (*.*)|*.*";
+            openFileDialog.Filter = ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png)|*.gif;*.png|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*";
 
             if (openFileDialog.ShowDialog() != DialogResult.OK)
             {
@@ -1305,36 +1305,37 @@ namespace MasaoPlus.Controls
             int buttonHeight = LogicalToDeviceUnits(24);
             int buttonSpacing = LogicalToDeviceUnits(2);
 
-            btnAddLayer.Text = "追加";
+            btnAddLayer.Text = ControlsText.Get("LayerAdd");
             btnAddLayer.Size = new Size(buttonWidth, buttonHeight);
             btnAddLayer.Location = new Point(buttonSpacing, LogicalToDeviceUnits(3));
             btnAddLayer.Image = new IconImageView(DeviceDpi, Resources.shape_square_add).View();
             btnAddLayer.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnAddLayer.Click += ButtonPanel_CreateLayer_Click;
 
-            btnDeleteLayer.Text = "削除";
+            btnDeleteLayer.Text = ControlsText.Get("LayerDelete");
             btnDeleteLayer.Size = new Size(buttonWidth, buttonHeight);
             btnDeleteLayer.Location = new Point(buttonWidth + buttonSpacing * 2, LogicalToDeviceUnits(3));
             btnDeleteLayer.Image = new IconImageView(DeviceDpi, Resources.cross).View();
             btnDeleteLayer.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnDeleteLayer.Click += ButtonPanel_DeleteLayer_Click;
 
-            btnDuplicateLayer.Text = "複製";
+            btnDuplicateLayer.Text = ControlsText.Get("LayerDuplicate");
             btnDuplicateLayer.Size = new Size(buttonWidth, buttonHeight);
             btnDuplicateLayer.Location = new Point((buttonWidth + buttonSpacing) * 2 + buttonSpacing, LogicalToDeviceUnits(3));
             btnDuplicateLayer.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             btnDuplicateLayer.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnDuplicateLayer.Width = Math.Max(buttonWidth, btnDuplicateLayer.PreferredSize.Width);
             btnDuplicateLayer.Click += ButtonPanel_DuplicateLayer_Click;
 
             btnMoveUp.Text = "";
             btnMoveUp.Size = new Size(LogicalToDeviceUnits(25), buttonHeight);
-            btnMoveUp.Location = new Point((buttonWidth + buttonSpacing) * 3 + buttonSpacing, LogicalToDeviceUnits(3));
+            btnMoveUp.Location = new Point(btnDuplicateLayer.Right + buttonSpacing, LogicalToDeviceUnits(3));
             btnMoveUp.Image = new IconImageView(DeviceDpi, Resources.arrow_up).View();
             btnMoveUp.Click += ButtonPanel_MoveUp_Click;
 
             btnMoveDown.Text = "";
             btnMoveDown.Size = new Size(LogicalToDeviceUnits(25), buttonHeight);
-            btnMoveDown.Location = new Point((buttonWidth + buttonSpacing) * 3 + LogicalToDeviceUnits(25) + buttonSpacing * 2, LogicalToDeviceUnits(3));
+            btnMoveDown.Location = new Point(btnMoveUp.Right + buttonSpacing, LogicalToDeviceUnits(3));
             btnMoveDown.Image = new IconImageView(DeviceDpi, Resources.arrow_down).View();
             btnMoveDown.Click += ButtonPanel_MoveDown_Click;
 
@@ -1377,16 +1378,16 @@ namespace MasaoPlus.Controls
             ConfView.DragLeave += ConfView_DragLeave;
             ConfView.Paint += ConfView_Paint;
 
-            CNames.HeaderText = "レイヤー";
+            CNames.HeaderText = ControlsText.Get("LayerHeader");
             CNames.Name = "CNames";
             CNames.ReadOnly = true;
             CNames.SortMode = DataGridViewColumnSortMode.NotSortable;
             CNames.FillWeight = 100f;
-            CValues.HeaderText = "画像ファイル";
+            CValues.HeaderText = ControlsText.Get("LayerImageFileHeader");
             CValues.Name = "CValues";
             CValues.SortMode = DataGridViewColumnSortMode.NotSortable;
             CValues.FillWeight = 70f;
-            UseDefault.HeaderText = "デフォルトの画像を使う";
+            UseDefault.HeaderText = ControlsText.Get("LayerUseDefaultImageHeader");
             UseDefault.Name = "UseDefault";
             UseDefault.SortMode = DataGridViewColumnSortMode.NotSortable;
             UseDefault.ReadOnly = true;
@@ -1411,31 +1412,31 @@ namespace MasaoPlus.Controls
 
             menuAddLayer.Name = "menuAddLayer";
             menuAddLayer.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuAddLayer.Text = "レイヤーを追加";
+            menuAddLayer.Text = ControlsText.Get("LayerAddMenu");
             menuAddLayer.Image = new IconImageView(DeviceDpi, Resources.shape_square_add).View();
             menuAddLayer.Click += MenuAddLayer_Click;
 
             menuDeleteLayer.Name = "menuDeleteLayer";
             menuDeleteLayer.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuDeleteLayer.Text = "レイヤーを削除";
+            menuDeleteLayer.Text = ControlsText.Get("LayerDeleteMenu");
             menuDeleteLayer.Image = new IconImageView(DeviceDpi, Resources.cross).View();
             menuDeleteLayer.Click += MenuDeleteLayer_Click;
 
             menuDuplicateLayer.Name = "menuDuplicateLayer";
             menuDuplicateLayer.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuDuplicateLayer.Text = "レイヤーを複製";
+            menuDuplicateLayer.Text = ControlsText.Get("LayerDuplicateMenu");
             menuDuplicateLayer.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             menuDuplicateLayer.Click += MenuDuplicateLayer_Click;
 
             menuMoveUp.Name = "menuMoveUp";
             menuMoveUp.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuMoveUp.Text = "上に移動";
+            menuMoveUp.Text = ControlsText.Get("LayerMoveUpMenu");
             menuMoveUp.Image = new IconImageView(DeviceDpi, Resources.arrow_up).View();
             menuMoveUp.Click += MenuMoveUp_Click;
 
             menuMoveDown.Name = "menuMoveDown";
             menuMoveDown.Size = LogicalToDeviceUnits(new Size(179, 22));
-            menuMoveDown.Text = "下に移動";
+            menuMoveDown.Text = ControlsText.Get("LayerMoveDownMenu");
             menuMoveDown.Image = new IconImageView(DeviceDpi, Resources.arrow_down).View();
             menuMoveDown.Click += MenuMoveDown_Click;
 

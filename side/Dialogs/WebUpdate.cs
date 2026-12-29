@@ -17,8 +17,8 @@ namespace MasaoPlus.Dialogs
 
         private async void WebUpdate_Shown(object sender, EventArgs e)
         {
-            SUpdate("更新を確認しています...");
-            if (Global.config.localSystem.UpdateServer != Global.definition.BaseUpdateServer && MessageBox.Show($"アップデート接続先サーバーが変更されています。{Environment.NewLine}既定のサーバーを利用しますか？", "更新先の変更の検知", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            SUpdate(DialogText.Get("UpdateChecking"));
+            if (Global.config.localSystem.UpdateServer != Global.definition.BaseUpdateServer && MessageBox.Show(DialogText.Get("UpdateServerChangedPrompt", Environment.NewLine), DialogText.Get("UpdateServerChangedTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 Global.config.localSystem.UpdateServer = Global.definition.BaseUpdateServer;
             }
@@ -43,10 +43,10 @@ namespace MasaoPlus.Dialogs
 
         private async Task dlClient_DownloadFileCompleted()
         {
-            SUpdate("更新をチェックしています...");
+            SUpdate(DialogText.Get("UpdateCheckingVersion"));
             if (ud.DefVersion <= Global.definition.CheckVersion)
             {
-                MessageBox.Show("最新版を利用しています。更新の必要はありません。", "更新結果", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show(DialogText.Get("LatestVersionInUse"), DialogText.Get("UpdateResultTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                 DialogResult = DialogResult.Abort;
                 TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
                 Close();
@@ -54,13 +54,13 @@ namespace MasaoPlus.Dialogs
             }
             if (ud.RequireLower > Global.definition.CheckVersion)
             {
-                MessageBox.Show($"このバージョンからの更新は、自動アップデートでは対応していません。{Environment.NewLine}公式サイトから手動で更新してください。", "自動更新非対応", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("UpdateUnsupported", Environment.NewLine), DialogText.Get("AutoUpdateUnsupportedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 DialogResult = DialogResult.Abort;
                 TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
                 Close();
                 return;
             }
-            if (MessageBox.Show($"バージョン{ud.Name}がリリースされています。{Environment.NewLine}ダウンロードしてインストールしてもよろしいですか？", $"{Global.definition.AppName}の更新", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            if (MessageBox.Show(DialogText.Get("VersionAvailablePrompt", ud.Name, Environment.NewLine), DialogText.Get("AppUpdateTitle", Global.definition.AppName), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {
                 DialogResult = DialogResult.Abort;
                 TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
@@ -68,7 +68,7 @@ namespace MasaoPlus.Dialogs
                 return;
             }
             progressBar1.Value = 0;
-            SUpdate("パッケージをダウンロードしています...[1/2]");
+            SUpdate(DialogText.Get("DownloadingPackageFirst"));
             while (TemporaryFolder == null || Directory.Exists(TemporaryFolder))
             {
                 TemporaryFolder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
@@ -95,7 +95,7 @@ namespace MasaoPlus.Dialogs
         private async Task dlClient_DownloadFileCompleted2()
         {
             progressBar1.Value = 0;
-            SUpdate("パッケージをダウンロードしています...[2/2]");
+            SUpdate(DialogText.Get("DownloadingPackageSecond"));
             Uri installerUri = UpdateManifestVerifier.ValidateArtifactUri(ud.Installer);
             runfile = Path.Combine(TemporaryFolder, UpdateManifestVerifier.GetArtifactFileName(installerUri, "update-installer.exe"));
             try
@@ -117,11 +117,11 @@ namespace MasaoPlus.Dialogs
         private Task dlClient_DownloadFileCompleted3()
         {
             TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
-            SUpdate("更新の準備をしています...");
+            SUpdate(DialogText.Get("PreparingUpdate"));
             string extractedUpdate = Subsystem.ExtractZipArchive(tempfile);
             if (string.IsNullOrWhiteSpace(extractedUpdate) || !Directory.Exists(extractedUpdate))
             {
-                throw new InvalidDataException("更新パッケージを展開できませんでした。");
+                throw new InvalidDataException(DialogText.Get("UpdatePackageExtractFailed"));
             }
             string updateDataPath = Path.Combine(TemporaryFolder, Global.definition.UpdateTempData);
             new UpdateData
@@ -132,9 +132,9 @@ namespace MasaoPlus.Dialogs
             }.SaveXML(updateDataPath);
             if (!File.Exists(updateDataPath) || new FileInfo(updateDataPath).Length == 0)
             {
-                throw new IOException("更新準備データを保存できませんでした。");
+                throw new IOException(DialogText.Get("UpdatePreparationSaveFailed"));
             }
-            SUpdate("更新を開始します...");
+            SUpdate(DialogText.Get("StartingUpdate"));
             DialogResult = DialogResult.Retry;
             Close();
             return Task.CompletedTask;

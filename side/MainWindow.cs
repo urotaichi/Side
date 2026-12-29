@@ -53,7 +53,7 @@ namespace MasaoPlus
 
         public void RefreshAll()
         {
-            UpdateStatus("パラメータを反映しています...");
+            UpdateStatus(MainText.Get("ApplyingParameters"));
             Global.state.ForceNoBuffering = true;
             GuiChipList.Refresh();
             ChipList.Refresh();
@@ -65,7 +65,7 @@ namespace MasaoPlus
             MainDesigner.Refresh();
             MainDesigner_ChangeBufferInvoke();
             Global.state.ForceNoBuffering = false;
-            UpdateStatus("完了");
+            UpdateStatus(MainText.Get("Done"));
         }
 
         public void Testrun()
@@ -87,7 +87,7 @@ namespace MasaoPlus
 #if MICROSOFT_STORE
             // Microsoft Store版では更新メニューを無効化し、説明を変更
             MUpdateApp.Enabled = false;
-            MUpdateApp.Text = "最新版へアップデート(&U) [Microsoft Store版では無効]";
+            MUpdateApp.Text = MainText.Get("UpdateStore");
 #endif
             SetDesktopLocation(LogicalToDeviceUnits(Global.config.lastData.WndPoint.X), LogicalToDeviceUnits(Global.config.lastData.WndPoint.Y));
             Size = LogicalToDeviceUnits(Global.config.lastData.WndSize);
@@ -158,18 +158,18 @@ namespace MasaoPlus
             {
                 if (Environment.GetCommandLineArgs().Length > 2)
                 {
-                    MessageBox.Show("起動時に指定できるファイルは一つだけです。", "ロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(MainText.Get("OneStartupFile"), MainText.Get("LoadError"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
                 else
                 {
                     string text2 = Environment.GetCommandLineArgs()[1];
                     if (!File.Exists(text2))
                     {
-                        MessageBox.Show($"指定されたファイルが存在しないか、不正なパスです。{Environment.NewLine}{text2}", "ロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(MainText.Format("InvalidStartupFile", text2), MainText.Get("LoadError"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                     else if (Path.GetExtension(text2) != Global.definition.ProjExt)
                     {
-                        MessageBox.Show("指定されたファイルはプロジェクトファイルではありません。", "ロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(MainText.Get("NotProjectFile"), MainText.Get("LoadError"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                     else
                     {
@@ -219,7 +219,7 @@ namespace MasaoPlus
             switch (EditTab.SelectedIndex)
             {
                 case 0:
-                    Text += " [グラフィカルデザイナ] - ";
+                    Text += MainText.Get("GraphicTitle");
                     GMTool.Visible = true;
                     GMEdit.Visible = true;
                     GMStage.Visible = true;
@@ -227,7 +227,7 @@ namespace MasaoPlus
                     BMView.Visible = false;
                     break;
                 case 1:
-                    Text += " [テキストエディタ] - ";
+                    Text += MainText.Get("TextTitle");
                     GMTool.Visible = false;
                     GMEdit.Visible = false;
                     GMStage.Visible = true;
@@ -235,7 +235,7 @@ namespace MasaoPlus
                     BMView.Visible = false;
                     break;
                 case 2:
-                    Text += " [テスト実行] - ";
+                    Text += MainText.Get("TestTitle");
                     BMView.Visible = true;
                     GMTool.Visible = false;
                     GMEdit.Visible = false;
@@ -345,7 +345,7 @@ namespace MasaoPlus
                 CheckState = CheckState.Unchecked,
                 Name = $"{name}{index + 1}",
                 Size = LogicalToDeviceUnits(new Size(180, 22)),
-                Text = $"レイヤー {index + 1}"
+                Text = MainText.Format("LayerNumber", index + 1)
             };
 
             menuItem.Click += (sender, e) => LayerCount_Click(index);
@@ -514,7 +514,7 @@ namespace MasaoPlus
 
                 if (Global.state.EditingForeground && oriboss_view && chipsData.character == "Z")
                 {
-                    name = "オリジナルボス";
+                    name = MainText.Get("OriginalBoss");
                     if (Global.state.ChipRegister.TryGetValue("oriboss_ugoki", out string oriboss_ugoki))
                     {
                         description = ChipRenderer.GetOribossMovementDescription(int.Parse(oriboss_ugoki));
@@ -524,8 +524,8 @@ namespace MasaoPlus
                 }
                 else
                 {
-                    name = cschip.name;
-                    description = cschip.description;
+                    name = cschip.DisplayName;
+                    description = chipsData.DisplayDescription;
                 }
 
                 if (Global.state.Use3rdMapDataCurrently) ChipNavigator.Text = $"[{chipsData.code}]{name}/{description}";
@@ -627,7 +627,7 @@ namespace MasaoPlus
 
         private void EditTab_Deselecting(object sender, TabControlCancelEventArgs e)
         {
-            if (e.TabPageIndex == 1 && !MainEditor.CanConvertTextSource() && MessageBox.Show($"ステージのテキストが規定の形式を満たしていないため、デザイナでの編集やテスト実行はできません。{Environment.NewLine}編集を続行すると、テキストでの編集結果は失われます。{Environment.NewLine}続行してもよろしいですか？", "コンバート失敗", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+            if (e.TabPageIndex == 1 && !MainEditor.CanConvertTextSource() && MessageBox.Show(MainText.Get("InvalidTextContinue"), MainText.Get("ConversionError"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
             {
                 e.Cancel = true;
             }
@@ -800,7 +800,7 @@ namespace MasaoPlus
                 {
                     item.Enabled = useMultiLayers;
                 }
-                UpdateStatus("完了");
+                UpdateStatus(MainText.Get("Done"));
             }
             UpdateTitle();
         }
@@ -844,9 +844,9 @@ namespace MasaoPlus
             foreach (ChipsData chipsData in array)
             {
                 ChipData chipData = chipsData.GetCSChip();
-                if (chipData.description == "")
+                if (string.IsNullOrEmpty(chipsData.DisplayDescription))
                 {
-                    ChipList.Items.Add(chipData.name);
+                    ChipList.Items.Add(chipData.DisplayName);
                 }
                 else if (Global.state.EditingForeground && chipsData.character == "Z" && Global.state.ChipRegister.TryGetValue("oriboss_v", out string value) && int.Parse(value) == 3)
                 {
@@ -857,12 +857,12 @@ namespace MasaoPlus
                     }
                     else description = "";
 
-                    ChipList.Items.Add($"オリジナルボス/{description}");
+                    ChipList.Items.Add($"{MainText.Get("OriginalBoss")}/{description}");
 
                 }
                 else
                 {
-                    ChipList.Items.Add($"{chipData.name}/{chipData.description}");
+                    ChipList.Items.Add($"{chipData.DisplayName}/{chipsData.DisplayDescription}");
                 }
             }
             if (ChipList.Items.Count != 0)
@@ -992,9 +992,9 @@ namespace MasaoPlus
             else chara = cc.character;
 
             if (cc.character == "Z" && oriboss_view)
-                ChipDescription.Text = "オリジナルボス";
-            else ChipDescription.Text = cc.GetCSChip().name;
-            if (cc.GetCSChip().description != "")
+                ChipDescription.Text = MainText.Get("OriginalBoss");
+            else ChipDescription.Text = cc.GetCSChip().DisplayName;
+            if (!string.IsNullOrEmpty(cc.DisplayDescription))
             {
                 if (Global.state.EditingForeground && cc.character == "Z" && oriboss_view)
                 {
@@ -1008,7 +1008,7 @@ namespace MasaoPlus
                     ChipChar.Text = $"[{chara}]{description}";
 
                 }
-                else ChipChar.Text = $"[{chara}]{cc.GetCSChip().description}";
+                else ChipChar.Text = $"[{chara}]{cc.DisplayDescription}";
             }
             else
             {
@@ -1136,10 +1136,10 @@ namespace MasaoPlus
             CustomPartsChipImage.Refresh();
             ChipsData cc = Global.state.CurrentCustomPartsChip;
 
-            CustomPartsChipDescription.Text = cc.GetCSChip().name;
-            if (cc.GetCSChip().description != "")
+            CustomPartsChipDescription.Text = cc.GetCSChip().DisplayName;
+            if (!string.IsNullOrEmpty(cc.DisplayDescription))
             {
-                CustomPartsChipChar.Text = $"[{cc.code}]{cc.GetCSChip().description}";
+                CustomPartsChipChar.Text = $"[{cc.code}]{cc.DisplayDescription}";
             }
             else
             {
@@ -1178,13 +1178,13 @@ namespace MasaoPlus
 
         private void ItemReload_Click(object sender, EventArgs e)
         {
-            UpdateStatus("描画中...");
+            UpdateStatus(MainText.Get("Drawing"));
             Global.state.ForceNoBuffering = true;
             int tickCount = Environment.TickCount;
             MainDesigner.StageSourceToDrawBuffer();
             MainDesigner.Refresh();
             Global.state.ForceNoBuffering = false;
-            UpdateStatus($"完了({Environment.TickCount - tickCount}ms)");
+            UpdateStatus(MainText.Format("DoneTime", Environment.TickCount - tickCount));
         }
 
         public void UpdateStatus(string t)
@@ -1551,7 +1551,7 @@ namespace MasaoPlus
                 return;
             }
             CopyPasteInit();
-            UpdateStatus("クリップテキストが不正です");
+            UpdateStatus(MainText.Get("InvalidClipboard"));
         }
 
         public void CopyPasteInit()
@@ -1868,7 +1868,7 @@ namespace MasaoPlus
                     }
                     catch
                     {
-                        MessageBox.Show($"ブラウザプロセスを終了できませんでした。{Environment.NewLine}ブラウザを終了する設定をオフにします。", "終了失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(MainText.Get("BrowserExitFailure"), MainText.Get("ExitFailure"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         Global.config.testRun.KillTestrunOnFocus = false;
                     }
                 }
@@ -1933,7 +1933,7 @@ namespace MasaoPlus
 
         private void MNew_Click(object sender, EventArgs e)
         {
-            if (Global.state.EditFlag && MessageBox.Show($"データが保存されていません。{Environment.NewLine}保存していないデータは失われます。{Environment.NewLine}続行してよろしいですか？", "保存の確認", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+            if (Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedContinue"), MainText.Get("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
             {
                 return;
             }
@@ -1946,12 +1946,12 @@ namespace MasaoPlus
 
         private void MOpen_Click(object sender, EventArgs e)
         {
-            if (Global.state.EditFlag && MessageBox.Show($"データが保存されていません。{Environment.NewLine}保存していないデータは失われます。{Environment.NewLine}続行してよろしいですか？", "保存の確認", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+            if (Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedContinue"), MainText.Get("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
             {
                 return;
             }
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = $"{Global.definition.AppName} プロジェクト (*{Global.definition.ProjExt})|*{Global.definition.ProjExt}|全てのファイル|*.*";
+            openFileDialog.Filter = MainText.Format("ProjectFilter", Global.definition.AppName, Global.definition.ProjExt);
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1963,24 +1963,24 @@ namespace MasaoPlus
         {
             Global.cpd.project.SaveXML(Global.cpd.filename);
             Global.state.EditFlag = false;
-            UpdateStatus("保存しました");
+            UpdateStatus(MainText.Get("Saved"));
         }
 
         private void MSaveAs_Click(object sender, EventArgs e)
         {
             using SaveFileDialog saveFileDialog = new();
-            saveFileDialog.Filter = $"{Global.definition.AppName} プロジェクト (*{Global.definition.ProjExt})|*{Global.definition.ProjExt}|全てのファイル|*.*";
+            saveFileDialog.Filter = MainText.Format("ProjectFilter", Global.definition.AppName, Global.definition.ProjExt);
             saveFileDialog.InitialDirectory = Global.cpd.where;
             saveFileDialog.FileName = Path.GetFileName(Global.cpd.filename);
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                DialogResult dialogResult = MessageBox.Show($"保存先のディレクトリに元のディレクトリのファイルをコピーしますか？{Environment.NewLine}移動しないとテスト実行に失敗したり、編集に失敗したりする恐れがあります。", "ファイルのコピー", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult dialogResult = MessageBox.Show(MainText.Get("CopyFilesPrompt"), MainText.Get("CopyFiles"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (dialogResult == DialogResult.Yes)
                 {
                     foreach (string text in Directory.GetFiles(Global.cpd.where, "*", SearchOption.TopDirectoryOnly))
                     {
                         string text2 = Path.Combine(Path.GetDirectoryName(saveFileDialog.FileName), Path.GetFileName(text));
-                        if (!File.Exists(text2) || MessageBox.Show($"{text2}{Environment.NewLine}はすでに存在しています。{Environment.NewLine}上書きしてもよろしいですか？", "上書きの警告", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
+                        if (!File.Exists(text2) || MessageBox.Show(MainText.Format("OverwritePrompt", text2), MainText.Get("OverwriteWarning"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.No)
                         {
                             File.Copy(text, text2, true);
                         }
@@ -2002,7 +2002,7 @@ namespace MasaoPlus
             using SaveFileDialog saveFileDialog = new();
             saveFileDialog.DefaultExt = Global.cpd.runtime.DefaultConfigurations.FileExt;
             saveFileDialog.AddExtension = true;
-            saveFileDialog.Filter = $"出力ファイル(*.{Global.cpd.runtime.DefaultConfigurations.FileExt})|*{Global.cpd.runtime.DefaultConfigurations.FileExt}";
+            saveFileDialog.Filter = MainText.Format("OutputFilter", Global.cpd.runtime.DefaultConfigurations.FileExt);
             if (saveFileDialog.ShowDialog() != DialogResult.Cancel)
             {
                 if (Path.GetDirectoryName(saveFileDialog.FileName) != Global.cpd.where)
@@ -2019,7 +2019,7 @@ namespace MasaoPlus
                     streamWriter.Write(value);
                     streamWriter.Close();
                 }
-                MessageBox.Show("出力しました。", "確認", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show(MainText.Get("OutputComplete"), MainText.Get("Confirmation"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
             }
         }
 
@@ -2028,7 +2028,7 @@ namespace MasaoPlus
             using SaveFileDialog saveFileDialog = new();
             saveFileDialog.DefaultExt = ".json";
             saveFileDialog.AddExtension = true;
-            saveFileDialog.Filter = "JSONファイル(*.json)|*.json|全てのファイル(*.*)|*.*";
+            saveFileDialog.Filter = MainText.Get("JsonFilter");
             if (saveFileDialog.ShowDialog() != DialogResult.Cancel)
             {
                 if (Path.GetDirectoryName(saveFileDialog.FileName) != Global.cpd.where)
@@ -2044,7 +2044,7 @@ namespace MasaoPlus
                     streamWriter.Write(Subsystem.MakeHTMLCode(0, true));
                     streamWriter.Close();
                 }
-                MessageBox.Show("出力しました。", "確認", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show(MainText.Get("OutputComplete"), MainText.Get("Confirmation"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
             }
         }
 
@@ -2055,7 +2055,7 @@ namespace MasaoPlus
 
         private void MainWindow_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && Global.state.EditFlag && MessageBox.Show($"編集データが保存されていません。{Environment.NewLine}終了してもよろしいですか？", $"{Global.definition.AppName}の終了", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+            if (e.CloseReason == CloseReason.UserClosing && Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedExit"), MainText.Format("ExitTitle", Global.definition.AppName), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
             {
                 e.Cancel = true;
             }
@@ -2093,7 +2093,7 @@ namespace MasaoPlus
 
         private void TransparentUnactiveLayer_Click(object sender, EventArgs e)
         {
-            UpdateStatus("描画モードを切り替えています...");
+            UpdateStatus(MainText.Get("SwitchingDrawMode"));
             Global.state.TransparentUnactiveLayer = !Global.state.TransparentUnactiveLayer;
             TransparentUnactiveLayer.Checked = Global.state.TransparentUnactiveLayer;
             MTUnactiveLayer.Checked = Global.state.TransparentUnactiveLayer;
@@ -2110,7 +2110,7 @@ namespace MasaoPlus
                 MainDesigner.UpdateForegroundBuffer();
             }
             MainDesigner.Refresh();
-            UpdateStatus("完了");
+            UpdateStatus(MainText.Get("Done"));
         }
 
         public void EditPatternChip_Click(object sender, EventArgs e)
@@ -2167,7 +2167,7 @@ namespace MasaoPlus
 
         private bool ChangePreCheck()
         {
-            return EditTab.SelectedIndex != 1 || MainEditor.CanConvertTextSource() || MessageBox.Show($"ステージのテキストが規定の形式を満たしていないため、テキストを反映できません。{Environment.NewLine}レイヤーを切り替えると、編集結果は失われます。{Environment.NewLine}続行してもよろしいですか？", "コンバート失敗", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.Cancel;
+            return EditTab.SelectedIndex != 1 || MainEditor.CanConvertTextSource() || MessageBox.Show(MainText.Get("InvalidTextLayer"), MainText.Get("ConversionError"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.Cancel;
         }
 
         private void StageSelectionChange(int newValue)
@@ -2176,7 +2176,7 @@ namespace MasaoPlus
             {
                 return;
             }
-            UpdateStatus("ステージを切り替えています...");
+            UpdateStatus(MainText.Get("SwitchingStage"));
             MEditStage1.Checked = false;
             MEditStage2.Checked = false;
             MEditStage3.Checked = false;
@@ -2260,7 +2260,7 @@ namespace MasaoPlus
         {
             if (EditTab.SelectedIndex == 0)
             {
-                UpdateStatus("描画を更新しています...");
+                UpdateStatus(MainText.Get("UpdatingDisplay"));
                 if (Global.state.EditingForeground)
                 {
                     Global.state.CurrentChip = Global.cpd.Mapchip[0];
@@ -2279,7 +2279,7 @@ namespace MasaoPlus
                 }
                 MainDesigner.AddBuffer();
                 MainDesigner.Refresh();
-                UpdateStatus("完了");
+                UpdateStatus(MainText.Get("Done"));
             }
             else if (EditTab.SelectedIndex == 1)
             {
@@ -2309,7 +2309,7 @@ namespace MasaoPlus
             using SideConfig sideConfig = new();
             if (sideConfig.ShowDialog() == DialogResult.OK && EditTab.SelectedIndex == 0)
             {
-                UpdateStatus("描画を更新しています...");
+                UpdateStatus(MainText.Get("UpdatingDisplay"));
                 GuiChipList.Refresh();
                 if (Global.cpd.project.Use3rdMapData) GuiCustomPartsChipList.Refresh();
                 MainDesigner.UpdateBackgroundBuffer();
@@ -2317,7 +2317,7 @@ namespace MasaoPlus
                 MainDesigner.InitTransparent();
                 MainDesigner.Refresh();
                 MasaoConfigList.Reload();
-                UpdateStatus("完了");
+                UpdateStatus(MainText.Get("Done"));
             }
         }
 
@@ -2354,7 +2354,7 @@ namespace MasaoPlus
                     }
                     catch
                     {
-                        MessageBox.Show($"アップデートの実行ができませんでした。{Environment.NewLine}手動更新してください。", "更新失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(MainText.Get("ManualUpdate"), MainText.Get("UpdateFailed"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
             }
@@ -2445,9 +2445,9 @@ namespace MasaoPlus
             string text = "";
             using (SaveFileDialog saveFileDialog = new())
             {
-                saveFileDialog.Filter = "PNG画像(*.png)|*.png|GIF画像(*.gif)|*.gif|JPEG画像(*.jpg)|*.jpg|ビットマップ(*.bmp)|*.bmp";
+                saveFileDialog.Filter = MainText.Get("ImageFilter");
                 saveFileDialog.DefaultExt = ".png";
-                saveFileDialog.FileName = "無題";
+                saveFileDialog.FileName = MainText.Get("Untitled");
                 if (saveFileDialog.ShowDialog() != DialogResult.OK)
                 {
                     return;
@@ -2463,7 +2463,7 @@ namespace MasaoPlus
                     {
                         graphics.FillRectangle(brush, new Rectangle(0, 0, bitmap.Width, bitmap.Height));
                     }
-                    Global.MainWnd.MainDesigner.PaintStage(graphics, MessageBox.Show("拡張描画画像も一緒に書き込みますか？", "拡張描画の選択", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
+                    Global.MainWnd.MainDesigner.PaintStage(graphics, MessageBox.Show(MainText.Get("IncludeExtended"), MainText.Get("ExtendedTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
                 }
                 string a;
                 if ((a = Path.GetExtension(text).ToLower()) != null)
@@ -2492,7 +2492,7 @@ namespace MasaoPlus
                 bitmap.Save(text, ImageFormat.Bmp);
             }
         IL_1DF:
-            MessageBox.Show("保存しました。", "ステージ画像の保存", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            MessageBox.Show(MainText.Get("SavedPeriod"), MainText.Get("SaveStageImage"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
         }
 
         private void MResetProjRuntime_Click(object sender, EventArgs e)
@@ -2522,12 +2522,12 @@ namespace MasaoPlus
 
         private void MProjectInheritNew_Click(object sender, EventArgs e)
         {
-            if (Global.state.EditFlag && MessageBox.Show($"データが保存されていません。{Environment.NewLine}保存していないデータは失われます。{Environment.NewLine}続行してよろしいですか？", "保存の確認", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+            if (Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedContinue"), MainText.Get("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
             {
                 return;
             }
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = $"{Global.definition.AppName} プロジェクト (*{Global.definition.ProjExt})|*{Global.definition.ProjExt}";
+            openFileDialog.Filter = MainText.Format("ProjectOnlyFilter", Global.definition.AppName, Global.definition.ProjExt);
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2541,12 +2541,12 @@ namespace MasaoPlus
 
         private void MConvertHTML_Click(object sender, EventArgs e)
         {
-            if (Global.state.EditFlag && MessageBox.Show($"データが保存されていません。{Environment.NewLine}保存していないデータは失われます。{Environment.NewLine}続行してよろしいですか？", "保存の確認", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+            if (Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedContinue"), MainText.Get("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
             {
                 return;
             }
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = "HTML/XML/JS/JSON ドキュメント(*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|全てのファイル|*.*";
+            openFileDialog.Filter = MainText.Get("DocumentFilter");
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2570,7 +2570,7 @@ namespace MasaoPlus
 
         private void MStageRev_Click(object sender, EventArgs e)
         {
-            UpdateStatus("ステージ反転処理中...");
+            UpdateStatus(MainText.Get("FlippingStage"));
             List<string> list;
             Runtime.DefinedData.StageSizeData stageSizeData = Global.state.MapEditMode ? Global.cpd.project.Runtime.Definitions.MapSize : GUIDesigner.CurrentStageSize;
             for (int i = 0; i < stageSizeData.y; i++)
@@ -2648,7 +2648,7 @@ namespace MasaoPlus
             }
             MainDesigner.Refresh();
             Global.state.EditFlag = true;
-            UpdateStatus("完了");
+            UpdateStatus(MainText.Get("Done"));
         }
 
         public void MEditStage1_Click(object sender, EventArgs e)
@@ -2684,12 +2684,12 @@ namespace MasaoPlus
 
         private void MReloadImage_Click(object sender, EventArgs e)
         {
-            UpdateStatus("更新しています...");
+            UpdateStatus(MainText.Get("Updating"));
             Global.MainWnd.MainDesigner.PrepareImages();
             Global.MainWnd.MainDesigner.UpdateForegroundBuffer();
             Global.MainWnd.MainDesigner.UpdateBackgroundBuffer();
             MainDesigner.Refresh();
-            UpdateStatus("完了");
+            UpdateStatus(MainText.Get("Done"));
         }
 
         private void ShowOverView_Click(object sender, EventArgs e)

@@ -237,12 +237,12 @@ namespace MasaoPlus
             Copy.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             Copy.Name = "Copy";
             Copy.Size = LogicalToDeviceUnits(new Size(274, 22));
-            Copy.Text = "複製(&C)";
+            Copy.Text = CoreText.Get("Core093");
             Copy.Click += Copy_Click;
             Delete.Image = new IconImageView(DeviceDpi, Resources.cross).View();
             Delete.Name = "Delete";
             Delete.Size = LogicalToDeviceUnits(new Size(274, 22));
-            Delete.Text = "削除";
+            Delete.Text = CoreText.Get("Core094");
             Delete.Click += Delete_Click;
 
             vScr.Dock = DockStyle.Right;

@@ -19,12 +19,12 @@ namespace MasaoPlus.Dialogs
         private void InstalledRuntime_Shown(object sender, EventArgs e)
         {
             Application.DoEvents();
-            Text = "ランタイムをロードしています...";
+            Text = DialogText.Get("RuntimeLoading");
             Enabled = false;
             string runtimeDirectory = Global.definition.GetRuntimeDirectoryPath();
             if (!Directory.Exists(runtimeDirectory))
             {
-                MessageBox.Show($"ランタイムフォルダが見つかりません。{Environment.NewLine}Sideを再インストールしてください。", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("RuntimeFolderMissing", Environment.NewLine), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
             string[] files = Directory.GetFiles(runtimeDirectory, "*.xml", SearchOption.TopDirectoryOnly);
             try
@@ -46,7 +46,7 @@ namespace MasaoPlus.Dialogs
                                     runtimefiles.Add(text);
                                     RuntimeViewer.Items.Add(new ListViewItem(
                                     [
-                                        runtime.Definitions.Name,
+                                        runtime.Definitions.DisplayName,
                                         runtime.Definitions.Author,
                                         runtime.Definitions.Package,
                                         (runtime.Definitions.LayerSize.bytesize != 0) ? "○" : "×",
@@ -55,46 +55,46 @@ namespace MasaoPlus.Dialogs
                                 }
                                 else
                                 {
-                                    MessageBox.Show($"必須ファイルが欠落しています。{Environment.NewLine}{Path.GetFileName(text)} : {string.Join(",", array2)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                                    MessageBox.Show(DialogText.Get("RequiredFilesMissing", Environment.NewLine, Path.GetFileName(text), string.Join(",", array2)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                                 }
                             }
                         }
                         else
                         {
-                            MessageBox.Show($"ランタイムフォルダが見つかりません:{Path.GetFileName(text)}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                            MessageBox.Show(DialogText.Get("RuntimeFolderForFileMissing", Path.GetFileName(text)), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                         }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"読み込めませんでした:{Path.GetFileName(text)}{Environment.NewLine}{ex.Message}", "ランタイム定義エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(DialogText.Get("RuntimeLoadFailed", Path.GetFileName(text), Environment.NewLine, ex.Message), DialogText.Get("RuntimeDefinitionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
             }
             finally
             {
-                Text = "ランタイム マネージャ";
+                Text = DialogText.Get("RuntimeManagerTitle");
                 Enabled = true;
             }
             if (RuntimeViewer.Items.Count == 0)
             {
-                MessageBox.Show("利用可能なランタイムがありません。", "ランタイムロードエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("NoAvailableRuntime"), DialogText.Get("RuntimeLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 
         private void NewRuntimeInstall_Click(object sender, EventArgs e)
         {
             using OpenFileDialog openFileDialog = new();
-            openFileDialog.Filter = $"{Global.definition.AppName}ランタイムパッケージ(*{Global.definition.RuntimeArchiveExt})|*{Global.definition.RuntimeArchiveExt}";
+            openFileDialog.Filter = DialogText.Get("RuntimePackageFilter", Global.definition.AppName, Global.definition.RuntimeArchiveExt);
             openFileDialog.InitialDirectory = Global.config.lastData.ProjDirF;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 try
                 {
                     Enabled = false;
-                    Text = "ランタイムをインストールしています...";
+                    Text = DialogText.Get("RuntimeInstallProgress");
                     if (Subsystem.InstallRuntime(openFileDialog.FileName))
                     {
-                        MessageBox.Show("ランタイムインストールが完了しました。", "インストール成功", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                        MessageBox.Show(DialogText.Get("RuntimeInstallComplete"), DialogText.Get("InstallSuccessTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                     }
                 }
                 finally
@@ -128,22 +128,22 @@ namespace MasaoPlus.Dialogs
         {
             if (RuntimeViewer.SelectedIndices.Count == 0)
             {
-                MessageBox.Show("対象が選択されていません。", "アップデートエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("NoSelection"), DialogText.Get("UpdateErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             Runtime runtime = runtimedatas[RuntimeViewer.SelectedIndices[0]];
             if (runtime.Definitions.Update == null || runtime.Definitions.Update == "")
             {
-                MessageBox.Show("更新先が記述されていません。", "アップデートエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("UpdateTargetMissing"), DialogText.Get("UpdateErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             ur = runtimedatas[RuntimeViewer.SelectedIndices[0]];
-            if (MessageBox.Show($"{ur.Definitions.Name}の更新を確認しますか？", "アップデート確認", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            if (MessageBox.Show(DialogText.Get("UpdateConfirmationPrompt", ur.Definitions.DisplayName), DialogText.Get("UpdateConfirmationTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {
                 return;
             }
             string update = runtimedatas[RuntimeViewer.SelectedIndices[0]].Definitions.Update;
-            Text = "更新を受信しています...";
+            Text = DialogText.Get("ReceivingUpdate");
             DownProgress.Visible = true;
             Enabled = false;
             tempfile = Path.GetTempFileName();
@@ -171,18 +171,18 @@ namespace MasaoPlus.Dialogs
             UpdateData updateData = UpdateData.ParseXML(tempfile);
             if (ur.Definitions.DefVersion >= updateData.DefVersion)
             {
-                MessageBox.Show("最新のランタイムです。更新の必要はありません。", "更新結果", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show(DialogText.Get("LatestRuntime"), DialogText.Get("UpdateResultTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
             }
             else if (Global.definition.CheckVersion < updateData.RequireLower)
             {
-                MessageBox.Show($"最新のランタイムはこのバージョンの{Global.definition.AppName}には対応していません。{Environment.NewLine}最新版へ更新してください。", "更新結果", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show(DialogText.Get("RuntimeUpdateNotSupported", Global.definition.AppName, Environment.NewLine), DialogText.Get("UpdateResultTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
             }
-            else if (MessageBox.Show($"新しいランタイムがリリースされています。{Environment.NewLine}{ur.Definitions.DefVersion} -> {updateData.DefVersion}{Environment.NewLine}更新しますか？", "更新の確認", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            else if (MessageBox.Show(DialogText.Get("NewRuntimeAvailable", Environment.NewLine, ur.Definitions.DefVersion, updateData.DefVersion), DialogText.Get("UpdateConfirmTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
             {
                 tempfile = Path.GetTempFileName();
                 try
                 {
-                    Text = "ランタイムをダウンロードしています...";
+                    Text = DialogText.Get("DownloadingRuntime");
                     await HttpClientManager.DownloadFileAsync(updateData.Update, tempfile);
                     dlClient_DownloadFileCompleted_Package();
                     return;
@@ -199,7 +199,7 @@ namespace MasaoPlus.Dialogs
 
         private void dlClient_DownloadFileCompleted_Package()
         {
-            Text = "ランタイムをインストールしています...";
+            Text = DialogText.Get("RuntimeInstallProgress");
             Subsystem.InstallRuntime(tempfile);
             TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.NoProgress);
             DialogResult = DialogResult.Retry;
@@ -210,11 +210,11 @@ namespace MasaoPlus.Dialogs
         {
             if (RuntimeViewer.SelectedIndices.Count == 0)
             {
-                MessageBox.Show("対象が選択されていません。", "アンインストールエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(DialogText.Get("NoSelection"), DialogText.Get("UninstallErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             Runtime runtime = runtimedatas[RuntimeViewer.SelectedIndices[0]];
-            if (MessageBox.Show($"{runtime.Definitions.Name} をアンインストールします。{Environment.NewLine}本当によろしいですか？", "アンインストールの警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+            if (MessageBox.Show(DialogText.Get("UninstallPrompt", runtime.Definitions.DisplayName, Environment.NewLine), DialogText.Get("UninstallWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
             {
                 return;
             }
@@ -222,7 +222,7 @@ namespace MasaoPlus.Dialogs
             File.Delete(path);
             string path2 = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path));
             Directory.Delete(path2, true);
-            MessageBox.Show("アンインストールしました。", "アンインストール完了", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+            MessageBox.Show(DialogText.Get("UninstallComplete"), DialogText.Get("UninstallCompleteTitle"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
             DialogResult = DialogResult.Retry;
             Close();
         }

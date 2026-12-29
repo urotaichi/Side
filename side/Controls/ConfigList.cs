@@ -15,9 +15,42 @@ namespace MasaoPlus.Controls
 {
     public partial class ConfigList : UserControl
     {
+        protected sealed class ListItem(int index, string label)
+        {
+            public int Index { get; } = index;
+            public string Label { get; } = label;
+
+            public override string ToString() => Label;
+        }
+
+        protected sealed class ListCell : DataGridViewComboBoxCell
+        {
+            public ListCell()
+            {
+                FlatStyle = FlatStyle.Popup;
+                DisplayMember = nameof(ListItem.Label);
+                ValueMember = nameof(ListItem.Index);
+            }
+
+            public override object ParseFormattedValue(object formattedValue, DataGridViewCellStyle cellStyle,
+                TypeConverter formattedValueTypeConverter, TypeConverter valueTypeConverter)
+            {
+                if (DataGridView?.CurrentCell == this &&
+                    DataGridView.EditingControl is DataGridViewComboBoxEditingControl editor &&
+                    editor.SelectedIndex >= 0)
+                {
+                    return ((ListItem)Items[editor.SelectedIndex]).Index;
+                }
+
+                return base.ParseFormattedValue(formattedValue, cellStyle, formattedValueTypeConverter, valueTypeConverter);
+            }
+        }
+
         private class ComboBoxColumnHandler
         {
             private readonly DataGridView _dataGridView;
+
+            public bool IsSynchronizingSelection { get; private set; }
 
             public ComboBoxColumnHandler(DataGridView dataGridView)
             {
@@ -32,6 +65,24 @@ namespace MasaoPlus.Controls
                     // 現在の列がComboBox列かチェック
                     if (_dataGridView.CurrentCell is DataGridViewComboBoxCell)
                     {
+                        if (_dataGridView.CurrentCell is ListCell listCell &&
+                            listCell.Value is int selectedIndex &&
+                            comboBox is DataGridViewComboBoxEditingControl editor &&
+                            editor.SelectedIndex != selectedIndex)
+                        {
+                            IsSynchronizingSelection = true;
+                            try
+                            {
+                                editor.SelectedIndex = selectedIndex;
+                                editor.EditingControlValueChanged = false;
+                                _dataGridView.NotifyCurrentCellDirty(false);
+                            }
+                            finally
+                            {
+                                IsSynchronizingSelection = false;
+                            }
+                        }
+
                         // 最大幅を計算
                         int maxWidth = CalculateMaxDropDownWidth(comboBox);
 
@@ -61,6 +112,8 @@ namespace MasaoPlus.Controls
 
         private readonly ComboBoxColumnHandler _comboBoxHandler;
 
+        protected bool IsSynchronizingListSelection => _comboBoxHandler?.IsSynchronizingSelection == true;
+
         public ConfigList()
         {
             InitializeComponent();
@@ -70,10 +123,20 @@ namespace MasaoPlus.Controls
         public virtual void Prepare()
         {
             ConfigSelector.Items.Clear();
-            ConfigSelector.Items.Add("全部");
+            ConfigSelector.Items.Add(ControlsText.Get("ConfigCategoryAll"));
             foreach (string text in Global.cpd.project.Config.Categories)
             {
-                if (text != null) ConfigSelector.Items.Add(text);
+                if (text == null) continue;
+                string displayCategory = text;
+                foreach (ConfigParam parameter in Global.cpd.project.Config.Configurations)
+                {
+                    if (parameter.Category == text)
+                    {
+                        displayCategory = parameter.DisplayCategory;
+                        if (displayCategory != text) break;
+                    }
+                }
+                ConfigSelector.Items.Add(displayCategory);
             }
             ConfigSelector.SelectedIndex = 0;
         }
@@ -139,7 +202,7 @@ namespace MasaoPlus.Controls
         private void AddConfigurationRow(ConfigParam configParam, int originalIndex)
         {
             OrigIdx.Add(originalIndex);
-            ConfView.Rows.Add([configParam.Description, configParam.Value]);
+            ConfView.Rows.Add([configParam.DisplayDescription, configParam.Value]);
 
             int rowIndex = OrigIdx.Count - 1;
             SetupCellForConfigType(configParam, rowIndex);
@@ -225,7 +288,7 @@ namespace MasaoPlus.Controls
                 ConfView[1, rowIndex].Value = configParam.Value;
                 ConfView[1, rowIndex].Style.WrapMode = DataGridViewTriState.True;
                 ConfView[1, rowIndex].Style.Alignment = DataGridViewContentAlignment.TopLeft;
-                ConfView[1, rowIndex].ToolTipText = "Shift+Enterで改行できます。";
+                ConfView[1, rowIndex].ToolTipText = ControlsText.Get("ConfigTextNewlineTooltip");
             }
         }
 
@@ -241,19 +304,16 @@ namespace MasaoPlus.Controls
 
         private void SetupListCell(ConfigParam configParam, int rowIndex)
         {
-            DataGridViewComboBoxCell cell = new()
-            {
-                FlatStyle = FlatStyle.Popup
-            };
-            cell.Items.AddRange(configParam.ListItems);
+            DataGridViewComboBoxCell cell = new ListCell();
+            AddListItems(cell, configParam);
 
             if (int.TryParse(configParam.Value, out int num) && num <= cell.Items.Count && num > 0)
             {
-                cell.Value = configParam.ListItems[num - 1];
+                cell.Value = num - 1;
             }
             else
             {
-                cell.Value = configParam.ListItems[0];
+                cell.Value = 0;
             }
 
             ConfView[1, rowIndex] = cell;
@@ -261,11 +321,8 @@ namespace MasaoPlus.Controls
 
         private void SetupAthleticListCell(ConfigParam configParam, int rowIndex)
         {
-            DataGridViewComboBoxCell cell = new()
-            {
-                FlatStyle = FlatStyle.Popup
-            };
-            cell.Items.AddRange(configParam.ListItems);
+            DataGridViewComboBoxCell cell = new ListCell();
+            AddListItems(cell, configParam);
 
             int MaxAthleticNumber = Global.cpd.runtime.Definitions.MaxAthleticNumber;
             if (int.TryParse(configParam.Value, out int num) &&
@@ -273,19 +330,27 @@ namespace MasaoPlus.Controls
             {
                 if (num <= MaxAthleticNumber)
                 {
-                    cell.Value = configParam.ListItems[num - 1];
+                    cell.Value = num - 1;
                 }
                 else
                 {
-                    cell.Value = configParam.ListItems[num - (1001 - MaxAthleticNumber)];
+                    cell.Value = num - (1001 - MaxAthleticNumber);
                 }
             }
             else
             {
-                cell.Value = configParam.ListItems[0];
+                cell.Value = 0;
             }
 
             ConfView[1, rowIndex] = cell;
+        }
+
+        private static void AddListItems(DataGridViewComboBoxCell cell, ConfigParam configParam)
+        {
+            for (int i = 0; i < configParam.ListItems.Length; i++)
+            {
+                cell.Items.Add(new ListItem(i, configParam.GetDisplayListItem(i)));
+            }
         }
 
         private void SetupColorCell(ConfigParam configParam, int rowIndex)
@@ -427,9 +492,9 @@ namespace MasaoPlus.Controls
 
             dialog.Filter = configParam.Type switch
             {
-                ConfigParam.Types.f_i => "画像(*.gif;*.png;*.jpg;*.bmp)|*.gif;*.png;*.jpg;*.bmp|全てのファイル (*.*)|*.*",
-                ConfigParam.Types.f_a => "音声(*.wav;*.mp3;*.ogg)|*.wav;*.mp3;*.ogg|全てのファイル (*.*)|*.*",
-                _ => "全てのファイル (*.*)|*.*"
+                ConfigParam.Types.f_i => ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png;*.jpg;*.bmp)|*.gif;*.png;*.jpg;*.bmp|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
+                ConfigParam.Types.f_a => ControlsText.Get("FileDialogAudioFiles") + "(*.wav;*.mp3;*.ogg)|*.wav;*.mp3;*.ogg|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
+                _ => ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*"
             };
         }
 
@@ -458,18 +523,15 @@ namespace MasaoPlus.Controls
 
         private static bool ConfirmFileCopy()
         {
-            string message = $"ファイルはプロジェクトディレクトリに含まれていません。{Environment.NewLine}" +
-                           $"プロジェクトディレクトリへコピーします。{Environment.NewLine}" +
-                           $"また、同じ名前のファイルがある場合は上書きされます。{Environment.NewLine}" +
-                           "よろしいですか？";
+            string message = ControlsText.Format("FileCopyConfirmMessage", Environment.NewLine);
 
-            return MessageBox.Show(message, "ファイルの追加", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+            return MessageBox.Show(message, ControlsText.Get("FileAddTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
         private static bool HandleFileCopyError(string sourceFile, ref string targetPath)
         {
-            MessageBox.Show($"ファイルをコピーできませんでした。{Environment.NewLine}ファイルのコピー先を再指定してください。",
-                          "コピー失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            MessageBox.Show(ControlsText.Format("FileCopyFailedMessage", Environment.NewLine),
+                          ControlsText.Get("FileCopyFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 
             return GetAlternativeFilePath(sourceFile, ref targetPath);
         }
@@ -497,7 +559,7 @@ namespace MasaoPlus.Controls
         {
             dialog.InitialDirectory = Path.GetDirectoryName(targetPath);
             dialog.FileName = Path.GetFileName(targetPath);
-            dialog.Filter = "保存ファイル|*" + Path.GetExtension(sourceFile);
+            dialog.Filter = ControlsText.Get("FileDialogSaveFile") + "|*" + Path.GetExtension(sourceFile);
             dialog.AddExtension = true;
             dialog.DefaultExt = Path.GetExtension(sourceFile);
         }
@@ -506,15 +568,15 @@ namespace MasaoPlus.Controls
         {
             if (File.Exists(selectedPath))
             {
-                MessageBox.Show($"上書きはできません。{Environment.NewLine}元のファイルを消すか、別のファイルを指定してください。",
-                              "選択エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Format("FileOverwriteDeniedMessage", Environment.NewLine),
+                              ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
 
             if (Path.GetDirectoryName(selectedPath) != Global.cpd.where)
             {
-                MessageBox.Show("プロジェクトディレクトリ内に保存してください。",
-                              "選択エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Get("ProjectDirectoryOnlyMessage"),
+                              ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
 
@@ -756,7 +818,7 @@ namespace MasaoPlus.Controls
         private static void PreviewAudio_error(object pMediaObject)
         {
 #if !MICROSOFT_STORE
-            MessageBox.Show("ファイルの読み込みに失敗しました。", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            MessageBox.Show(ControlsText.Get("FileReadFailedMessage"), ControlsText.Get("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
 #endif
         }
 
@@ -805,7 +867,7 @@ namespace MasaoPlus.Controls
 
         protected virtual void ConfView_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
-            if (ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
+            if (!IsSynchronizingListSelection && ConfView.CurrentCellAddress.X == 1 && ConfView.IsCurrentCellDirty)
             {
                 ConfView.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
@@ -882,7 +944,7 @@ namespace MasaoPlus.Controls
             string valueString = ConfView[e.ColumnIndex, e.RowIndex].Value.ToString();
             if (!int.TryParse(valueString, out int parsedValue))
             {
-                MessageBox.Show("有効な設定値ではありません。", "設定エラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Get("InvalidConfigValueMessage"), ControlsText.Get("InvalidConfigValueTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 if (configParam.Value == valueString)
                 {
                     return false;
@@ -927,8 +989,8 @@ namespace MasaoPlus.Controls
 
             if (lineList.Count > maxRows)
             {
-                MessageBox.Show($"行数が最大値を超えています。{Environment.NewLine}超えた行は削除されます。",
-                              "行の超過", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(ControlsText.Format("TooManyRowsMessage", Environment.NewLine),
+                              ControlsText.Get("TooManyRowsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 lineList.RemoveRange(maxRows, lineList.Count - maxRows);
             }
             else if (lineList.Count < maxRows)
@@ -945,8 +1007,10 @@ namespace MasaoPlus.Controls
         private bool ProcessListValue(ConfigParam configParam, int configIndex, DataGridViewCellEventArgs e)
         {
             var comboCell = (DataGridViewComboBoxCell)ConfView[e.ColumnIndex, e.RowIndex];
-            int selectedIndex = comboCell.Items.IndexOf(ConfView[e.ColumnIndex, e.RowIndex].Value) + 1;
-            string newValue = selectedIndex.ToString();
+            if (comboCell.Value is not int selectedIndex || selectedIndex < 0 || selectedIndex >= comboCell.Items.Count)
+                throw new InvalidOperationException("The selected configuration item is invalid.");
+
+            string newValue = (selectedIndex + 1).ToString();
 
             if (configParam.Value == newValue)
             {
@@ -1171,7 +1235,10 @@ namespace MasaoPlus.Controls
         private bool ProcessAthleticListValue(ConfigParam configParam, int configIndex, DataGridViewCellEventArgs e)
         {
             var comboCell = (DataGridViewComboBoxCell)ConfView[e.ColumnIndex, e.RowIndex];
-            int configParamNum = comboCell.Items.IndexOf(ConfView[e.ColumnIndex, e.RowIndex].Value) + 1;
+            if (comboCell.Value is not int selectedIndex || selectedIndex < 0 || selectedIndex >= comboCell.Items.Count)
+                throw new InvalidOperationException("The selected configuration item is invalid.");
+
+            int configParamNum = selectedIndex + 1;
             int maxAthleticNumber = Global.cpd.runtime.Definitions.MaxAthleticNumber;
 
             string newValue = configParamNum <= maxAthleticNumber
@@ -1269,12 +1336,12 @@ namespace MasaoPlus.Controls
             ConfView.CellDoubleClick += ConfView_PreviewAudio;
             ConfView.MouseDown += ConfView_MouseDown;
 
-            CNames.HeaderText = "項目名";
+            CNames.HeaderText = ControlsText.Get("ConfigItemNameHeader");
             CNames.Name = "CNames";
             CNames.ReadOnly = true;
             CNames.SortMode = DataGridViewColumnSortMode.NotSortable;
             CValues.FillWeight = 50f;
-            CValues.HeaderText = "値";
+            CValues.HeaderText = ControlsText.Get("ConfigValueHeader");
             CValues.Name = "CValues";
             CValues.SortMode = DataGridViewColumnSortMode.NotSortable;
             // AutoScaleDimensions = new SizeF(6f, 12f);
@@ -1297,14 +1364,14 @@ namespace MasaoPlus.Controls
             menuPlayAudio = new ToolStripMenuItem
             {
                 Name = "menuPlayAudio",
-                Text = "音声を再生",
+                Text = ControlsText.Get("AudioPlay"),
                 Size = LogicalToDeviceUnits(new Size(179, 22)),
                 Image = new IconImageView(DeviceDpi, Resources.control_play_blue).View()
             };
             menuStopAudio = new ToolStripMenuItem
             {
                 Name = "menuStopAudio",
-                Text = "音声を停止",
+                Text = ControlsText.Get("AudioStop"),
                 Size = LogicalToDeviceUnits(new Size(179, 22)),
                 Image = new IconImageView(DeviceDpi, Resources.control_stop_blue).View()
             };

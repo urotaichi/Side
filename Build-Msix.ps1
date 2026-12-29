@@ -209,6 +209,33 @@ try {
 	# Publish ファイルをコピー
 	Get-ChildItem -Path $publishDir | Copy-Item -Destination $TempPackDir -Recurse -Force
 
+	# マニフェストの ms-resource: 参照を解決する resources.pri を生成
+	$MakePriPath = Join-Path (Split-Path $MakeAppxPath) "makepri.exe"
+	$PriWorkDir = Join-Path $env:TEMP "msix_pri_$([DateTime]::Now.Ticks)"
+	try {
+		# 画像などが言語・スケール修飾子として解釈されないよう、文字列だけをインデックス化する
+		New-Item -ItemType Directory -Path $PriWorkDir -Force | Out-Null
+		Copy-Item -Path (Join-Path $ProjectRoot "side\Strings") -Destination (Join-Path $PriWorkDir "Strings") -Recurse -Force
+
+		$PriConfigPath = Join-Path $TempPackDir "priconfig.xml"
+		& $MakePriPath createconfig /cf $PriConfigPath /dq ja-JP /o
+		if ($LASTEXITCODE -ne 0) { throw "makepri createconfig が失敗しました" }
+
+		# 言語ごとのリソースパックに分割せず、1つの resources.pri にまとめる
+		[xml]$PriConfig = Get-Content $PriConfigPath
+		$packaging = $PriConfig.resources.packaging
+		if ($packaging) { [void]$PriConfig.resources.RemoveChild($packaging) }
+		$PriConfig.Save($PriConfigPath)
+
+		& $MakePriPath new /pr $PriWorkDir /cf $PriConfigPath /mn (Join-Path $TempPackDir "AppxManifest.xml") /of (Join-Path $TempPackDir "resources.pri") /o
+		if ($LASTEXITCODE -ne 0) { throw "makepri new が失敗しました" }
+
+		Remove-Item $PriConfigPath -Force
+	}
+	finally {
+		Remove-Item -Path $PriWorkDir -Recurse -Force -ErrorAction SilentlyContinue
+	}
+
 	# 既存の MSIX を削除
 	if (Test-Path $MsixPath) {
 		Remove-Item $MsixPath -Force

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="StartupTitle" xml:space="preserve"><value>Start Side</value></data>
+  <data name="StartupExit" xml:space="preserve"><value>Exit (&amp;X)</value></data>
+  <data name="StartupSettings" xml:space="preserve"><value>Side Settings (&amp;C)</value></data>
+  <data name="StartupRuntimeManager" xml:space="preserve"><value>Runtime Manager (&amp;R)</value></data>
+  <data name="StartupUpdate" xml:space="preserve"><value>Update Side (&amp;U)</value></data>
+  <data name="StartupUpdateStore" xml:space="preserve"><value>Update Side (&amp;U) [Disabled in Microsoft Store version]</value></data>
+  <data name="StartupMore" xml:space="preserve"><value>More (&amp;O)</value></data>
+  <data name="StartupNewProject" xml:space="preserve"><value>New Project</value></data>
+  <data name="StartupNewProjectDescription" xml:space="preserve"><value>Create an empty project and start editing a stage.</value></data>
+  <data name="StartupOpenProject" xml:space="preserve"><value>Open a project or Masao HTML file</value></data>
+  <data name="StartupOpenProjectDescription" xml:space="preserve"><value>Open an existing project,&#xD;&#xA;or create one from a Masao HTML, JS, or JSON file.</value></data>
+  <data name="StartupInheritProject" xml:space="preserve"><value>Create a project from an existing project</value></data>
+  <data name="StartupInheritProjectDescription" xml:space="preserve"><value>Create a new project using the settings from an existing project.</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Language:</value></data>
+  <data name="LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="LanguageChangeTitle" xml:space="preserve"><value>Change language</value></data>
+  <data name="LanguageRestartPrompt" xml:space="preserve"><value>Side must restart to change the language. Restart now?</value></data>
+  <data name="StartupOpenFileFilter" xml:space="preserve"><value>{0} Project and HTML/XML/JS/JSON (*.html,*.xml,*.js,*.json,*{1})|*.html;*.xml;*.js;*.json;*{1}|{0} Project (*{1})|*{1}|HTML/XML/JS/JSON Documents (*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|All Files|*.*</value></data>
+  <data name="StartupStoreFolderTitle" xml:space="preserve"><value>Folder Created</value></data>
+  <data name="StartupStoreFolderMessage" xml:space="preserve"><value>Side created a folder named "{0}" in Documents&#xD;&#xA;to store project files and runtime packages.&#xD;&#xA;&#xD;&#xA;Location: {1}&#xD;&#xA;&#xD;&#xA;This folder is used only for files created and managed by Side.&#xD;&#xA;Other documents are not read or uploaded.</value></data>
+</root>

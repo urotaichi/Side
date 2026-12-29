@@ -30,6 +30,29 @@ namespace MasaoPlus
             return Chips[0];
         }
 
+        // カスタムパーツの説明はベースパーツからの日本語コピー。描画判定に使うため保存値は変えず、表示時に翻訳する。
+        public readonly string DisplayDescription
+        {
+            get
+            {
+                ChipData chip = GetCSChip();
+                string code = basecode;
+                if (code != null)
+                {
+                    ChipData baseChip = Array.Find(Global.cpd.VarietyChip, x => x.code == code).GetCSChip();
+                    if (chip.description == baseChip.description)
+                    {
+                        return baseChip.DisplayDescription;
+                    }
+                    if (chip.description == $"{baseChip.name} {baseChip.description}")
+                    {
+                        return $"{baseChip.DisplayName} {baseChip.DisplayDescription}";
+                    }
+                }
+                return chip.DisplayDescription;
+            }
+        }
+
         [XmlAttribute("char")]
         public string character;
 

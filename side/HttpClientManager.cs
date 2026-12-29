@@ -82,7 +82,7 @@ namespace MasaoPlus
         {
             var taskbarManager = TaskbarManager.Instance;
             taskbarManager.SetProgressState(TaskbarProgressBarState.Error);
-            MessageBox.Show($"更新できませんでした。{Environment.NewLine}{ex.Message}", "アップデートエラー", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+            MessageBox.Show(CoreText.Format("Core074", Environment.NewLine, ex.Message), CoreText.Get("Core075"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             taskbarManager.SetProgressState(TaskbarProgressBarState.NoProgress);
             form.DialogResult = dialogResult;
             form.Close();
@@ -94,11 +94,11 @@ namespace MasaoPlus
                 (address.Scheme != Uri.UriSchemeHttps && address.Scheme != Uri.UriSchemeHttp) ||
                 !string.IsNullOrEmpty(address.UserInfo))
             {
-                throw new ArgumentException("ダウンロードURLが不正です。", nameof(url));
+                throw new ArgumentException(CoreText.Get("Core076"), nameof(url));
             }
             if (requireHttps && address.Scheme != Uri.UriSchemeHttps)
             {
-                throw new InvalidOperationException("アップデートのダウンロードにはHTTPSが必要です。");
+                throw new InvalidOperationException(CoreText.Get("Core077"));
             }
             return address;
         }
@@ -106,10 +106,10 @@ namespace MasaoPlus
         private static void ValidateResponseUri(HttpResponseMessage response, bool requireHttps)
         {
             Uri responseUri = response.RequestMessage?.RequestUri
-                ?? throw new InvalidOperationException("ダウンロード先URLを確認できません。");
+                ?? throw new InvalidOperationException(CoreText.Get("Core078"));
             if (requireHttps && responseUri.Scheme != Uri.UriSchemeHttps)
             {
-                throw new InvalidOperationException("HTTPS以外へのリダイレクトは許可されていません。");
+                throw new InvalidOperationException(CoreText.Get("Core079"));
             }
         }
 
@@ -117,7 +117,7 @@ namespace MasaoPlus
         {
             if (response.Content.Headers.ContentLength is long contentLength && contentLength > maxBytes)
             {
-                throw new InvalidDataException("ダウンロードファイルが許容サイズを超えています。");
+                throw new InvalidDataException(CoreText.Get("Core080"));
             }
         }
 
@@ -131,7 +131,7 @@ namespace MasaoPlus
             {
                 if (totalBytes > maxBytes - bytesRead)
                 {
-                    throw new InvalidDataException("ダウンロードファイルが許容サイズを超えています。");
+                    throw new InvalidDataException(CoreText.Get("Core080"));
                 }
                 await destination.WriteAsync(buffer, 0, bytesRead);
                 totalBytes += bytesRead;

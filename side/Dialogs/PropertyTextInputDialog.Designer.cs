@@ -41,7 +41,7 @@
 			this.button2.Name = "button2";
 			this.button2.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(83, 27));
 			this.button2.TabIndex = 2;
-			this.button2.Text = "キャンセル";
+			this.button2.Text = DesignerText.Get("DesignerText_side_Dialogs_PropertyTextInputDialog_button2_Text");
 			this.button2.UseVisualStyleBackColor = true;
 			//base.AutoScaleDimensions = new global::System.Drawing.SizeF(6f, 12f);
 			//base.AutoScaleMode = global::System.Windows.Forms.AutoScaleMode.Font;
@@ -55,7 +55,7 @@
 			base.ShowIcon = false;
 			base.ShowInTaskbar = false;
 			base.StartPosition = global::System.Windows.Forms.FormStartPosition.CenterParent;
-			this.Text = "プロパティ テキストの入力";
+			this.Text = DesignerText.Get("DesignerText_side_Dialogs_PropertyTextInputDialog_Form_Text");
 			base.Shown += new global::System.EventHandler(this.PropertyTextInputDialog_Shown);
 			base.FormClosing += new global::System.Windows.Forms.FormClosingEventHandler(this.PropertyTextInputDialog_FormClosing);
 			base.ResumeLayout(false);

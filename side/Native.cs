@@ -27,7 +27,7 @@ namespace MasaoPlus
         {
             if (!CheckRegistryAddmittion())
             {
-                MessageBox.Show("関連付けする権限がありません。", "関連付け失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Get("Core069"), CoreText.Get("Core070"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             try
@@ -35,7 +35,7 @@ namespace MasaoPlus
                 string value = $"\"{Application.ExecutablePath}\" %1";
                 string text = $"{Global.definition.AppName} {FileType}";
                 string str = "open";
-                string value2 = $"{Global.definition.AppName}で開く(&O)";
+                string value2 = CoreText.Format("Core071", Global.definition.AppName);
                 string executablePath = Application.ExecutablePath;
                 int num = 0;
                 RegistryKey registryKey = Registry.ClassesRoot.CreateSubKey(ext);
@@ -54,7 +54,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"関連付けに失敗しました。{Environment.NewLine}{ex.Message}", "関連付け処理失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core072", Environment.NewLine, ex.Message), CoreText.Get("Core064"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 
@@ -68,7 +68,7 @@ namespace MasaoPlus
         {
             if (!CheckRegistryAddmittion())
             {
-                MessageBox.Show("関連付けする権限がありません。", "関連付け失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Get("Core069"), CoreText.Get("Core070"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return;
             }
             string subkey = $"{Global.definition.AppName} {FileType}";
@@ -79,7 +79,7 @@ namespace MasaoPlus
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"関連付けの解除に失敗しました。{Environment.NewLine}{ex.Message}", "関連付け処理失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core073", Environment.NewLine, ex.Message), CoreText.Get("Core064"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 

@@ -47,8 +47,9 @@ namespace MasaoPlus
                 }
                 catch
                 {
-                    MessageBox.Show("設定をロードできませんでした。", "設定読み込み失敗", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(CoreText.Get("Core001"), CoreText.Get("Core002"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 }
+                Localization.SetLanguage(Global.config.localSystem.UiLanguage);
                 if (Global.config.localSystem.DarkMode == SystemColorMode.System)
                 {
                     if (Application.SystemColorMode == SystemColorMode.Dark)
@@ -84,7 +85,7 @@ namespace MasaoPlus
                     {
                         if (Subsystem.InstallRuntime(text))
                         {
-                            MessageBox.Show($"指定されたランタイム {Path.GetFileName(text)} をインストールしました。", "新しいランタイムのインストール", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                            MessageBox.Show(CoreText.Format("Core003", Path.GetFileName(text)), CoreText.Get("Core004"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                         }
                         Global.state.ParseCommandline = true;
                     }
@@ -102,8 +103,8 @@ namespace MasaoPlus
 
                     if (key == null || key.GetValue("pv") == null)
                     {
-                        DialogResult result = MessageBox.Show($"Sideを起動するにはWebView2 ランタイムのインストールが必要です。{Environment.NewLine}WebView2 ランタイムをインストールします。{Environment.NewLine}(インストール後、PCの再起動が必要な場合があります)",
-                            "WebView2 ランタイムのインストール",
+                        DialogResult result = MessageBox.Show(CoreText.Format("Core005", Environment.NewLine, Environment.NewLine),
+                            CoreText.Get("Core006"),
                             MessageBoxButtons.YesNo);
                         if (result == DialogResult.Yes)
                         {
@@ -115,7 +116,7 @@ namespace MasaoPlus
                         }
                         else
                         {
-                            MessageBox.Show("Sideを終了します。", "Sideの終了");
+                            MessageBox.Show(CoreText.Get("Core007"), CoreText.Get("Core008"));
                         }
                     }
                     else
@@ -151,7 +152,7 @@ namespace MasaoPlus
                     MessageBox.Show("Error Dump Output Failed.", "Error Handling Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     Application.Exit();
                 }
-                MessageBox.Show($"{Global.definition.AppName}に致命的な障害が発生しました。{Environment.NewLine}{Environment.NewLine}{ex.Message}{Environment.NewLine}強制終了します。ご迷惑をお掛けし、申し訳ございません。{Environment.NewLine}{Environment.NewLine}{Global.definition.Dump}にエラーダンプを出力しました。", $"{Global.definition.AppNameFull} Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show(CoreText.Format("Core009", Global.definition.AppName, Environment.NewLine, Environment.NewLine, ex.Message, Environment.NewLine, Environment.NewLine, Environment.NewLine, Global.definition.Dump), $"{Global.definition.AppNameFull} Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 try
                 {
                     Process.Start("notepad", Global.definition.Dump);
@@ -189,8 +190,8 @@ namespace MasaoPlus
             catch (Exception ex)
             {
                 // フォルダ作成に失敗してもアプリケーションは継続
-                MessageBox.Show($"プロジェクトフォルダの初期化に失敗しました: {ex.Message}", 
-                    "初期化警告", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(CoreText.Format("Core010", ex.Message),
+                    CoreText.Get("Core011"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 #endif

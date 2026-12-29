@@ -34,5 +34,15 @@ namespace MasaoPlus
         public string name;
 
         public string description;
+
+        [XmlArray("translations")]
+        [XmlArrayItem("text")]
+        public LocalizedRuntimeText[] translations;
+
+        [XmlIgnore]
+        public readonly string DisplayName => LocalizedRuntimeText.Get(translations, name, text => text.Name);
+
+        [XmlIgnore]
+        public readonly string DisplayDescription => LocalizedRuntimeText.Get(translations, description, text => text.Description);
     }
 }

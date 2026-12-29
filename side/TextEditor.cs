@@ -180,7 +180,7 @@ namespace MasaoPlus
             {
                 TextPositionInfo.Text = "";
                 LineInfo.Text = "";
-                TextStatus.Text = "入力がありません";
+                TextStatus.Text = CoreText.Get("Core095");
                 return;
             }
             int num = StageTextEditor.GetFirstCharIndexOfCurrentLine();
@@ -192,41 +192,41 @@ namespace MasaoPlus
                 string stagetext = StageTextEditor.Lines[lineFromCharIndex];
                 string[] stagetextarray = stagetext.Split(',');
                 string[] stagetextarray2 = new string(stagetext.ToCharArray(0, num)).Split([","], StringSplitOptions.RemoveEmptyEntries);
-                TextPositionInfo.Text = $"{lineFromCharIndex}行 {stagetextarray2.Length}要素";
+                TextPositionInfo.Text = CoreText.Format("Core096", lineFromCharIndex, stagetextarray2.Length);
                 int length = stagetextarray.Length;
-                LineInfo.Text = $"{StageTextEditor.Lines.Length}行 {length}要素";
+                LineInfo.Text = CoreText.Format("Core097", StageTextEditor.Lines.Length, length);
                 if (length == Global.state.GetCByteWidth)
                 {
-                    TextStatus.Text = "完了";
+                    TextStatus.Text = CoreText.Get("Core052");
                     return;
                 }
                 if (length > Global.state.GetCByteWidth)
                 {
                     int num2 = length - Global.state.GetCByteWidth;
-                    TextStatus.Text = $"現在の行は{num2}要素過剰です。";
+                    TextStatus.Text = CoreText.Format("Core098", num2);
                     return;
                 }
                 int num3 = Global.state.GetCByteWidth - length;
-                TextStatus.Text = $"現在の行は{num3}要素足りていません。";
+                TextStatus.Text = CoreText.Format("Core099", num3);
             }
             else
             {
-                TextPositionInfo.Text = $"{lineFromCharIndex}行 {num}文字";
+                TextPositionInfo.Text = CoreText.Format("Core100", lineFromCharIndex, num);
                 int length = StageTextEditor.Lines[lineFromCharIndex].Length;
-                LineInfo.Text = $"{StageTextEditor.Lines.Length}行 {length}文字";
+                LineInfo.Text = CoreText.Format("Core101", StageTextEditor.Lines.Length, length);
                 if (length == Global.state.GetCByteWidth)
                 {
-                    TextStatus.Text = "完了";
+                    TextStatus.Text = CoreText.Get("Core052");
                     return;
                 }
                 if (length > Global.state.GetCByteWidth)
                 {
                     int num2 = length - Global.state.GetCByteWidth;
-                    TextStatus.Text = $"現在の行は{num2}文字過剰です。";
+                    TextStatus.Text = CoreText.Format("Core102", num2);
                     return;
                 }
                 int num3 = Global.state.GetCByteWidth - length;
-                TextStatus.Text = $"現在の行は{num3}文字足りていません。";
+                TextStatus.Text = CoreText.Format("Core103", num3);
             }
         }
 
@@ -363,14 +363,14 @@ namespace MasaoPlus
             if (CanConvertTextSource())
             {
                 EnableTranslate.Enabled = true;
-                EnableTranslate.Text = "テストプレイ/GUIコンバート可能";
+                EnableTranslate.Text = CoreText.Get("Core104");
                 TextTestRun.Enabled = true;
                 Global.MainWnd.TMTestRun.Enabled = true;
             }
             else
             {
                 EnableTranslate.Enabled = false;
-                EnableTranslate.Text = "テストプレイ/GUIコンバート不可能";
+                EnableTranslate.Text = CoreText.Get("Core105");
                 TextTestRun.Enabled = false;
                 Global.MainWnd.TMTestRun.Enabled = false;
             }
@@ -560,11 +560,11 @@ namespace MasaoPlus
             LineInfo.BorderSides = ToolStripStatusLabelBorderSides.Left | ToolStripStatusLabelBorderSides.Right;
             LineInfo.Name = "LineInfo";
             LineInfo.Size = LogicalToDeviceUnits(new Size(66, 22));
-            LineInfo.Text = "0行 0文字";
+            LineInfo.Text = CoreText.Get("Core106");
             EnableTranslate.Enabled = false;
             EnableTranslate.Name = "EnableTranslate";
             EnableTranslate.Size = LogicalToDeviceUnits(new Size(204, 22));
-            EnableTranslate.Text = "テストプレイ/GUIコンバート不可能";
+            EnableTranslate.Text = CoreText.Get("Core105");
             TextEditorTool.Items.AddRange(
             [
                 StageLayer,
@@ -595,17 +595,17 @@ namespace MasaoPlus
             StageLayer.ImageTransparentColor = Color.Magenta;
             StageLayer.Name = "StageLayer";
             StageLayer.Size = LogicalToDeviceUnits(new Size(29, 22));
-            StageLayer.Text = "レイヤーの変更";
+            StageLayer.Text = CoreText.Get("Core107");
             PatternChipLayer.Checked = true;
             PatternChipLayer.CheckState = CheckState.Checked;
             PatternChipLayer.Name = "PatternChipLayer";
             PatternChipLayer.ShortcutKeyDisplayString = "F7";
             PatternChipLayer.Size = LogicalToDeviceUnits(new Size(247, 22));
-            PatternChipLayer.Text = "パターンチップレイヤー(&P)";
+            PatternChipLayer.Text = CoreText.Get("Core108");
             BackgroundLayer.Name = "BackgroundLayer";
             BackgroundLayer.ShortcutKeyDisplayString = "F8";
             BackgroundLayer.Size = LogicalToDeviceUnits(new Size(247, 22));
-            BackgroundLayer.Text = "背景チップレイヤー(&B)";
+            BackgroundLayer.Text = CoreText.Get("Core109");
             LayerSelector.DisplayStyle = ToolStripItemDisplayStyle.Text;
             LayerSelector.DropDownItems.AddRange(
             [
@@ -613,11 +613,11 @@ namespace MasaoPlus
             ]);
             LayerSelector.Name = "LayerSelector";
             LayerSelector.Size = LogicalToDeviceUnits(new Size(275, 22));
-            LayerSelector.Text = "背景チップレイヤー";
+            LayerSelector.Text = CoreText.Get("Core110");
             LayerSelector.Visible = false;
             LayerCount[0].Name = "LayerCount1";
             LayerCount[0].Size = LogicalToDeviceUnits(new Size(180, 22));
-            LayerCount[0].Text = "レイヤー 1";
+            LayerCount[0].Text = CoreText.Get("Core111");
             LayerCount[0].Click += (sender, e) =>
             {
                 Global.MainWnd.LayerCount_Click(0);
@@ -629,14 +629,14 @@ namespace MasaoPlus
             TextUndo.ImageTransparentColor = Color.Magenta;
             TextUndo.Name = "TextUndo";
             TextUndo.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextUndo.Text = "元に戻す";
+            TextUndo.Text = CoreText.Get("Core112");
             TextUndo.Click += TextUndo_Click;
             TextRedo.DisplayStyle = ToolStripItemDisplayStyle.Image;
             TextRedo.Image = new IconImageView(DeviceDpi, Resources.redo).View();
             TextRedo.ImageTransparentColor = Color.Magenta;
             TextRedo.Name = "TextRedo";
             TextRedo.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextRedo.Text = "やり直し";
+            TextRedo.Text = CoreText.Get("Core113");
             TextRedo.Click += TextRedo_Click;
             toolStripSeparator5.Name = "toolStripSeparator5";
             toolStripSeparator5.Size = new Size(6, 25);
@@ -645,21 +645,21 @@ namespace MasaoPlus
             TextCut.ImageTransparentColor = Color.Magenta;
             TextCut.Name = "TextCut";
             TextCut.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextCut.Text = "切り取り";
+            TextCut.Text = CoreText.Get("Core114");
             TextCut.Click += TextCut_Click;
             TextCopy.DisplayStyle = ToolStripItemDisplayStyle.Image;
             TextCopy.Image = new IconImageView(DeviceDpi, Resources.copy).View();
             TextCopy.ImageTransparentColor = Color.Magenta;
             TextCopy.Name = "TextCopy";
             TextCopy.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextCopy.Text = "コピー";
+            TextCopy.Text = CoreText.Get("Core115");
             TextCopy.Click += TextCopy_Click;
             TextPaste.DisplayStyle = ToolStripItemDisplayStyle.Image;
             TextPaste.Image = new IconImageView(DeviceDpi, Resources.paste).View();
             TextPaste.ImageTransparentColor = Color.Magenta;
             TextPaste.Name = "TextPaste";
             TextPaste.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextPaste.Text = "ペースト";
+            TextPaste.Text = CoreText.Get("Core116");
             TextPaste.Click += TextPaste_Click;
             toolStripSeparator9.Name = "toolStripSeparator9";
             toolStripSeparator9.Size = LogicalToDeviceUnits(new Size(6, 25));
@@ -668,14 +668,14 @@ namespace MasaoPlus
             TextProjConfig.ImageTransparentColor = Color.Magenta;
             TextProjConfig.Name = "TextProjConfig";
             TextProjConfig.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextProjConfig.Text = "プロジェクトの設定";
+            TextProjConfig.Text = CoreText.Get("Core117");
             TextProjConfig.Click += TextProjConfig_Click;
             TextTestRun.DisplayStyle = ToolStripItemDisplayStyle.Image;
             TextTestRun.Image = new IconImageView(DeviceDpi, Resources.testrunstage).View();
             TextTestRun.ImageTransparentColor = Color.Magenta;
             TextTestRun.Name = "TextTestRun";
             TextTestRun.Size = LogicalToDeviceUnits(new Size(23, 22));
-            TextTestRun.Text = "テスト実行";
+            TextTestRun.Text = CoreText.Get("Core118");
             TextTestRun.Click += TextTestRun_Click;
             // AutoScaleDimensions = new SizeF(6f, 12f);
             // AutoScaleMode = AutoScaleMode.Font;

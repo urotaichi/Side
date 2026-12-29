@@ -20,6 +20,10 @@ namespace MasaoPlus.Dialogs
 
         private void ProjectConfig_Load(object sender, EventArgs e)
         {
+            // 説明文の長さは言語によって異なるため、入力欄の右端に揃える
+            label16.Left = StageF.Right - label16.Width;
+            label3.Left = MapF.Right - label3.Width;
+
             ProjectName.Text = Global.cpd.project.Name;
             OutDir.Text = Global.cpd.runtime.DefaultConfigurations.OutputDir;
             OutExt.Text = Global.cpd.runtime.DefaultConfigurations.FileExt;
@@ -204,7 +208,7 @@ namespace MasaoPlus.Dialogs
                     }
                     else
                     {
-                        if (MessageBox.Show($"第3版マップデータから第2版マップデータに移行します。{Environment.NewLine}移行すると設置済みの変種パーツやカスタムパーツが削除されます。{Environment.NewLine}また、背景レイヤーを複数使用していた場合1つ目のみが変換されます。{Environment.NewLine}本当に移行してもよろしいですか？", "移行の警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+                        if (MessageBox.Show(DialogText.Get("MapDowngradeWarning", Environment.NewLine), DialogText.Get("MapMigrationWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                         {
                             return;
                         }
@@ -303,7 +307,7 @@ namespace MasaoPlus.Dialogs
                             compare(Global.cpd.runtime.Definitions.LayerSize4.x, MapSize4Width.Value);
                         }
                     }
-                    if (flag2 && MessageBox.Show($"マップサイズに現在のサイズよりも小さい値が入力されています。{Environment.NewLine}変更後のマップサイズより外に設置されたパーツは削除されます。{Environment.NewLine}マップサイズを変更してもよろしいですか？", "マップサイズ変更の警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
+                    if (flag2 && MessageBox.Show(DialogText.Get("MapSizeReductionWarning", Environment.NewLine), DialogText.Get("MapSizeWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                     {
                         return;
                     }

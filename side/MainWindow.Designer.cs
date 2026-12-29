@@ -284,7 +284,7 @@ namespace MasaoPlus
 			this.ChipPage.Padding = new global::System.Windows.Forms.Padding(3);
 			this.ChipPage.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(177, 283));
 			this.ChipPage.TabIndex = 0;
-			this.ChipPage.Text = "チップ";
+			this.ChipPage.Text = DesignerText.Get("DesignerText_side_MainWindow_ChipPage_Text");
 			this.ChipPage.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
 			this.ItemSpliter.BackColor = global::System.Drawing.SystemColors.Window;
 			this.ItemSpliter.Dock = global::System.Windows.Forms.DockStyle.Fill;
@@ -347,10 +347,10 @@ namespace MasaoPlus
 			this.DrawType.IntegralHeight = false;
 			this.DrawType.Items.AddRange(new object[]
 			{
-				"サムネイル",
-				"テキスト",
-				"チップ",
-				"クラシック"
+				DesignerText.Get("DesignerText_MainWindow_DrawType_サムネイル"),
+				DesignerText.Get("DesignerText_MainWindow_DrawType_テキスト"),
+				DesignerText.Get("DesignerText_MainWindow_DrawType_チップ"),
+				DesignerText.Get("DesignerText_MainWindow_DrawType_クラシック")
 			});
 			this.DrawType.Location = new global::System.Drawing.Point(0, 0);
 			this.DrawType.Name = "DrawType";
@@ -365,7 +365,7 @@ namespace MasaoPlus
 			this.PropertyTab.Padding = new global::System.Windows.Forms.Padding(3);
 			this.PropertyTab.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(177, 283));
 			this.PropertyTab.TabIndex = 1;
-			this.PropertyTab.Text = "プロパティ";
+			this.PropertyTab.Text = DesignerText.Get("DesignerText_side_MainWindow_PropertyTab_Text");
 			this.PropertyTab.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
 
 			this.CustomPartsTab.Controls.Add(this.ItemSpliter2);
@@ -373,7 +373,7 @@ namespace MasaoPlus
             this.CustomPartsTab.Name = "CustomPartsTab";
             this.CustomPartsTab.Padding = new global::System.Windows.Forms.Padding(3);
             this.CustomPartsTab.TabIndex = 2;
-            this.CustomPartsTab.Text = "カスタムパーツ";
+            this.CustomPartsTab.Text = DesignerText.Get("DesignerText_side_MainWindow_CustomPartsTab_Text");
             this.CustomPartsTab.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
 
             this.LayerObjectTab.Controls.Add(this.LayerObjectConfigList);
@@ -381,7 +381,7 @@ namespace MasaoPlus
             this.LayerObjectTab.Name = "LayerObjectTab";
             this.LayerObjectTab.Padding = new global::System.Windows.Forms.Padding(3);
             this.LayerObjectTab.TabIndex = 3;
-            this.LayerObjectTab.Text = "マルチレイヤー";
+            this.LayerObjectTab.Text = DesignerText.Get("DesignerText_side_MainWindow_LayerObjectTab_Text");
             this.LayerObjectTab.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
             this.ItemSpliter2.BackColor = global::System.Drawing.SystemColors.Window;
             this.ItemSpliter2.Dock = global::System.Windows.Forms.DockStyle.Fill;
@@ -450,7 +450,7 @@ namespace MasaoPlus
 			this.GuiEditor.Name = "GuiEditor";
 			this.GuiEditor.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(477, 283));
 			this.GuiEditor.TabIndex = 0;
-			this.GuiEditor.Text = "グラフィカルデザイナ";
+			this.GuiEditor.Text = DesignerText.Get("DesignerText_side_MainWindow_GuiEditor_Text");
 			this.GuiEditor.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
 			this.EditorSystemPanel.BackColor = global::System.Drawing.SystemColors.ButtonFace;
 			this.EditorSystemPanel.Controls.Add(this.MainDesigner);
@@ -512,7 +512,7 @@ namespace MasaoPlus
 			this.ShowGrid.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ShowGrid.Name = "ShowGrid";
 			this.ShowGrid.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ShowGrid.Text = "グリッドの表示";
+			this.ShowGrid.Text = DesignerText.Get("DesignerText_side_MainWindow_ShowGrid_Text");
 			this.ShowGrid.Click += new global::System.EventHandler(this.ShowGrid_Click);
 			this.StageZoom.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.StageZoom.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
@@ -526,7 +526,7 @@ namespace MasaoPlus
 			this.StageZoom.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.StageZoom.Name = "StageZoom";
 			this.StageZoom.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(29, 22));
-			this.StageZoom.Text = "表示倍率";
+			this.StageZoom.Text = DesignerText.Get("DesignerText_side_MainWindow_StageZoom_Text");
 			this.StageZoom25.Name = "StageZoom25";
 			this.StageZoom25.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(109, 22));
 			this.StageZoom25.Text = "25%";
@@ -557,18 +557,18 @@ namespace MasaoPlus
 			this.StageLayer.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.StageLayer.Name = "StageLayer";
 			this.StageLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(29, 22));
-			this.StageLayer.Text = "レイヤーの変更";
+			this.StageLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_StageLayer_Text");
 			this.PatternChipLayer.Checked = true;
 			this.PatternChipLayer.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.PatternChipLayer.Name = "PatternChipLayer";
 			this.PatternChipLayer.ShortcutKeyDisplayString = "F7";
 			this.PatternChipLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.PatternChipLayer.Text = "パターンチップレイヤー(&P)";
+			this.PatternChipLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_PatternChipLayer_Text");
 			this.PatternChipLayer.Click += new global::System.EventHandler(this.EditPatternChip_Click);
 			this.BackgroundLayer.Name = "BackgroundLayer";
 			this.BackgroundLayer.ShortcutKeyDisplayString = "F8";
 			this.BackgroundLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.BackgroundLayer.Text = "背景チップレイヤー(&B)";
+			this.BackgroundLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_BackgroundLayer_Text");
 			this.BackgroundLayer.Click += new global::System.EventHandler(this.EditBackground_Click);
 			this.toolStripMenuItem13.Name = "toolStripMenuItem13";
 			this.toolStripMenuItem13.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(272, 6));
@@ -576,13 +576,13 @@ namespace MasaoPlus
 			this.MDUnactiveLayer.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.MDUnactiveLayer.Name = "MDUnactiveLayer";
 			this.MDUnactiveLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.MDUnactiveLayer.Text = "アクティブでないレイヤーも描画(&U)";
+			this.MDUnactiveLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_MDUnactiveLayer_Text");
 			this.MDUnactiveLayer.Click += new global::System.EventHandler(this.ViewUnactiveLayer_Click);
 			this.MTUnactiveLayer.Checked = Global.state.TransparentUnactiveLayer;
 			this.MTUnactiveLayer.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.MTUnactiveLayer.Name = "MTUnactiveLayer";
 			this.MTUnactiveLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.MTUnactiveLayer.Text = "アクティブでないレイヤーを透過(&T)";
+			this.MTUnactiveLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_MTUnactiveLayer_Text");
 			this.MTUnactiveLayer.Click += new global::System.EventHandler(this.TransparentUnactiveLayer_Click);
 			this.LayerSelector.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Text;
 			this.LayerSelector.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
@@ -591,11 +591,11 @@ namespace MasaoPlus
 			});
 			this.LayerSelector.Name = "LayerSelector";
 			this.LayerSelector.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.LayerSelector.Text = "背景チップレイヤー";
+			this.LayerSelector.Text = DesignerText.Get("DesignerText_side_MainWindow_LayerSelector_Text");
 			this.LayerSelector.Visible = false;
 			this.LayerCount[0].Name = "LayerCount1";
 			this.LayerCount[0].Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(180, 22));
-			this.LayerCount[0].Text = "レイヤー 1";
+			this.LayerCount[0].Text = DesignerText.Get("DesignerText_MainWindow_LayerCount0_Text");
 			this.LayerCount[0].Click += (sender, e) => {
                 LayerCount_Click(0);
 			};
@@ -607,7 +607,7 @@ namespace MasaoPlus
 			this.ItemUndo.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemUndo.Name = "ItemUndo";
 			this.ItemUndo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemUndo.Text = "元に戻す";
+			this.ItemUndo.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemUndo_Text");
 			this.ItemUndo.Click += new global::System.EventHandler(this.ItemUndo_Click);
 			this.ItemRedo.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.ItemRedo.Enabled = false;
@@ -615,7 +615,7 @@ namespace MasaoPlus
 			this.ItemRedo.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemRedo.Name = "ItemRedo";
 			this.ItemRedo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemRedo.Text = "やり直し";
+			this.ItemRedo.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemRedo_Text");
 			this.ItemRedo.Click += new global::System.EventHandler(this.ItemRedo_Click);
 			this.toolStripSeparator7.Name = "toolStripSeparator7";
 			this.toolStripSeparator7.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -626,35 +626,35 @@ namespace MasaoPlus
 			this.ItemCursor.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemCursor.Name = "ItemCursor";
 			this.ItemCursor.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemCursor.Text = "カーソル";
+			this.ItemCursor.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemCursor_Text");
 			this.ItemCursor.Click += new global::System.EventHandler(this.ItemCursor_Click);
 			this.ItemPen.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.ItemPen.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.pencil).View();
 			this.ItemPen.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemPen.Name = "ItemPen";
 			this.ItemPen.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemPen.Text = "ペン";
+			this.ItemPen.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemPen_Text");
 			this.ItemPen.Click += new global::System.EventHandler(this.ItemPen_Click);
 			this.ItemLine.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.ItemLine.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.line).View();
 			this.ItemLine.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemLine.Name = "ItemLine";
 			this.ItemLine.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemLine.Text = "直線";
+			this.ItemLine.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemLine_Text");
 			this.ItemLine.Click += new global::System.EventHandler(this.ItemLine_Click);
 			this.ItemRect.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.ItemRect.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.square).View();
 			this.ItemRect.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemRect.Name = "ItemRect";
 			this.ItemRect.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemRect.Text = "塗り潰し四角形";
+			this.ItemRect.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemRect_Text");
 			this.ItemRect.Click += new global::System.EventHandler(this.ItemRect_Click);
 			this.ItemFill.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.ItemFill.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.paintcan).View();
 			this.ItemFill.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemFill.Name = "ItemFill";
 			this.ItemFill.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemFill.Text = "領域塗り潰し";
+			this.ItemFill.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemFill_Text");
 			this.ItemFill.Click += new global::System.EventHandler(this.ItemFill_Click);
 			this.toolStripSeparator3.Name = "toolStripSeparator3";
 			this.toolStripSeparator3.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -664,7 +664,7 @@ namespace MasaoPlus
 			this.GuiCut.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.GuiCut.Name = "GuiCut";
 			this.GuiCut.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.GuiCut.Text = "切り取り";
+			this.GuiCut.Text = DesignerText.Get("DesignerText_side_MainWindow_GuiCut_Text");
 			this.GuiCut.Click += new global::System.EventHandler(this.GuiCut_Click);
 			this.GuiCopy.CheckOnClick = true;
 			this.GuiCopy.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
@@ -672,7 +672,7 @@ namespace MasaoPlus
 			this.GuiCopy.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.GuiCopy.Name = "GuiCopy";
 			this.GuiCopy.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.GuiCopy.Text = "コピー";
+			this.GuiCopy.Text = DesignerText.Get("DesignerText_side_MainWindow_GuiCopy_Text");
 			this.GuiCopy.Click += new global::System.EventHandler(this.GuiCopy_Click);
 			this.GuiPaste.CheckOnClick = true;
 			this.GuiPaste.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
@@ -680,7 +680,7 @@ namespace MasaoPlus
 			this.GuiPaste.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.GuiPaste.Name = "GuiPaste";
 			this.GuiPaste.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.GuiPaste.Text = "貼り付け";
+			this.GuiPaste.Text = DesignerText.Get("DesignerText_side_MainWindow_GuiPaste_Text");
 			this.GuiPaste.Click += new global::System.EventHandler(this.GuiPaste_Click);
 			this.toolStripSeparator6.Name = "toolStripSeparator6";
 			this.toolStripSeparator6.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -689,7 +689,7 @@ namespace MasaoPlus
 			this.ItemReload.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.ItemReload.Name = "ItemReload";
 			this.ItemReload.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.ItemReload.Text = "ステージを再描画";
+			this.ItemReload.Text = DesignerText.Get("DesignerText_side_MainWindow_ItemReload_Text");
 			this.ItemReload.Click += new global::System.EventHandler(this.ItemReload_Click);
 			this.toolStripSeparator8.Name = "toolStripSeparator8";
 			this.toolStripSeparator8.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -698,14 +698,14 @@ namespace MasaoPlus
 			this.GUIProjConfig.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.GUIProjConfig.Name = "GUIProjConfig";
 			this.GUIProjConfig.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.GUIProjConfig.Text = "プロジェクトの設定";
+			this.GUIProjConfig.Text = DesignerText.Get("DesignerText_side_MainWindow_GUIProjConfig_Text");
 			this.GUIProjConfig.Click += new global::System.EventHandler(this.GUIProjConfig_Click);
 			this.GUIProjTestRun.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.GUIProjTestRun.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.testrunstage).View();
 			this.GUIProjTestRun.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.GUIProjTestRun.Name = "GUIProjTestRun";
 			this.GUIProjTestRun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.GUIProjTestRun.Text = "このステージをテスト実行";
+			this.GUIProjTestRun.Text = DesignerText.Get("DesignerText_side_MainWindow_GUIProjTestRun_Text");
 			this.GUIProjTestRun.Click += new global::System.EventHandler(this.ProjTestRun);
 			this.GUIEditorStatus.Items.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -730,14 +730,14 @@ namespace MasaoPlus
 			this.CurrentStatus.Name = "CurrentStatus";
 			this.CurrentStatus.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(416, 22));
 			this.CurrentStatus.Spring = true;
-			this.CurrentStatus.Text = "完了";
+			this.CurrentStatus.Text = DesignerText.Get("DesignerText_side_MainWindow_CurrentStatus_Text");
 			this.CurrentStatus.TextAlign = global::System.Drawing.ContentAlignment.MiddleLeft;
 			this.TextEditor.Controls.Add(this.MainEditor);
 			this.TextEditor.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(4), base.LogicalToDeviceUnits(22));
 			this.TextEditor.Name = "TextEditor";
 			this.TextEditor.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(477, 283));
 			this.TextEditor.TabIndex = 1;
-			this.TextEditor.Text = "テキストエディタ";
+			this.TextEditor.Text = DesignerText.Get("DesignerText_side_MainWindow_TextEditor_Text");
 			this.TextEditor.UseVisualStyleBackColor = true;
 			this.IntegrateTestrun.Controls.Add(this.IntegrateBrowser);
 			this.IntegrateTestrun.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(4), base.LogicalToDeviceUnits(22));
@@ -745,7 +745,7 @@ namespace MasaoPlus
 			this.IntegrateTestrun.Padding = new global::System.Windows.Forms.Padding(3);
 			this.IntegrateTestrun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(477, 283));
 			this.IntegrateTestrun.TabIndex = 2;
-			this.IntegrateTestrun.Text = "テスト実行";
+			this.IntegrateTestrun.Text = DesignerText.Get("DesignerText_side_MainWindow_IntegrateTestrun_Text");
 			this.IntegrateTestrun.UseVisualStyleBackColor = Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic;
 			this.GUIMenu.Dock = global::System.Windows.Forms.DockStyle.None;
 			this.GUIMenu.Items.AddRange(new global::System.Windows.Forms.ToolStripItem[]
@@ -781,13 +781,13 @@ namespace MasaoPlus
 			});
 			this.MFile.Name = "MFile";
 			this.MFile.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(85, 22));
-			this.MFile.Text = "ファイル(&F)";
+			this.MFile.Text = DesignerText.Get("DesignerText_side_MainWindow_MFile_Text");
 			this.MNew.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources._new).View();
 			this.MNew.Name = "MNew";
 			this.MNew.ShortcutKeyDisplayString = "Ctrl+N";
 			this.MNew.ShortcutKeys = (global::System.Windows.Forms.Keys)131150;
 			this.MNew.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MNew.Text = "新規(&N)...";
+			this.MNew.Text = DesignerText.Get("DesignerText_side_MainWindow_MNew_Text");
 			this.MNew.Click += new global::System.EventHandler(this.MNew_Click);
 			this.他の方法で新規MToolStripMenuItem.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -796,14 +796,14 @@ namespace MasaoPlus
 			});
 			this.他の方法で新規MToolStripMenuItem.Name = "他の方法で新規MToolStripMenuItem";
 			this.他の方法で新規MToolStripMenuItem.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.他の方法で新規MToolStripMenuItem.Text = "他の方法で新規(&M)";
+			this.他の方法で新規MToolStripMenuItem.Text = DesignerText.Get("DesignerText_side_MainWindow_他の方法で新規MToolStripMenuItem_Text");
 			this.MProjectInheritNew.Name = "MProjectInheritNew";
 			this.MProjectInheritNew.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(259, 22));
-			this.MProjectInheritNew.Text = "プロジェクトを継承して新規(&I)...";
+			this.MProjectInheritNew.Text = DesignerText.Get("DesignerText_side_MainWindow_MProjectInheritNew_Text");
 			this.MProjectInheritNew.Click += new global::System.EventHandler(this.MProjectInheritNew_Click);
 			this.MConvertHTML.Name = "MConvertHTML";
 			this.MConvertHTML.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(259, 22));
-			this.MConvertHTML.Text = "HTML/JS/JSONを変換して新規(&C)...";
+			this.MConvertHTML.Text = DesignerText.Get("DesignerText_side_MainWindow_MConvertHTML_Text");
 			this.MConvertHTML.Click += new global::System.EventHandler(this.MConvertHTML_Click);
 			this.toolStripMenuItem16.Name = "toolStripMenuItem16";
 			this.toolStripMenuItem16.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(199, 6));
@@ -812,7 +812,7 @@ namespace MasaoPlus
 			this.MOpen.ShortcutKeyDisplayString = "Ctrl+O";
 			this.MOpen.ShortcutKeys = (global::System.Windows.Forms.Keys)131151;
 			this.MOpen.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MOpen.Text = "開く(&O)...";
+			this.MOpen.Text = DesignerText.Get("DesignerText_side_MainWindow_MOpen_Text");
 			this.MOpen.Click += new global::System.EventHandler(this.MOpen_Click);
 			this.toolStripMenuItem1.Name = "toolStripMenuItem1";
 			this.toolStripMenuItem1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(199, 6));
@@ -821,11 +821,11 @@ namespace MasaoPlus
 			this.MSave.ShortcutKeyDisplayString = "Ctrl+S";
 			this.MSave.ShortcutKeys = (global::System.Windows.Forms.Keys)131155;
 			this.MSave.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MSave.Text = "上書き保存(&S)";
+			this.MSave.Text = DesignerText.Get("DesignerText_side_MainWindow_MSave_Text");
 			this.MSave.Click += new global::System.EventHandler(this.MSave_Click);
 			this.MSaveAs.Name = "MSaveAs";
 			this.MSaveAs.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MSaveAs.Text = "名前をつけて保存(&A)...";
+			this.MSaveAs.Text = DesignerText.Get("DesignerText_side_MainWindow_MSaveAs_Text");
 			this.MSaveAs.Click += new global::System.EventHandler(this.MSaveAs_Click);
 			this.toolStripMenuItem4.Name = "toolStripMenuItem4";
 			this.toolStripMenuItem4.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(199, 6));
@@ -837,27 +837,27 @@ namespace MasaoPlus
 			});
 			this.MOutput.Name = "MOutput";
 			this.MOutput.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MOutput.Text = "出力(&O)";
+			this.MOutput.Text = DesignerText.Get("DesignerText_side_MainWindow_MOutput_Text");
 			this.MWriteHTML.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.page_white_code).View();
 			this.MWriteHTML.Name = "MWriteHTML";
 			this.MWriteHTML.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(213, 22));
-			this.MWriteHTML.Text = "整形済みHTMLファイル(&H)...";
+			this.MWriteHTML.Text = DesignerText.Get("DesignerText_side_MainWindow_MWriteHTML_Text");
 			this.MWriteHTML.Click += new global::System.EventHandler(this.MWriteHTML_Click);
 			this.MWriteJSON.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.page_white_code_red).View();
 			this.MWriteJSON.Name = "MWriteJSON";
 			this.MWriteJSON.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(213, 22));
-			this.MWriteJSON.Text = "JSONファイル(&J)...";
+			this.MWriteJSON.Text = DesignerText.Get("DesignerText_side_MainWindow_MWriteJSON_Text");
 			this.MWriteJSON.Click += new global::System.EventHandler(this.MWriteJSON_Click);
 			this.MWriteStagePicture.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.stv_dot).View();
 			this.MWriteStagePicture.Name = "MWriteStagePicture";
 			this.MWriteStagePicture.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(213, 22));
-			this.MWriteStagePicture.Text = "ステージ全体の画像(&P)...";
+			this.MWriteStagePicture.Text = DesignerText.Get("DesignerText_side_MainWindow_MWriteStagePicture_Text");
 			this.MWriteStagePicture.Click += new global::System.EventHandler(this.MWriteStagePicture_Click);
 			this.toolStripMenuItem5.Name = "toolStripMenuItem5";
 			this.toolStripMenuItem5.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(199, 6));
 			this.MExit.Name = "MExit";
 			this.MExit.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MExit.Text = "終了(&X)";
+			this.MExit.Text = DesignerText.Get("DesignerText_side_MainWindow_MExit_Text");
 			this.MExit.Click += new global::System.EventHandler(this.MExit_Click);
 			this.GMEdit.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -873,18 +873,18 @@ namespace MasaoPlus
 			});
 			this.GMEdit.Name = "GMEdit";
 			this.GMEdit.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(61, 22));
-			this.GMEdit.Text = "編集(&E)";
+			this.GMEdit.Text = DesignerText.Get("DesignerText_side_MainWindow_GMEdit_Text");
 			this.GMUndo.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.undo).View();
 			this.GMUndo.Name = "GMUndo";
 			this.GMUndo.ShortcutKeyDisplayString = "Ctrl+Z";
 			this.GMUndo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMUndo.Text = "元に戻す(&U)";
+			this.GMUndo.Text = DesignerText.Get("DesignerText_side_MainWindow_GMUndo_Text");
 			this.GMUndo.Click += new global::System.EventHandler(this.GMUndo_Click);
 			this.GMRedo.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.redo).View();
 			this.GMRedo.Name = "GMRedo";
 			this.GMRedo.ShortcutKeyDisplayString = "Ctrl+Y";
 			this.GMRedo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMRedo.Text = "やり直し(&R)";
+			this.GMRedo.Text = DesignerText.Get("DesignerText_side_MainWindow_GMRedo_Text");
 			this.GMRedo.Click += new global::System.EventHandler(this.GMRedo_Click);
 			this.toolStripMenuItem2.Name = "toolStripMenuItem2";
 			this.toolStripMenuItem2.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(287, 6));
@@ -892,19 +892,19 @@ namespace MasaoPlus
 			this.GMCut.Name = "GMCut";
 			this.GMCut.ShortcutKeyDisplayString = "Ctrl+X";
 			this.GMCut.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMCut.Text = "切り取り(&X)";
+			this.GMCut.Text = DesignerText.Get("DesignerText_side_MainWindow_GMCut_Text");
 			this.GMCut.Click += new global::System.EventHandler(this.GMCut_Click);
 			this.GMCopy.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.copy).View();
 			this.GMCopy.Name = "GMCopy";
 			this.GMCopy.ShortcutKeyDisplayString = "Ctrl+C";
 			this.GMCopy.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMCopy.Text = "コピー(&C)";
+			this.GMCopy.Text = DesignerText.Get("DesignerText_side_MainWindow_GMCopy_Text");
 			this.GMCopy.Click += new global::System.EventHandler(this.GMCopy_Click);
 			this.GMPaste.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.paste).View();
 			this.GMPaste.Name = "GMPaste";
 			this.GMPaste.ShortcutKeyDisplayString = "Ctrl+V";
 			this.GMPaste.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMPaste.Text = "貼り付け(&V)";
+			this.GMPaste.Text = DesignerText.Get("DesignerText_side_MainWindow_GMPaste_Text");
 			this.GMPaste.Click += new global::System.EventHandler(this.GMPaste_Click);
 			this.toolStripMenuItem3.Name = "toolStripMenuItem3";
 			this.toolStripMenuItem3.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(287, 6));
@@ -912,13 +912,13 @@ namespace MasaoPlus
 			this.GMTestRun.Name = "GMTestRun";
 			this.GMTestRun.ShortcutKeyDisplayString = "Ctrl+Space";
 			this.GMTestRun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMTestRun.Text = "テスト実行(&T)";
+			this.GMTestRun.Text = DesignerText.Get("DesignerText_side_MainWindow_GMTestRun_Text");
 			this.GMTestRun.Click += new global::System.EventHandler(this.ProjTestRun);
 			this.GMAllTestrun.Name = "GMAllTestrun";
 			this.GMAllTestrun.ShortcutKeyDisplayString = "Ctrl+Alt+Space";
 			this.GMAllTestrun.ShortcutKeys = global::System.Windows.Forms.Keys.Space | global::System.Windows.Forms.Keys.Control | global::System.Windows.Forms.Keys.Alt;
 			this.GMAllTestrun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.GMAllTestrun.Text = "全体をテスト実行(&A)";
+			this.GMAllTestrun.Text = DesignerText.Get("DesignerText_side_MainWindow_GMAllTestrun_Text");
 			this.GMAllTestrun.Click += new global::System.EventHandler(this.AllTestrun);
 			this.TMEdit.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -934,19 +934,19 @@ namespace MasaoPlus
 			});
 			this.TMEdit.Name = "TMEdit";
 			this.TMEdit.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(61, 22));
-			this.TMEdit.Text = "編集(&E)";
+			this.TMEdit.Text = DesignerText.Get("DesignerText_side_MainWindow_TMEdit_Text");
 			this.TMEdit.Visible = false;
 			this.TMUndo.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.undo).View();
 			this.TMUndo.Name = "TMUndo";
 			this.TMUndo.ShortcutKeyDisplayString = "Ctrl+Z";
 			this.TMUndo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMUndo.Text = "元に戻す(&U)";
+			this.TMUndo.Text = DesignerText.Get("DesignerText_side_MainWindow_TMUndo_Text");
 			this.TMUndo.Click += new global::System.EventHandler(this.TMUndo_Click);
 			this.TMRedo.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.redo).View();
 			this.TMRedo.Name = "TMRedo";
 			this.TMRedo.ShortcutKeyDisplayString = "Ctrl+Y";
 			this.TMRedo.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMRedo.Text = "やり直し(&R)";
+			this.TMRedo.Text = DesignerText.Get("DesignerText_side_MainWindow_TMRedo_Text");
 			this.TMRedo.Click += new global::System.EventHandler(this.TMRedo_Click);
 			this.toolStripSeparator10.Name = "toolStripSeparator10";
 			this.toolStripSeparator10.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(287, 6));
@@ -954,19 +954,19 @@ namespace MasaoPlus
 			this.TMCut.Name = "TMCut";
 			this.TMCut.ShortcutKeyDisplayString = "Ctrl+X";
 			this.TMCut.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMCut.Text = "切り取り(&X)";
+			this.TMCut.Text = DesignerText.Get("DesignerText_side_MainWindow_TMCut_Text");
 			this.TMCut.Click += new global::System.EventHandler(this.TextCut_Click);
 			this.TMCopy.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.copy).View();
 			this.TMCopy.Name = "TMCopy";
 			this.TMCopy.ShortcutKeyDisplayString = "Ctrl+C";
 			this.TMCopy.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMCopy.Text = "コピー(&C)";
+			this.TMCopy.Text = DesignerText.Get("DesignerText_side_MainWindow_TMCopy_Text");
 			this.TMCopy.Click += new global::System.EventHandler(this.TextCopy_Click);
 			this.TMPaste.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.paste).View();
 			this.TMPaste.Name = "TMPaste";
 			this.TMPaste.ShortcutKeyDisplayString = "Ctrl+V";
 			this.TMPaste.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMPaste.Text = "貼り付け(&V)";
+			this.TMPaste.Text = DesignerText.Get("DesignerText_side_MainWindow_TMPaste_Text");
 			this.TMPaste.Click += new global::System.EventHandler(this.TextPaste_Click);
 			this.toolStripSeparator11.Name = "toolStripSeparator11";
 			this.toolStripSeparator11.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(287, 6));
@@ -974,13 +974,13 @@ namespace MasaoPlus
 			this.TMTestRun.Name = "TMTestRun";
 			this.TMTestRun.ShortcutKeyDisplayString = "Ctrl+Space";
 			this.TMTestRun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMTestRun.Text = "テスト実行(&T)";
+			this.TMTestRun.Text = DesignerText.Get("DesignerText_side_MainWindow_TMTestRun_Text");
 			this.TMTestRun.Click += new global::System.EventHandler(this.ProjTestRun);
 			this.TMAllTestrun.Name = "TMAllTestrun";
 			this.TMAllTestrun.ShortcutKeyDisplayString = "Ctrl+Alt+Space";
 			this.TMAllTestrun.ShortcutKeys = global::System.Windows.Forms.Keys.Space | global::System.Windows.Forms.Keys.Control | global::System.Windows.Forms.Keys.Alt;
 			this.TMAllTestrun.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(290, 22));
-			this.TMAllTestrun.Text = "全体をテスト実行(&A)";
+			this.TMAllTestrun.Text = DesignerText.Get("DesignerText_side_MainWindow_TMAllTestrun_Text");
 			this.TMAllTestrun.Click += new global::System.EventHandler(this.AllTestrun);
 			this.GMStage.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -995,41 +995,41 @@ namespace MasaoPlus
 			});
 			this.GMStage.Name = "GMStage";
 			this.GMStage.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(86, 22));
-			this.GMStage.Text = "ステージ(&S)";
+			this.GMStage.Text = DesignerText.Get("DesignerText_side_MainWindow_GMStage_Text");
 			this.MEditStage1.Checked = true;
 			this.MEditStage1.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.MEditStage1.Name = "MEditStage1";
 			this.MEditStage1.ShortcutKeyDisplayString = "F1";
 			this.MEditStage1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MEditStage1.Text = "ステージ&1";
+			this.MEditStage1.Text = DesignerText.Get("DesignerText_side_MainWindow_MEditStage1_Text");
 			this.MEditStage1.Click += new global::System.EventHandler(this.MEditStage1_Click);
 			this.MEditStage2.Name = "MEditStage2";
 			this.MEditStage2.ShortcutKeyDisplayString = "F2";
 			this.MEditStage2.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MEditStage2.Text = "ステージ&2";
+			this.MEditStage2.Text = DesignerText.Get("DesignerText_side_MainWindow_MEditStage2_Text");
 			this.MEditStage2.Click += new global::System.EventHandler(this.MEditStage2_Click);
 			this.MEditStage3.Name = "MEditStage3";
 			this.MEditStage3.ShortcutKeyDisplayString = "F3";
 			this.MEditStage3.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MEditStage3.Text = "ステージ&3";
+			this.MEditStage3.Text = DesignerText.Get("DesignerText_side_MainWindow_MEditStage3_Text");
 			this.MEditStage3.Click += new global::System.EventHandler(this.MEditStage3_Click);
 			this.MEditStage4.Name = "MEditStage4";
 			this.MEditStage4.ShortcutKeyDisplayString = "F4";
 			this.MEditStage4.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MEditStage4.Text = "ステージ&4";
+			this.MEditStage4.Text = DesignerText.Get("DesignerText_side_MainWindow_MEditStage4_Text");
 			this.MEditStage4.Click += new global::System.EventHandler(this.MEditStage4_Click);
 			this.toolStripMenuItem18.Name = "toolStripMenuItem18";
 			this.toolStripMenuItem18.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(163, 6));
 			this.MEditMap.Name = "MEditMap";
 			this.MEditMap.ShortcutKeyDisplayString = "F6";
 			this.MEditMap.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MEditMap.Text = "地図画面(&M)";
+			this.MEditMap.Text = DesignerText.Get("DesignerText_side_MainWindow_MEditMap_Text");
 			this.MEditMap.Click += new global::System.EventHandler(this.MEditMap_Click);
 			this.toolStripMenuItem19.Name = "toolStripMenuItem19";
 			this.toolStripMenuItem19.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(163, 6));
 			this.MSConfig.Name = "MSConfig";
 			this.MSConfig.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(166, 22));
-			this.MSConfig.Text = "設定(&C)...";
+			this.MSConfig.Text = DesignerText.Get("DesignerText_side_MainWindow_MSConfig_Text");
 			this.MSConfig.Click += new global::System.EventHandler(this.ProjectConfig_Click);
 			this.LayerMenu.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -1042,18 +1042,18 @@ namespace MasaoPlus
 			});
 			this.LayerMenu.Name = "LayerMenu";
 			this.LayerMenu.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(85, 22));
-			this.LayerMenu.Text = "レイヤー(&L)";
+			this.LayerMenu.Text = DesignerText.Get("DesignerText_side_MainWindow_LayerMenu_Text");
 			this.EditPatternChip.Checked = true;
 			this.EditPatternChip.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.EditPatternChip.Name = "EditPatternChip";
 			this.EditPatternChip.ShortcutKeyDisplayString = "F7";
 			this.EditPatternChip.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.EditPatternChip.Text = "パターンチップレイヤー(&P)";
+			this.EditPatternChip.Text = DesignerText.Get("DesignerText_side_MainWindow_EditPatternChip_Text");
 			this.EditPatternChip.Click += new global::System.EventHandler(this.EditPatternChip_Click);
 			this.EditBackground.Name = "EditBackground";
 			this.EditBackground.ShortcutKeyDisplayString = "F8";
 			this.EditBackground.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.EditBackground.Text = "背景チップレイヤー(&B)";
+			this.EditBackground.Text = DesignerText.Get("DesignerText_side_MainWindow_EditBackground_Text");
 			this.EditBackground.Click += new global::System.EventHandler(this.EditBackground_Click);
 			this.LayerMenuSelector.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Text;
 			this.LayerMenuSelector.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
@@ -1062,11 +1062,11 @@ namespace MasaoPlus
 			});
 			this.LayerMenuSelector.Name = "LayerMenuSelector";
 			this.LayerMenuSelector.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.LayerMenuSelector.Text = "背景チップレイヤー";
+			this.LayerMenuSelector.Text = DesignerText.Get("DesignerText_side_MainWindow_LayerMenuSelector_Text");
 			this.LayerMenuSelector.Visible = false;
 			this.LayerMenuCount[0].Name = "LayerMenuCount1";
 			this.LayerMenuCount[0].Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(180, 22));
-			this.LayerMenuCount[0].Text = "レイヤー 1";
+			this.LayerMenuCount[0].Text = DesignerText.Get("DesignerText_MainWindow_LayerCount0_Text");
 			this.LayerMenuCount[0].Click += (sender, e) => {
                 LayerCount_Click(0);
 			};
@@ -1076,13 +1076,13 @@ namespace MasaoPlus
 			this.ViewUnactiveLayer.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.ViewUnactiveLayer.Name = "ViewUnactiveLayer";
 			this.ViewUnactiveLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.ViewUnactiveLayer.Text = "アクティブでないレイヤーも描画(&U)";
+			this.ViewUnactiveLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_ViewUnactiveLayer_Text");
 			this.ViewUnactiveLayer.Click += new global::System.EventHandler(this.ViewUnactiveLayer_Click);
 			this.TransparentUnactiveLayer.Checked = Global.state.TransparentUnactiveLayer;
 			this.TransparentUnactiveLayer.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.TransparentUnactiveLayer.Name = "TransparentUnactiveLayer";
 			this.TransparentUnactiveLayer.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(275, 22));
-			this.TransparentUnactiveLayer.Text = "アクティブでないレイヤーを透過(&T)";
+			this.TransparentUnactiveLayer.Text = DesignerText.Get("DesignerText_side_MainWindow_TransparentUnactiveLayer_Text");
 			this.TransparentUnactiveLayer.Click += new global::System.EventHandler(this.TransparentUnactiveLayer_Click);
 			this.GMTool.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -1101,7 +1101,7 @@ namespace MasaoPlus
 			});
 			this.GMTool.Name = "GMTool";
 			this.GMTool.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(74, 22));
-			this.GMTool.Text = "ツール(&T)";
+			this.GMTool.Text = DesignerText.Get("DesignerText_side_MainWindow_GMTool_Text");
 			this.GMZoomIndexes.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
 				this.GMZoom25,
@@ -1112,7 +1112,7 @@ namespace MasaoPlus
 			this.GMZoomIndexes.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.map_magnify).View();
 			this.GMZoomIndexes.Name = "GMZoomIndexes";
 			this.GMZoomIndexes.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.GMZoomIndexes.Text = "表示倍率(&Z)";
+			this.GMZoomIndexes.Text = DesignerText.Get("DesignerText_side_MainWindow_GMZoomIndexes_Text");
 			this.GMZoom25.Name = "GMZoom25";
 			this.GMZoom25.ShortcutKeyDisplayString = "F9";
 			this.GMZoom25.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(138, 22));
@@ -1138,14 +1138,14 @@ namespace MasaoPlus
 			this.GMShowGrid.Name = "GMShowGrid";
 			this.GMShowGrid.ShortcutKeyDisplayString = "Ctrl+G";
 			this.GMShowGrid.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.GMShowGrid.Text = "グリッド(&G)";
+			this.GMShowGrid.Text = DesignerText.Get("DesignerText_side_MainWindow_GMShowGrid_Text");
 			this.GMShowGrid.Click += new global::System.EventHandler(this.GMShowGrid_Click);
 			this.GMRedraw.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.refresh).View();
 			this.GMRedraw.Name = "GMRedraw";
 			this.GMRedraw.ShortcutKeyDisplayString = "F5";
 			this.GMRedraw.ShortcutKeys = global::System.Windows.Forms.Keys.F5;
 			this.GMRedraw.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.GMRedraw.Text = "描画の更新(&R)";
+			this.GMRedraw.Text = DesignerText.Get("DesignerText_side_MainWindow_GMRedraw_Text");
 			this.GMRedraw.Click += new global::System.EventHandler(this.ItemReload_Click);
 			this.toolStripMenuItem7.Name = "toolStripMenuItem7";
 			this.toolStripMenuItem7.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(318, 6));
@@ -1155,31 +1155,31 @@ namespace MasaoPlus
 			this.GMCursor.Name = "GMCursor";
 			this.GMCursor.ShortcutKeyDisplayString = "C";
 			this.GMCursor.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.GMCursor.Text = "カーソル編集";
+			this.GMCursor.Text = DesignerText.Get("DesignerText_side_MainWindow_GMCursor_Text");
 			this.GMCursor.Click += new global::System.EventHandler(this.ItemCursor_Click);
 			this.GMPen.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.pencil).View();
 			this.GMPen.Name = "GMPen";
 			this.GMPen.ShortcutKeyDisplayString = "D";
 			this.GMPen.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.GMPen.Text = "ペン編集";
+			this.GMPen.Text = DesignerText.Get("DesignerText_side_MainWindow_GMPen_Text");
 			this.GMPen.Click += new global::System.EventHandler(this.ItemPen_Click);
 			this.GMLine.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.line).View();
 			this.GMLine.Name = "GMLine";
 			this.GMLine.ShortcutKeyDisplayString = "S";
 			this.GMLine.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-            this.GMLine.Text = "線描画編集";
+            this.GMLine.Text = DesignerText.Get("DesignerText_side_MainWindow_GMLine_Text");
 			this.GMLine.Click += new global::System.EventHandler(this.ItemLine_Click);
 			this.GMRect.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.square).View();
 			this.GMRect.Name = "GMRect";
 			this.GMRect.ShortcutKeyDisplayString = "R";
 			this.GMRect.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-            this.GMRect.Text = "四角塗り潰し編集";
+            this.GMRect.Text = DesignerText.Get("DesignerText_side_MainWindow_GMRect_Text");
 			this.GMRect.Click += new global::System.EventHandler(this.ItemRect_Click);
 			this.GMFill.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.paintcan).View();
 			this.GMFill.Name = "GMFill";
 			this.GMFill.ShortcutKeyDisplayString = "F";
 			this.GMFill.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-            this.GMFill.Text = "塗り潰し編集";
+            this.GMFill.Text = DesignerText.Get("DesignerText_side_MainWindow_GMFill_Text");
 			this.GMFill.Click += new global::System.EventHandler(this.ItemFill_Click);
 			this.toolStripMenuItem17.Name = "toolStripMenuItem17";
 			this.toolStripMenuItem17.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(318, 6));
@@ -1189,15 +1189,15 @@ namespace MasaoPlus
 			});
 			this.MExEdit.Name = "MExEdit";
 			this.MExEdit.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.MExEdit.Text = "拡張編集(&E)";
+			this.MExEdit.Text = DesignerText.Get("DesignerText_side_MainWindow_MExEdit_Text");
 			this.MStageRev.Name = "MStageRev";
 			this.MStageRev.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(202, 22));
-			this.MStageRev.Text = "ステージの左右反転(&R)";
+			this.MStageRev.Text = DesignerText.Get("DesignerText_side_MainWindow_MStageRev_Text");
 			this.MStageRev.Click += new global::System.EventHandler(this.MStageRev_Click);
 			this.ShowOverView.Name = "ShowOverView";
-			this.ShowOverView.ShortcutKeyDisplayString = "(Space:クイックビュー)";
+			this.ShowOverView.ShortcutKeyDisplayString = DesignerText.Get("DesignerText_side_MainWindow_ShowOverView_ShortcutKeyDisplayString");
 			this.ShowOverView.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(321, 22));
-			this.ShowOverView.Text = "オーバービュー(&O)";
+			this.ShowOverView.Text = DesignerText.Get("DesignerText_side_MainWindow_ShowOverView_Text");
 			this.ShowOverView.Click += new global::System.EventHandler(this.ShowOverView_Click);
 			this.BMView.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -1208,18 +1208,18 @@ namespace MasaoPlus
 			});
 			this.BMView.Name = "BMView";
 			this.BMView.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(62, 22));
-			this.BMView.Text = "表示(&V)";
+			this.BMView.Text = DesignerText.Get("DesignerText_side_MainWindow_BMView_Text");
 			this.BMView.Visible = false;
 			this.BMReload.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.refresh).View();
 			this.BMReload.Name = "BMReload";
 			this.BMReload.ShortcutKeys = global::System.Windows.Forms.Keys.F5;
 			this.BMReload.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(236, 22));
-			this.BMReload.Text = "テストプレイの再実行(&R)";
+			this.BMReload.Text = DesignerText.Get("DesignerText_side_MainWindow_BMReload_Text");
             this.BMReload.Click += new global::System.EventHandler(this.IntegrateBrowser.Reload_Click);
             this.BMBrowser.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.web).View();
 			this.BMBrowser.Name = "BMBrowser";
 			this.BMBrowser.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(236, 2));
-			this.BMBrowser.Text = "既定のブラウザで実行";
+			this.BMBrowser.Text = DesignerText.Get("DesignerText_side_MainWindow_BMBrowser_Text");
             this.BMBrowser.Click += new global::System.EventHandler(this.IntegrateBrowser.OnWeb_Click);
             this.toolStripMenuItem6.Name = "toolStripMenuItem6";
 			this.toolStripMenuItem6.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(233, 6));
@@ -1227,7 +1227,7 @@ namespace MasaoPlus
 			this.BMTestEnd.Name = "BMTestEnd";
 			this.BMTestEnd.ShortcutKeyDisplayString = "Esc";
 			this.BMTestEnd.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(236, 22));
-			this.BMTestEnd.Text = "エディタに戻る";
+			this.BMTestEnd.Text = DesignerText.Get("DesignerText_side_MainWindow_BMTestEnd_Text");
             this.BMTestEnd.Click += new global::System.EventHandler(this.BMTestEnd_Click);
             this.MConfiguration.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -1240,31 +1240,31 @@ namespace MasaoPlus
 			});
 			this.MConfiguration.Name = "MConfiguration";
 			this.MConfiguration.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(62, 22));
-			this.MConfiguration.Text = "設定(&C)";
+			this.MConfiguration.Text = DesignerText.Get("DesignerText_side_MainWindow_MConfiguration_Text");
 			this.MProjectConfig.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.map_edit).View();
 			this.MProjectConfig.Name = "MProjectConfig";
 			this.MProjectConfig.ShortcutKeyDisplayString = "Ctrl+F10";
 			this.MProjectConfig.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(334, 22));
-			this.MProjectConfig.Text = "プロジェクト設定(&C)...";
+			this.MProjectConfig.Text = DesignerText.Get("DesignerText_side_MainWindow_MProjectConfig_Text");
 			this.MProjectConfig.Click += new global::System.EventHandler(this.ProjectConfig_Click);
 			this.MSysConfig.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.cog).View();
 			this.MSysConfig.Name = "MSysConfig";
 			this.MSysConfig.ShortcutKeyDisplayString = "Ctrl+F11";
 			this.MSysConfig.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(334, 22));
-			this.MSysConfig.Text = "エディタの設定(&E)...";
+			this.MSysConfig.Text = DesignerText.Get("DesignerText_side_MainWindow_MSysConfig_Text");
 			this.MSysConfig.Click += new global::System.EventHandler(this.MSysConfig_Click);
 			this.toolStripMenuItem14.Name = "toolStripMenuItem14";
 			this.toolStripMenuItem14.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(331, 6));
 			this.MResetProjRuntime.Name = "MResetProjRuntime";
 			this.MResetProjRuntime.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(334, 22));
-			this.MResetProjRuntime.Text = "現在のプロジェクトのランタイムを再設定(&R)...";
+			this.MResetProjRuntime.Text = DesignerText.Get("DesignerText_side_MainWindow_MResetProjRuntime_Text");
 			this.MResetProjRuntime.Click += new global::System.EventHandler(this.MResetProjRuntime_Click);
 			this.toolStripMenuItem20.Name = "toolStripMenuItem20";
 			this.toolStripMenuItem20.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(331, 6));
 			this.MReloadImage.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.refresh).View();
 			this.MReloadImage.Name = "MReloadImage";
 			this.MReloadImage.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(334, 22));
-			this.MReloadImage.Text = "チップ画像のリロード(&R)...";
+			this.MReloadImage.Text = DesignerText.Get("DesignerText_side_MainWindow_MReloadImage_Text");
 			this.MReloadImage.Click += new global::System.EventHandler(this.MReloadImage_Click);
 			this.MHelp.DropDownItems.AddRange(new global::System.Windows.Forms.ToolStripItem[]
 			{
@@ -1275,23 +1275,23 @@ namespace MasaoPlus
 			});
 			this.MHelp.Name = "MHelp";
 			this.MHelp.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(75, 22));
-			this.MHelp.Text = "ヘルプ(&H)";
+			this.MHelp.Text = DesignerText.Get("DesignerText_side_MainWindow_MHelp_Text");
 			this.InstalledRuntime.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.world_add).View();
 			this.InstalledRuntime.Name = "InstalledRuntime";
 			this.InstalledRuntime.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(226, 22));
-			this.InstalledRuntime.Text = "ランタイムマネージャ(&R)...";
+			this.InstalledRuntime.Text = DesignerText.Get("DesignerText_side_MainWindow_InstalledRuntime_Text");
 			this.InstalledRuntime.Click += new global::System.EventHandler(this.InstalledRuntime_Click);
 			this.toolStripMenuItem15.Name = "toolStripMenuItem15";
 			this.toolStripMenuItem15.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(223, 6));
 			this.MUpdateApp.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.refresh).View();
 			this.MUpdateApp.Name = "MUpdateApp";
 			this.MUpdateApp.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(226, 22));
-			this.MUpdateApp.Text = "最新版へアップデート(&U)";
+			this.MUpdateApp.Text = DesignerText.Get("DesignerText_side_MainWindow_MUpdateApp_Text");
 			this.MUpdateApp.Click += new global::System.EventHandler(this.MUpdateApp_Click);
 			this.MVersion.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.side1).View();
 			this.MVersion.Name = "MVersion";
 			this.MVersion.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(226, 22));
-			this.MVersion.Text = "バージョン情報(&A)...";
+			this.MVersion.Text = DesignerText.Get("DesignerText_side_MainWindow_MVersion_Text");
 			this.MVersion.Click += new global::System.EventHandler(this.MVersion_Click);
 			this.MainToolbar.Dock = global::System.Windows.Forms.DockStyle.None;
 			this.MainToolbar.Items.AddRange(new global::System.Windows.Forms.ToolStripItem[]
@@ -1318,21 +1318,21 @@ namespace MasaoPlus
 			this.MTNew.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTNew.Name = "MTNew";
 			this.MTNew.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTNew.Text = "新規作成";
+			this.MTNew.Text = DesignerText.Get("DesignerText_side_MainWindow_MTNew_Text");
 			this.MTNew.Click += new global::System.EventHandler(this.MNew_Click);
 			this.MTOpen.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.MTOpen.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.open).View();
 			this.MTOpen.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTOpen.Name = "MTOpen";
 			this.MTOpen.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTOpen.Text = "プロジェクトを開く";
+			this.MTOpen.Text = DesignerText.Get("DesignerText_side_MainWindow_MTOpen_Text");
 			this.MTOpen.Click += new global::System.EventHandler(this.MOpen_Click);
 			this.MTSave.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.MTSave.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.save).View();
 			this.MTSave.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTSave.Name = "MTSave";
 			this.MTSave.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTSave.Text = "上書き保存";
+			this.MTSave.Text = DesignerText.Get("DesignerText_side_MainWindow_MTSave_Text");
 			this.MTSave.Click += new global::System.EventHandler(this.MSave_Click);
 			this.toolStripSeparator1.Name = "toolStripSeparator1";
 			this.toolStripSeparator1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -1341,21 +1341,21 @@ namespace MasaoPlus
 			this.MTImgOut.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTImgOut.Name = "MTImgOut";
 			this.MTImgOut.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTImgOut.Text = "ステージ全体の画像を保存";
+			this.MTImgOut.Text = DesignerText.Get("DesignerText_side_MainWindow_MTImgOut_Text");
 			this.MTImgOut.Click += new global::System.EventHandler(this.MWriteStagePicture_Click);
 			this.MTOutput.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.MTOutput.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.page_white_code).View();
 			this.MTOutput.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTOutput.Name = "MTOutput";
 			this.MTOutput.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTOutput.Text = "HTML書き出し";
+			this.MTOutput.Text = DesignerText.Get("DesignerText_side_MainWindow_MTOutput_Text");
 			this.MTOutput.Click += new global::System.EventHandler(this.MWriteHTML_Click);
 			this.MTOutputJSON.DisplayStyle = global::System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.MTOutputJSON.Image = new IconImageView(DeviceDpi, global::MasaoPlus.Properties.Resources.page_white_code_red).View();
 			this.MTOutputJSON.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTOutputJSON.Name = "MTOutputJSON";
 			this.MTOutputJSON.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTOutputJSON.Text = "JSON書き出し";
+			this.MTOutputJSON.Text = DesignerText.Get("DesignerText_side_MainWindow_MTOutputJSON_Text");
 			this.MTOutputJSON.Click += new global::System.EventHandler(this.MWriteJSON_Click);
 			this.toolStripSeparator4.Name = "toolStripSeparator4";
 			this.toolStripSeparator4.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -1364,7 +1364,7 @@ namespace MasaoPlus
 			this.MTEditConfig.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTEditConfig.Name = "MTEditConfig";
 			this.MTEditConfig.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTEditConfig.Text = "エディタの設定";
+			this.MTEditConfig.Text = DesignerText.Get("DesignerText_side_MainWindow_MTEditConfig_Text");
 			this.MTEditConfig.Click += new global::System.EventHandler(this.MSysConfig_Click);
 			this.toolStripSeparator5.Name = "toolStripSeparator5";
 			this.toolStripSeparator5.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(6, 25));
@@ -1373,28 +1373,28 @@ namespace MasaoPlus
 			this.MTVersion.ImageTransparentColor = global::System.Drawing.Color.Magenta;
 			this.MTVersion.Name = "MTVersion";
 			this.MTVersion.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(23, 22));
-			this.MTVersion.Text = "バージョン情報";
+			this.MTVersion.Text = DesignerText.Get("DesignerText_side_MainWindow_MTVersion_Text");
 			this.MTVersion.Click += new global::System.EventHandler(this.MVersion_Click);
 			this.toolStripMenuItem9.Checked = true;
 			this.toolStripMenuItem9.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.toolStripMenuItem9.Name = "toolStripMenuItem9";
 			this.toolStripMenuItem9.ShortcutKeyDisplayString = "F3";
 			this.toolStripMenuItem9.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(247, 22));
-			this.toolStripMenuItem9.Text = "パターンチップレイヤー(&P)";
+			this.toolStripMenuItem9.Text = DesignerText.Get("DesignerText_side_MainWindow_toolStripMenuItem9_Text");
 			this.toolStripMenuItem10.Name = "toolStripMenuItem10";
 			this.toolStripMenuItem10.ShortcutKeyDisplayString = "F4";
 			this.toolStripMenuItem10.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(247, 22));
-			this.toolStripMenuItem10.Text = "背景チップレイヤー(&B)";
+			this.toolStripMenuItem10.Text = DesignerText.Get("DesignerText_side_MainWindow_toolStripMenuItem10_Text");
 			this.toolStripMenuItem11.Checked = true;
 			this.toolStripMenuItem11.CheckState = global::System.Windows.Forms.CheckState.Checked;
 			this.toolStripMenuItem11.Name = "toolStripMenuItem11";
 			this.toolStripMenuItem11.ShortcutKeyDisplayString = "F3";
 			this.toolStripMenuItem11.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(247, 22));
-			this.toolStripMenuItem11.Text = "パターンチップレイヤー(&P)";
+			this.toolStripMenuItem11.Text = DesignerText.Get("DesignerText_side_MainWindow_toolStripMenuItem11_Text");
 			this.toolStripMenuItem12.Name = "toolStripMenuItem12";
 			this.toolStripMenuItem12.ShortcutKeyDisplayString = "F4";
 			this.toolStripMenuItem12.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(247, 22));
-			this.toolStripMenuItem12.Text = "背景チップレイヤー(&B)";
+			this.toolStripMenuItem12.Text = DesignerText.Get("DesignerText_side_MainWindow_toolStripMenuItem12_Text");
 
 			this.GuiChipList.Dock = global::System.Windows.Forms.DockStyle.Fill;
 			this.GuiChipList.Location = new global::System.Drawing.Point(0, base.LogicalToDeviceUnits(20));

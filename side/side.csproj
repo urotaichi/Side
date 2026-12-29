@@ -181,6 +181,18 @@
   <ItemGroup>
     <EmbeddedResource Include="Dialogs\VersionInfo.resx" />
     <EmbeddedResource Include="MainWindow.resx" />
+    <EmbeddedResource Include="Properties\UiText.resx" />
+    <EmbeddedResource Include="Properties\UiText.en-US.resx" />
+    <EmbeddedResource Include="Properties\MainText.resx" />
+    <EmbeddedResource Include="Properties\MainText.en-US.resx" />
+    <EmbeddedResource Include="Properties\DesignerText.resx" />
+    <EmbeddedResource Include="Properties\DesignerText.en-US.resx" />
+    <EmbeddedResource Include="Properties\DialogText.resx" />
+    <EmbeddedResource Include="Properties\DialogText.en-US.resx" />
+    <EmbeddedResource Include="Properties\ControlsText.resx" />
+    <EmbeddedResource Include="Properties\ControlsText.en-US.resx" />
+    <EmbeddedResource Include="Properties\CoreText.resx" />
+    <EmbeddedResource Include="Properties\CoreText.en-US.resx" />
     <EmbeddedResource Include="UpdateSigningPublicKey.pem">
       <LogicalName>MasaoPlus.UpdateSigningPublicKey.pem</LogicalName>
     </EmbeddedResource>
@@ -192,7 +204,7 @@
     <PackageReference Include="famfamfam-silk" Version="1.0.0" />
     <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2">
-      <Version>1.0.4078.44</Version>
+      <Version>1.0.4443.33</Version>
     </PackageReference>
     <PackageReference Include="WindowsAPICodePack">
       <Version>8.0.15.2</Version>

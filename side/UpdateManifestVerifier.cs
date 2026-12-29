@@ -36,7 +36,7 @@ namespace MasaoPlus
                 uri.Scheme != Uri.UriSchemeHttps ||
                 !string.IsNullOrEmpty(uri.UserInfo))
             {
-                throw new InvalidOperationException("アップデート定義のURLはHTTPSである必要があります。");
+                throw new InvalidOperationException(CoreText.Get("Core146"));
             }
             return uri;
         }
@@ -54,21 +54,21 @@ namespace MasaoPlus
         {
             if (manifest == null || manifest.Length == 0 || manifest.LongLength > MaxManifestBytes)
             {
-                throw new InvalidDataException("アップデート定義のサイズが不正です。");
+                throw new InvalidDataException(CoreText.Get("Core147"));
             }
             if (signature == null || signature.Length == 0 || signature.LongLength > MaxSignatureBytes)
             {
-                throw new InvalidDataException("アップデート定義の署名が不正です。");
+                throw new InvalidDataException(CoreText.Get("Core148"));
             }
             using RSA rsa = RSA.Create();
             rsa.ImportFromPem(ReadPublicKeyPem());
             if (rsa.KeySize < 3072)
             {
-                throw new CryptographicException("アップデート署名の公開鍵は3072ビット以上である必要があります。");
+                throw new CryptographicException(CoreText.Get("Core149"));
             }
             if (!rsa.VerifyData(manifest, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pss))
             {
-                throw new CryptographicException("アップデート定義の署名を検証できませんでした。");
+                throw new CryptographicException(CoreText.Get("Core150"));
             }
 
             var settings = new XmlReaderSettings
@@ -81,7 +81,7 @@ namespace MasaoPlus
             using XmlReader reader = XmlReader.Create(input, settings);
             var serializer = new XmlSerializer(typeof(UpdateData));
             UpdateData updateData = serializer.Deserialize(reader) as UpdateData
-                ?? throw new InvalidDataException("アップデート定義の形式が不正です。");
+                ?? throw new InvalidDataException(CoreText.Get("Core151"));
             Validate(updateData);
             return updateData;
         }
@@ -92,7 +92,7 @@ namespace MasaoPlus
                 uri.Scheme != Uri.UriSchemeHttps ||
                 !string.IsNullOrEmpty(uri.UserInfo))
             {
-                throw new InvalidDataException("配布ファイルのURLはHTTPSである必要があります。");
+                throw new InvalidDataException(CoreText.Get("Core152"));
             }
             return uri;
         }
@@ -112,13 +112,13 @@ namespace MasaoPlus
             if (expectedSize <= 0 || expectedSize > MaxArtifactBytes ||
                 !Regex.IsMatch(expectedSha256 ?? "", "\\A[0-9a-fA-F]{64}\\z"))
             {
-                throw new InvalidDataException("署名済みアップデート定義に無効なサイズまたはハッシュ値があります。");
+                throw new InvalidDataException(CoreText.Get("Core153"));
             }
 
             var fileInfo = new FileInfo(path);
             if (!fileInfo.Exists || fileInfo.Length != expectedSize)
             {
-                throw new InvalidDataException("ダウンロードした配布ファイルのサイズが一致しません。");
+                throw new InvalidDataException(CoreText.Get("Core154"));
             }
 
             using var stream = File.OpenRead(path);
@@ -127,7 +127,7 @@ namespace MasaoPlus
             byte[] expectedHash = Convert.FromHexString(expectedSha256);
             if (!CryptographicOperations.FixedTimeEquals(actualHash, expectedHash))
             {
-                throw new CryptographicException("ダウンロードした配布ファイルのハッシュが一致しません。");
+                throw new CryptographicException(CoreText.Get("Core155"));
             }
         }
 
@@ -141,7 +141,7 @@ namespace MasaoPlus
                 double.IsInfinity(updateData.RequireLower) ||
                 updateData.RequireLower < 0)
             {
-                throw new InvalidDataException("アップデート定義のバージョン情報が不正です。");
+                throw new InvalidDataException(CoreText.Get("Core156"));
             }
 
             ValidateArtifactUri(updateData.Update);
@@ -155,19 +155,19 @@ namespace MasaoPlus
             if (size <= 0 || size > MaxArtifactBytes ||
                 !Regex.IsMatch(sha256 ?? "", "\\A[0-9a-fA-F]{64}\\z"))
             {
-                throw new InvalidDataException("配布ファイルのサイズまたはSHA-256が不正です。");
+                throw new InvalidDataException(CoreText.Get("Core157"));
             }
         }
 
         private static string ReadPublicKeyPem()
         {
             using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(PublicKeyResourceName)
-                ?? throw new InvalidOperationException("アップデート署名の公開鍵リソースが見つかりません。");
+                ?? throw new InvalidOperationException(CoreText.Get("Core158"));
             using var reader = new StreamReader(stream);
             string publicKeyPem = reader.ReadToEnd();
             if (!publicKeyPem.StartsWith("-----BEGIN PUBLIC KEY-----", StringComparison.Ordinal))
             {
-                throw new InvalidOperationException("side\\UpdateSigningPublicKey.pem にアップデート署名の公開鍵を設定してください。");
+                throw new InvalidOperationException(CoreText.Get("Core159"));
             }
             return publicKeyPem;
         }
