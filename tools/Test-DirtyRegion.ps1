@@ -125,6 +125,58 @@ try {
     Assert-PartialRedraw 'clear under large chip' { & $setCell 6 6 '.' }
     Assert-PartialRedraw 'multiple cells' { & $setCell 2 2 'b'; & $setCell 3 9 'a'; & $setCell 1 1 '.' }
     Assert-PartialRedraw 'no change' { }
+
+    # 画面合成は表示範囲だけを処理し、残りは表示される時に合成する。
+    $designerType.GetMethod('UpdateForegroundBuffer').Invoke($designer, $null)
+    $source2 = Get-Value $designer 'ForeLayerBmp'
+    $composed = Get-Value $designer 'ForegroundBuffer'
+    Set-Value $designer 'ForegroundBuffer' ([Drawing.Bitmap]::new($source2.Width, $source2.Height, [Drawing.Imaging.PixelFormat]::Format24bppRgb))
+    $composed.Dispose()
+    $composed = Get-Value $designer 'ForegroundBuffer'
+    $stale = Get-Value $designer 'staleBufferRegion'
+    $all = [Drawing.Rectangle]::new(0, 0, $composed.Width, $composed.Height)
+    $compose = $designerType.GetMethod('ComposeBuffer', $flags)
+    function Invoke-Compose([Drawing.Rectangle]$rect) { [void]$compose.Invoke($designer, [object[]]@($rect)) }
+    function Reset-Stale { $stale.MakeEmpty(); $stale.Union($all) }
+    Reset-Stale
+    Invoke-Compose $all
+    $expected = Get-Pixels $composed
+
+    $graphics = [Drawing.Graphics]::FromImage($composed)
+    $graphics.Clear([Drawing.Color]::Lime)
+    $graphics.Dispose()
+    Reset-Stale
+    Invoke-Compose ([Drawing.Rectangle]::new(37, 41, 200, 150))
+    if ($composed.GetPixel($all.Width - 1, $all.Height - 1).ToArgb() -ne [Drawing.Color]::Lime.ToArgb()) { throw 'Composed outside the visible area.' }
+    if ($composed.GetPixel(37, 41).ToArgb() -eq [Drawing.Color]::Lime.ToArgb()) { throw 'Visible area was not composed.' }
+    Invoke-Compose ([Drawing.Rectangle]::new(150, 100, 300, 250))
+    Invoke-Compose $all
+    if ($expected -cne (Get-Pixels $composed)) { throw 'Incremental composition differs from full composition.' }
+
+    # スクロール位置を指定して実際のOnPaintを呼び、2つの転送方式が一致することを確認する。
+    Set-Value $state '_Background' ([Drawing.Color]::White)
+    $draw = Get-Value $config 'draw'
+    Set-Value $draw 'UseBufferingDraw' $true
+    Set-Value $draw 'DrawGrid' $false
+    Set-Value $draw 'ZoomIndex' ([double]1)
+    $mapPoint = $state.GetType().GetField('MapPoint', $flags)
+    $designer.Size = [Drawing.Size]::new(300, 200)
+    $onPaint = $designerType.GetMethod('OnPaint', $flags)
+    function Get-Painted([bool]$memory, [Drawing.Point]$scroll) {
+        Set-Value $draw 'UseBufferingMemoryDraw' $memory
+        $mapPoint.SetValue($state, $scroll)
+        $target = [Drawing.Bitmap]::new(300, 200, [Drawing.Imaging.PixelFormat]::Format32bppRgb)
+        $g = [Drawing.Graphics]::FromImage($target)
+        $paint = [Windows.Forms.PaintEventArgs]::new($g, [Drawing.Rectangle]::new(0, 0, 300, 200))
+        [void]$onPaint.Invoke($designer, [object[]]@($paint))
+        $g.Dispose()
+        $result = Get-Pixels $target
+        $target.Dispose()
+        return $result
+    }
+    foreach ($scroll in [Drawing.Point]::new(0, 0), [Drawing.Point]::new(131, 87), [Drawing.Point]::new(340, 280)) {
+        if ((Get-Painted $false $scroll) -cne (Get-Painted $true $scroll)) { throw "Memory draw differs at $scroll." }
+    }
 } finally {
     Set-Value $designer 'DrawChipOrig' $null
     $designer.Dispose()
