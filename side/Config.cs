@@ -81,7 +81,7 @@ namespace MasaoPlus
 
         public class LocalSystem
         {
-            public string UiLanguage = "ja-JP";
+            public string UiLanguage = Localization.GetDefaultLanguage();
 
             [XmlIgnore]
             public Encoding FileEncoding = Encoding.UTF8;

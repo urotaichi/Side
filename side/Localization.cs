@@ -9,6 +9,19 @@ namespace MasaoPlus
             "MasaoPlus.Properties.UiText",
             typeof(Localization).Assembly);
 
+        // SetLanguageでCurrentUICultureを書き換える前の、Windowsの表示言語を保持する
+        private static readonly CultureInfo SystemCulture;
+
+        static Localization()
+        {
+            SystemCulture = CultureInfo.CurrentUICulture;
+        }
+
+        public static string GetDefaultLanguage()
+        {
+            return SystemCulture.TwoLetterISOLanguageName == "ja" ? "ja-JP" : "en-US";
+        }
+
         public static string NormalizeLanguage(string language)
         {
             return language == "en-US" ? "en-US" : "ja-JP";
