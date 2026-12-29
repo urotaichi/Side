@@ -643,21 +643,21 @@ namespace MasaoPlus
                         string text;
                         if (foreground)
                         {
-                            text = Global.cpd.EditingMap[num].Split(',')[num2];
+                            text = Global.cpd.EditingMap.GetCell(num, num2, true, 1);
                         }
                         else
                         {
-                            text = Global.cpd.EditingLayers[layerIndex][num].Split(',')[num2];
+                            text = Global.cpd.EditingLayers[layerIndex].GetCell(num, num2, true, 1);
                         }
                         if (
                             (!Global.state.UseBuffered
                                 || (
                                     (!foreground
                                         || ForePrevDrawn == null
-                                        || !(ForePrevDrawn[num].Split(',')[num2] == text)
+                                        || !(ForePrevDrawn.GetCell(num, num2, true, 1) == text)
                                     ) && (foreground
                                         || BackPrevDrawn == null
-                                        || !(BackPrevDrawn[num].Split(',')[num2] == text)
+                                        || !(BackPrevDrawn.GetCell(num, num2, true, 1) == text)
                                     )
                                    )
                             ) && (!Global.config.draw.SkipFirstChip
@@ -712,26 +712,26 @@ namespace MasaoPlus
                         {
                             if (Global.state.MapEditMode)
                             {
-                                text = Global.cpd.EditingMap[num].Substring(num2 * MapSize.bytesize, MapSize.bytesize);
+                                text = Global.cpd.EditingMap.GetCell(num, num2, false, MapSize.bytesize);
                             }
                             else
                             {
-                                text = Global.cpd.EditingMap[num].Substring(num2 * StageSize.bytesize, StageSize.bytesize);
+                                text = Global.cpd.EditingMap.GetCell(num, num2, false, StageSize.bytesize);
                             }
                         }
                         else
                         {
-                            text = Global.cpd.EditingLayer[num].Substring(num2 * LayerSize.bytesize, LayerSize.bytesize);
+                            text = Global.cpd.EditingLayer.GetCell(num, num2, false, LayerSize.bytesize);
                         }
                         if (
                             (!Global.state.UseBuffered
                                 || (
                                     (!foreground
                                         || ForePrevDrawn == null
-                                        || !(ForePrevDrawn[num].Substring(Global.state.MapEditMode ? (num2 * MapSize.bytesize) : (num2 * StageSize.bytesize), Global.state.MapEditMode ? MapSize.bytesize : StageSize.bytesize) == text)
+                                        || !(ForePrevDrawn.GetCell(num, num2, false, Global.state.MapEditMode ? MapSize.bytesize : StageSize.bytesize) == text)
                                      ) && (foreground
                                         || BackPrevDrawn == null
-                                        || !(BackPrevDrawn[num].Substring(num2 * LayerSize.bytesize, LayerSize.bytesize) == text)
+                                        || !(BackPrevDrawn.GetCell(num, num2, false, LayerSize.bytesize) == text)
                                      )
                                     )
                             ) && (!Global.config.draw.SkipFirstChip
@@ -1478,41 +1478,16 @@ namespace MasaoPlus
                         [
                     Environment.NewLine
                         ], StringSplitOptions.None);
-                        ChipsData cd = default;
-                        Point point = new(0, 0);
+                        int clipboardRow = 0;
+                        LayerObject target = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+                        bool use3rd = Global.state.Use3rdMapDataCurrently;
+                        int chipWidth = Global.state.GetCByte;
                         for (int j = rectangle.Top; j < rectangle.Bottom; j++)
                         {
-                            point.X = 0;
-                            if (Global.state.Use3rdMapDataCurrently)
+                            if (j >= 0 && j < Global.state.GetCSSize.y)
                             {
-                                string[] array2 = PutItemTextCodeStart(j);
-                                if (array2 != null)
-                                {
-                                    string[] arr = array[point.Y].Split(',');
-                                    for (int k = rectangle.Left; k < rectangle.Right; k++)
-                                    {
-                                        cd.code = arr[point.X];
-                                        PutItemText(ref array2, new Point(k, j), cd);
-                                        point.X++;
-                                    }
-                                    PutItemTextEnd(array2, j);
-                                    point.Y++;
-                                }
-                            }
-                            else
-                            {
-                                char[] array2 = PutItemTextStart(j);
-                                if (array2 != null)
-                                {
-                                    for (int k = rectangle.Left; k < rectangle.Right; k++)
-                                    {
-                                        cd.character = array[point.Y].Substring(point.X * Global.state.GetCByte, Global.state.GetCByte);
-                                        PutItemText(ref array2, new Point(k, j), cd);
-                                        point.X++;
-                                    }
-                                    PutItemTextEnd(array2, j);
-                                    point.Y++;
-                                }
+                                PasteChipRow(target, j, rectangle.Left, rectangle.Width, array[clipboardRow], Global.state.GetCSSize.x, use3rd, chipWidth);
+                                clipboardRow++;
                             }
                         }
                         Global.MainWnd.CopyPasteInit();
@@ -1910,28 +1885,9 @@ namespace MasaoPlus
                                 {
                                     for (int i = rectangle.Top; i <= rectangle.Bottom; i++)
                                     {
-                                        if (Global.state.Use3rdMapDataCurrently)
-                                        {
-                                            if (Global.state.EditingForeground)
-                                            {
-                                                stringBuilder.Append(string.Join(",", Global.cpd.EditingMap[i].Split(',').Skip(rectangle.Left).Take(rectangle.Width + 1)));
-                                            }
-                                            else
-                                            {
-                                                stringBuilder.Append(string.Join(",", Global.cpd.EditingLayer[i].Split(',').Skip(rectangle.Left).Take(rectangle.Width + 1)));
-                                            }
-                                        }
-                                        else
-                                        {
-                                            if (Global.state.EditingForeground)
-                                            {
-                                                stringBuilder.Append(Global.cpd.EditingMap[i].AsSpan(rectangle.Left * Global.state.GetCByte, (rectangle.Width + 1) * Global.state.GetCByte));
-                                            }
-                                            else
-                                            {
-                                                stringBuilder.Append(Global.cpd.EditingLayer[i].AsSpan(rectangle.Left * Global.state.GetCByte, (rectangle.Width + 1) * Global.state.GetCByte));
-                                            }
-                                        }
+                                        bool use3rd = Global.state.Use3rdMapDataCurrently;
+                                        LayerObject source = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+                                        stringBuilder.Append(CopyChipRow(source, i, rectangle.Left, rectangle.Width + 1, use3rd, Global.state.GetCByte));
                                         if (i != rectangle.Bottom)
                                         {
                                             stringBuilder.AppendLine();
@@ -1949,45 +1905,23 @@ namespace MasaoPlus
                                 if (CopyPaste == CopyPasteTool.Cut)
                                 {
                                     Global.MainWnd.UpdateStatus(CoreText.Get("Core084"));
+                                    LayerObject target = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+                                    bool use3rd = Global.state.Use3rdMapDataCurrently;
+                                    int chipWidth = Global.state.GetCByte;
+                                    ChipsData empty = Global.state.EditingForeground ? Global.cpd.Mapchip[0] : Global.cpd.Layerchip[0];
                                     for (int j = rectangle.Top; j <= rectangle.Bottom; j++)
                                     {
-                                        if (Global.state.Use3rdMapDataCurrently)
+                                        if (j >= 0 && j < Global.state.GetCSSize.y)
                                         {
-                                            string[] array = PutItemTextCodeStart(j);
-                                            if (array != null)
+                                            string[] cells = target.GetCells(j, use3rd, chipWidth);
+                                            for (int k = rectangle.Left; k <= rectangle.Right; k++)
                                             {
-                                                for (int k = rectangle.Left; k <= rectangle.Right; k++)
+                                                if (!StageText.IsOverflow(new Point(k, j)))
                                                 {
-                                                    if (Global.state.EditingForeground)
-                                                    {
-                                                        PutItemText(ref array, new Point(k, j), Global.cpd.Mapchip[0]);
-                                                    }
-                                                    else
-                                                    {
-                                                        PutItemText(ref array, new Point(k, j), Global.cpd.Layerchip[0]);
-                                                    }
+                                                    cells[k] = use3rd ? empty.code : empty.character.Substring(0, chipWidth);
                                                 }
-                                                PutItemTextEnd(array, j);
                                             }
-                                        }
-                                        else
-                                        {
-                                            char[] array = PutItemTextStart(j);
-                                            if (array != null)
-                                            {
-                                                for (int k = rectangle.Left; k <= rectangle.Right; k++)
-                                                {
-                                                    if (Global.state.EditingForeground)
-                                                    {
-                                                        PutItemText(ref array, new Point(k, j), Global.cpd.Mapchip[0]);
-                                                    }
-                                                    else
-                                                    {
-                                                        PutItemText(ref array, new Point(k, j), Global.cpd.Layerchip[0]);
-                                                    }
-                                                }
-                                                PutItemTextEnd(array, j);
-                                            }
+                                            target.SetCells(j, cells, use3rd, chipWidth);
                                         }
                                     }
                                     StageSourceToDrawBuffer();
@@ -2229,11 +2163,33 @@ namespace MasaoPlus
             {
                 return null;
             }
+
             if (Global.state.EditingForeground)
             {
-                return Global.cpd.EditingMap[Y].Split(',');
+                return Global.cpd.EditingMap.GetCells(Y, true, 1);
             }
-            return Global.cpd.EditingLayer[Y].Split(',');
+            return Global.cpd.EditingLayer.GetCells(Y, true, 1);
+        }
+
+        internal static string CopyChipRow(LayerObject source, int y, int left, int width, bool use3rd, int chipWidth)
+        {
+            string[] cells = source.GetCells(y, use3rd, chipWidth);
+            if (!use3rd && (left < 0 || left + width > cells.Length))
+                throw new IndexOutOfRangeException();
+            return string.Join(use3rd ? "," : "", cells.Skip(left).Take(width));
+        }
+
+        internal static void PasteChipRow(LayerObject target, int y, int left, int width, string text, int stageWidth, bool use3rd, int chipWidth)
+        {
+            string[] cells = target.GetCells(y, use3rd, chipWidth);
+            string[] pasted = use3rd ? text.Split(',') : null;
+            for (int x = 0; x < width; x++)
+            {
+                int targetX = left + x;
+                if (targetX >= 0 && targetX < stageWidth)
+                    cells[targetX] = use3rd ? pasted[x] : text.Substring(x * chipWidth, chipWidth);
+            }
+            target.SetCells(y, cells, use3rd, chipWidth);
         }
 
         public static char[] PutItemTextStart(int Y)
@@ -2251,13 +2207,12 @@ namespace MasaoPlus
 
         public static void PutItemTextEnd(string[] item, int Y)
         {
-            string result = string.Join(",", item);
             if (Global.state.EditingForeground)
             {
-                Global.cpd.EditingMap[Y] = result;
+                Global.cpd.EditingMap.SetCells(Y, item, true, 1);
                 return;
             }
-            Global.cpd.EditingLayer[Y] = result;
+            Global.cpd.EditingLayer.SetCells(Y, item, true, 1);
         }
 
         public static void PutItemTextEnd(char[] item, int Y)
@@ -2296,39 +2251,9 @@ namespace MasaoPlus
             if (Global.state.MapEditMode && cd.character.Equals(stageChar)
                 || !Global.state.MapEditMode && (!Global.cpd.project.Use3rdMapData && cd.character.Equals(stageChar)
                     || Global.cpd.project.Use3rdMapData && cd.code == stageChar)) return;
-            if (Global.state.Use3rdMapDataCurrently)
-            {
-                if (Global.state.EditingForeground)
-                {
-                    string[] array = Global.cpd.EditingMap[MapPos.Y].Split(',');
-                    array[MapPos.X] = cd.code;
-                    Global.cpd.EditingMap[MapPos.Y] = string.Join(",", array);
-                }
-                else
-                {
-                    string[] array2 = Global.cpd.EditingLayer[MapPos.Y].Split(',');
-                    array2[MapPos.X] = cd.code;
-                    Global.cpd.EditingLayer[MapPos.Y] = string.Join(",", array2);
-                }
-            }
-            else
-            {
-                for (int i = 0; i < Global.state.GetCByte; i++)
-                {
-                    if (Global.state.EditingForeground)
-                    {
-                        char[] array = Global.cpd.EditingMap[MapPos.Y].ToCharArray();
-                        array[MapPos.X * Global.state.GetCByte + i] = cd.character[i];
-                        Global.cpd.EditingMap[MapPos.Y] = new string(array);
-                    }
-                    else
-                    {
-                        char[] array2 = Global.cpd.EditingLayer[MapPos.Y].ToCharArray();
-                        array2[MapPos.X * Global.state.GetCByte + i] = cd.character[i];
-                        Global.cpd.EditingLayer[MapPos.Y] = new string(array2);
-                    }
-                }
-            }
+            LayerObject layer = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+            bool use3rd = Global.state.Use3rdMapDataCurrently;
+            layer.SetCell(MapPos.Y, MapPos.X, use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte), use3rd, Global.state.GetCByte);
             Size chipsize = Global.cpd.runtime.Definitions.ChipSize;
             if (Global.state.EditingForeground)
             { // 標準レイヤー
@@ -2926,11 +2851,9 @@ namespace MasaoPlus
                 }
                 if (Global.state.EditingForeground)
                 {
-                    if (Global.state.Use3rdMapDataCurrently) return Global.cpd.EditingMap[p.Y].Split(',')[p.X];
-                    else return Global.cpd.EditingMap[p.Y].Substring(p.X * Global.state.GetCByte, Global.state.GetCByte);
+                    return Global.cpd.EditingMap.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
                 }
-                if (Global.cpd.project.Use3rdMapData) return Global.cpd.EditingLayer[p.Y].Split(',')[p.X];
-                else return Global.cpd.EditingLayer[p.Y].Substring(p.X * Global.state.GetCByte, Global.state.GetCByte);
+                return Global.cpd.EditingLayer.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
             }
         }
 

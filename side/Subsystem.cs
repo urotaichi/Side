@@ -1159,9 +1159,9 @@ namespace MasaoPlus
             sb.AppendLine("\t\t\t\t\t\t\"type\": \"main\",");
             if (Global.config.localSystem.OutPutInititalSourceCode || MainStageText.Source != Global.cpd.project.Config.PatternImage) sb.AppendLine($"\t\t\t\t\t\t\"src\": \"{MainStageText.Source}\",");
             sb.AppendLine("\t\t\t\t\t\t\"map\": [");
-            foreach (string value in MainStageText)
+            for (int row = 0; row < MainStageText.Length; row++)
             {
-                var t = value.Split(',');
+                var t = MainStageText.GetCells(row, true, 1);
                 for (int i = 0; i < t.Length; i++)
                 {
                     if (!int.TryParse(t[i], out int _)) t[i] = $"\"{t[i]}\"";
@@ -1178,9 +1178,9 @@ namespace MasaoPlus
             sb.AppendLine("\t\t\t\t\t\t\"type\": \"mapchip\",");
             if (Global.config.localSystem.OutPutInititalSourceCode || layerObject.Source != Global.cpd.project.Config.LayerImage) sb.AppendLine($"\t\t\t\t\t\t\"src\": \"{layerObject.Source}\",");
             sb.AppendLine("\t\t\t\t\t\t\"map\": [");
-            foreach (string value in layerObject)
+            for (int row = 0; row < layerObject.Length; row++)
             {
-                sb.AppendLine($"\t\t\t\t\t\t\t[{value}],");
+                sb.AppendLine($"\t\t\t\t\t\t\t[{string.Join(",", layerObject.GetCells(row, true, 1))}],");
             }
             sb.AppendLine("\t\t\t\t\t\t]");
             sb.AppendLine("\t\t\t\t\t},");

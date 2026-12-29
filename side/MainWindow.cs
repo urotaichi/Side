@@ -418,13 +418,11 @@ namespace MasaoPlus
                 string text;
                 if (Global.state.EditingForeground)
                 {
-                    if (Global.state.Use3rdMapDataCurrently) text = Global.cpd.EditingMap[p.Y].Split(',')[p.X];
-                    else text = Global.cpd.EditingMap[p.Y].Substring(p.X * num, num);
+                    text = Global.cpd.EditingMap.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, num);
                 }
                 else
                 {
-                    if (Global.cpd.project.Use3rdMapData) text = Global.cpd.EditingLayer[p.Y].Split(',')[p.X];
-                    else text = Global.cpd.EditingLayer[p.Y].Substring(p.X * num, num);
+                    text = Global.cpd.EditingLayer.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, num);
                 }
                 ChipsData chipsData;
                 if (Global.state.MapEditMode)
@@ -721,7 +719,9 @@ namespace MasaoPlus
             {
                 if (MainEditor.CanConvertTextSource())
                 {
-                    LayerObject clonedText = [.. (string[])MainEditor.StageTextEditor.Lines.Clone()];
+                    LayerObject clonedText = [.. MainEditor.StageTextEditor.Lines];
+                    clonedText.Configure(Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
+                    clonedText.Source = (Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer).Source;
                     if (Global.state.EditingForeground)
                     {
                         switch (Global.state.EdittingStage)

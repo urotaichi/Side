@@ -111,7 +111,7 @@ namespace MasaoPlus.Controls
                         {
                             ptr = (byte*)(void*)bitmapData.Scan0;
                             int num2 = i * 3 + bitmapData.Stride * j;
-                            string key = Global.cpd.EditingMap[j].Substring(i * Global.cpd.runtime.Definitions.MapSize.bytesize, Global.cpd.runtime.Definitions.MapSize.bytesize);
+                            string key = Global.cpd.EditingMap.GetCell(j, i, false, Global.cpd.runtime.Definitions.MapSize.bytesize);
                             if (dictionary.TryGetValue(key, out ChipsData value))
                             {
                                 ChipsData chipsData = value;
@@ -154,22 +154,22 @@ namespace MasaoPlus.Controls
                             {
                                 if (Global.cpd.project.Use3rdMapData)
                                 {
-                                    key = Global.cpd.EditingMap[j].Split(',')[i];
+                                    key = Global.cpd.EditingMap.GetCell(j, i, true, 1);
                                 }
                                 else
                                 {
-                                    key = Global.cpd.EditingMap[j].Substring(i * Global.cpd.runtime.Definitions.StageSize.bytesize, Global.cpd.runtime.Definitions.StageSize.bytesize);
+                                    key = Global.cpd.EditingMap.GetCell(j, i, false, Global.cpd.runtime.Definitions.StageSize.bytesize);
                                 }
                             }
                             else
                             {
                                 if (Global.cpd.project.Use3rdMapData)
                                 {
-                                    key = Global.cpd.EditingLayer[j].Split(',')[i];
+                                    key = Global.cpd.EditingLayer.GetCell(j, i, true, 1);
                                 }
                                 else
                                 {
-                                    key = Global.cpd.EditingLayer[j].Substring(i * Global.cpd.runtime.Definitions.LayerSize.bytesize, Global.cpd.runtime.Definitions.LayerSize.bytesize);
+                                    key = Global.cpd.EditingLayer.GetCell(j, i, false, Global.cpd.runtime.Definitions.LayerSize.bytesize);
                                 }
                             }
                             if (dictionary.TryGetValue(key, out ChipsData value))

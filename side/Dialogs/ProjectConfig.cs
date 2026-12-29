@@ -115,12 +115,12 @@ namespace MasaoPlus.Dialogs
             Global.cpd.project.Config.UseWorldmap = UseWorldmap.Checked;
             if (!Global.cpd.runtime.Definitions.Package.Contains("28"))
             {
-                void ResizeY(Runtime.DefinedData.StageSizeData beforesize, decimal after, ref string[] data, string nullcode)
+                void ResizeY(Runtime.DefinedData.StageSizeData beforesize, decimal after, LayerObject data, string nullcode)
                 {
                     int height = (int)after;
                     if (beforesize.y != height)
                     {
-                        Array.Resize(ref data, height);
+                        data.Resize(height);
                         if (beforesize.y < height)
                         {
                             var array = new string[beforesize.x];
@@ -136,7 +136,7 @@ namespace MasaoPlus.Dialogs
                         }
                     }
                 }
-                void ResizeX(int before, decimal after, ref string[] data, string nullcode)
+                void ResizeX(int before, decimal after, LayerObject data, string nullcode)
                 {
                     int width = (int)after;
                     if (before < width)
@@ -221,14 +221,14 @@ namespace MasaoPlus.Dialogs
                         MapSize4Width.Value = Global.state.DefaultStageSize.Width;
                         MapSize4Height.Value = Global.state.DefaultStageSize.Height;
                         var nullcode = Global.cpd.Mapchip[0].code;
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize, MapSizeHeight.Value, ref Global.cpd.project.StageData.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize.x, MapSizeWidth.Value, ref Global.cpd.project.StageData.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize2, MapSize2Height.Value, ref Global.cpd.project.StageData2.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize2.x, MapSize2Width.Value, ref Global.cpd.project.StageData2.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize3, MapSize3Height.Value, ref Global.cpd.project.StageData3.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize3.x, MapSize3Width.Value, ref Global.cpd.project.StageData3.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize4, MapSize4Height.Value, ref Global.cpd.project.StageData4.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize4.x, MapSize4Width.Value, ref Global.cpd.project.StageData4.Strings, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize, MapSizeHeight.Value, Global.cpd.project.StageData, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize.x, MapSizeWidth.Value, Global.cpd.project.StageData, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize2, MapSize2Height.Value, Global.cpd.project.StageData2, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize2.x, MapSize2Width.Value, Global.cpd.project.StageData2, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize3, MapSize3Height.Value, Global.cpd.project.StageData3, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize3.x, MapSize3Width.Value, Global.cpd.project.StageData3, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize4, MapSize4Height.Value, Global.cpd.project.StageData4, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize4.x, MapSize4Width.Value, Global.cpd.project.StageData4, nullcode);
                         Project.Convert2ndMapData(Global.cpd.project.StageData, Global.cpd.runtime.Definitions.StageSize.bytesize);
                         Project.Convert2ndMapData(Global.cpd.project.StageData2, Global.cpd.runtime.Definitions.StageSize.bytesize);
                         Project.Convert2ndMapData(Global.cpd.project.StageData3, Global.cpd.runtime.Definitions.StageSize.bytesize);
@@ -244,14 +244,14 @@ namespace MasaoPlus.Dialogs
                         if (Global.cpd.project.Runtime.Definitions.LayerSize.bytesize != 0)
                         {
                             nullcode = Global.cpd.Layerchip[0].code;
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize, MapSizeHeight.Value, ref Global.cpd.project.LayerData[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize.x, MapSizeWidth.Value, ref Global.cpd.project.LayerData[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize2, MapSize2Height.Value, ref Global.cpd.project.LayerData2[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize2.x, MapSize2Width.Value, ref Global.cpd.project.LayerData2[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize3, MapSize3Height.Value, ref Global.cpd.project.LayerData3[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize3.x, MapSize3Width.Value, ref Global.cpd.project.LayerData3[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize4, MapSize4Height.Value, ref Global.cpd.project.LayerData4[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize4.x, MapSize4Width.Value, ref Global.cpd.project.LayerData4[0].Strings, nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize, MapSizeHeight.Value, Global.cpd.project.LayerData[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize.x, MapSizeWidth.Value, Global.cpd.project.LayerData[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize2, MapSize2Height.Value, Global.cpd.project.LayerData2[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize2.x, MapSize2Width.Value, Global.cpd.project.LayerData2[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize3, MapSize3Height.Value, Global.cpd.project.LayerData3[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize3.x, MapSize3Width.Value, Global.cpd.project.LayerData3[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize4, MapSize4Height.Value, Global.cpd.project.LayerData4[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize4.x, MapSize4Width.Value, Global.cpd.project.LayerData4[0], nullcode);
                             Project.Convert2ndMapData(Global.cpd.project.LayerData[0], Global.cpd.runtime.Definitions.LayerSize.bytesize);
                             Project.Convert2ndMapData(Global.cpd.project.LayerData2[0], Global.cpd.runtime.Definitions.LayerSize.bytesize);
                             Project.Convert2ndMapData(Global.cpd.project.LayerData3[0], Global.cpd.runtime.Definitions.LayerSize.bytesize);
@@ -314,14 +314,14 @@ namespace MasaoPlus.Dialogs
                     else
                     {
                         var nullcode = Global.cpd.Mapchip[0].code;
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize, MapSizeHeight.Value, ref Global.cpd.project.StageData.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize.x, MapSizeWidth.Value, ref Global.cpd.project.StageData.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize2, MapSize2Height.Value, ref Global.cpd.project.StageData2.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize2.x, MapSize2Width.Value, ref Global.cpd.project.StageData2.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize3, MapSize3Height.Value, ref Global.cpd.project.StageData3.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize3.x, MapSize3Width.Value, ref Global.cpd.project.StageData3.Strings, nullcode);
-                        ResizeY(Global.cpd.runtime.Definitions.StageSize4, MapSize4Height.Value, ref Global.cpd.project.StageData4.Strings, nullcode);
-                        ResizeX(Global.cpd.runtime.Definitions.StageSize4.x, MapSize4Width.Value, ref Global.cpd.project.StageData4.Strings, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize, MapSizeHeight.Value, Global.cpd.project.StageData, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize.x, MapSizeWidth.Value, Global.cpd.project.StageData, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize2, MapSize2Height.Value, Global.cpd.project.StageData2, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize2.x, MapSize2Width.Value, Global.cpd.project.StageData2, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize3, MapSize3Height.Value, Global.cpd.project.StageData3, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize3.x, MapSize3Width.Value, Global.cpd.project.StageData3, nullcode);
+                        ResizeY(Global.cpd.runtime.Definitions.StageSize4, MapSize4Height.Value, Global.cpd.project.StageData4, nullcode);
+                        ResizeX(Global.cpd.runtime.Definitions.StageSize4.x, MapSize4Width.Value, Global.cpd.project.StageData4, nullcode);
                         setSize(ref Global.cpd.runtime.Definitions.StageSize.y, MapSizeHeight.Value);
                         setSize(ref Global.cpd.runtime.Definitions.StageSize.x, MapSizeWidth.Value);
                         setSize(ref Global.cpd.runtime.Definitions.StageSize2.y, MapSize2Height.Value);
@@ -333,14 +333,14 @@ namespace MasaoPlus.Dialogs
                         if (Global.cpd.project.Runtime.Definitions.LayerSize.bytesize != 0)
                         {
                             nullcode = Global.cpd.Layerchip[0].code;
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize, MapSizeHeight.Value, ref Global.cpd.project.LayerData[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize.x, MapSizeWidth.Value, ref Global.cpd.project.LayerData[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize2, MapSize2Height.Value, ref Global.cpd.project.LayerData2[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize2.x, MapSize2Width.Value, ref Global.cpd.project.LayerData2[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize3, MapSize3Height.Value, ref Global.cpd.project.LayerData3[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize3.x, MapSize3Width.Value, ref Global.cpd.project.LayerData3[0].Strings, nullcode);
-                            ResizeY(Global.cpd.runtime.Definitions.LayerSize4, MapSize4Height.Value, ref Global.cpd.project.LayerData4[0].Strings, nullcode);
-                            ResizeX(Global.cpd.runtime.Definitions.LayerSize4.x, MapSize4Width.Value, ref Global.cpd.project.LayerData4[0].Strings, nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize, MapSizeHeight.Value, Global.cpd.project.LayerData[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize.x, MapSizeWidth.Value, Global.cpd.project.LayerData[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize2, MapSize2Height.Value, Global.cpd.project.LayerData2[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize2.x, MapSize2Width.Value, Global.cpd.project.LayerData2[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize3, MapSize3Height.Value, Global.cpd.project.LayerData3[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize3.x, MapSize3Width.Value, Global.cpd.project.LayerData3[0], nullcode);
+                            ResizeY(Global.cpd.runtime.Definitions.LayerSize4, MapSize4Height.Value, Global.cpd.project.LayerData4[0], nullcode);
+                            ResizeX(Global.cpd.runtime.Definitions.LayerSize4.x, MapSize4Width.Value, Global.cpd.project.LayerData4[0], nullcode);
                             setSize(ref Global.cpd.runtime.Definitions.LayerSize.y, MapSizeHeight.Value);
                             setSize(ref Global.cpd.runtime.Definitions.LayerSize.x, MapSizeWidth.Value);
                             setSize(ref Global.cpd.runtime.Definitions.LayerSize2.y, MapSize2Height.Value);

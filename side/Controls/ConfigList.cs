@@ -1067,7 +1067,7 @@ namespace MasaoPlus.Controls
 
         private static void ResizeMapData(int originalHeight)
         {
-            Array.Resize(ref Global.cpd.project.MapData.Strings, Global.cpd.runtime.Definitions.MapSize.y);
+            Global.cpd.project.MapData.Resize(Global.cpd.runtime.Definitions.MapSize.y);
             for (int i = 0; i < Global.cpd.runtime.Definitions.MapSize.y; i++)
             {
                 int paddingNeeded = i < originalHeight
@@ -1085,10 +1085,10 @@ namespace MasaoPlus.Controls
         {
             string nullcode = Global.cpd.Mapchip[0].code;
 
-            ResizeStageData(ref Global.cpd.project.StageData.Strings, ref Global.cpd.project.Runtime.Definitions.StageSize, nullcode);
-            ResizeStageData(ref Global.cpd.project.StageData2.Strings, ref Global.cpd.project.Runtime.Definitions.StageSize2, nullcode);
-            ResizeStageData(ref Global.cpd.project.StageData3.Strings, ref Global.cpd.project.Runtime.Definitions.StageSize3, nullcode);
-            ResizeStageData(ref Global.cpd.project.StageData4.Strings, ref Global.cpd.project.Runtime.Definitions.StageSize4, nullcode);
+            ResizeStageData(Global.cpd.project.StageData, ref Global.cpd.project.Runtime.Definitions.StageSize, nullcode);
+            ResizeStageData(Global.cpd.project.StageData2, ref Global.cpd.project.Runtime.Definitions.StageSize2, nullcode);
+            ResizeStageData(Global.cpd.project.StageData3, ref Global.cpd.project.Runtime.Definitions.StageSize3, nullcode);
+            ResizeStageData(Global.cpd.project.StageData4, ref Global.cpd.project.Runtime.Definitions.StageSize4, nullcode);
 
             if (Global.cpd.project.Runtime.Definitions.LayerSize.bytesize != 0)
             {
@@ -1096,18 +1096,18 @@ namespace MasaoPlus.Controls
             }
         }
 
-        private static void ResizeStageData(ref string[] data, ref Runtime.DefinedData.StageSizeData sizeData, string nullcode)
+        private static void ResizeStageData(LayerObject data, ref Runtime.DefinedData.StageSizeData sizeData, string nullcode)
         {
-            ResizeDataHeight(sizeData, Global.state.MinimumStageSize.Height, ref data, nullcode);
-            ResizeDataWidth(sizeData.x, Global.state.MinimumStageSize.Width, ref data, nullcode);
+            ResizeDataHeight(sizeData, Global.state.MinimumStageSize.Height, data, nullcode);
+            ResizeDataWidth(sizeData.x, Global.state.MinimumStageSize.Width, data, nullcode);
             UpdateStageSizeData(ref sizeData);
         }
 
-        private static void ResizeDataHeight(Runtime.DefinedData.StageSizeData beforeSize, int height, ref string[] data, string nullcode)
+        private static void ResizeDataHeight(Runtime.DefinedData.StageSizeData beforeSize, int height, LayerObject data, string nullcode)
         {
             if (beforeSize.y < height)
             {
-                Array.Resize(ref data, height);
+                data.Resize(height);
                 var array = new string[beforeSize.x];
                 for (int j = 0; j < array.Length; j++)
                 {
@@ -1121,7 +1121,7 @@ namespace MasaoPlus.Controls
             }
         }
 
-        private static void ResizeDataWidth(int before, int width, ref string[] data, string nullcode)
+        private static void ResizeDataWidth(int before, int width, LayerObject data, string nullcode)
         {
             if (before < width)
             {
@@ -1158,8 +1158,8 @@ namespace MasaoPlus.Controls
             string nullcode = Global.cpd.Layerchip[0].code;
             for (int i = 0; i < layerData.Count; i++)
             {
-                ResizeDataHeight(sizeData, Global.state.MinimumStageSize.Height, ref layerData[i].Strings, nullcode);
-                ResizeDataWidth(sizeData.x, Global.state.MinimumStageSize.Width, ref layerData[i].Strings, nullcode);
+                ResizeDataHeight(sizeData, Global.state.MinimumStageSize.Height, layerData[i], nullcode);
+                ResizeDataWidth(sizeData.x, Global.state.MinimumStageSize.Width, layerData[i], nullcode);
             }
 
             if (sizeData.x < Global.state.MinimumStageSize.Width) sizeData.x = Global.state.MinimumStageSize.Width;
@@ -1174,7 +1174,7 @@ namespace MasaoPlus.Controls
             Global.cpd.runtime.Definitions.MapSize.x = 15;
             Global.cpd.runtime.Definitions.MapSize.y = 9;
 
-            Array.Resize(ref Global.cpd.project.MapData.Strings, Global.cpd.runtime.Definitions.MapSize.y);
+            Global.cpd.project.MapData.Resize(Global.cpd.runtime.Definitions.MapSize.y);
             for (int i = 0; i < Global.cpd.runtime.Definitions.MapSize.y; i++)
             {
                 Global.cpd.project.MapData[i] = Global.cpd.project.MapData[i][..Global.cpd.runtime.Definitions.MapSize.x];
