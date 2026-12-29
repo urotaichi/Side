@@ -7,6 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Forms;
 
@@ -143,6 +144,7 @@ namespace MasaoPlus
             Global.MainWnd.UpdateStatus(CoreText.Get("Core081"));
             BufferCurrent = newBufferCurrent;
             LayerObject clonedBuffer = (LayerObject)StageBuffer[BufferCurrent].Clone();
+            LayerObject before = EditingSource;
 
             if (Global.state.EditingForeground)
             {
@@ -193,7 +195,7 @@ namespace MasaoPlus
                 }
             }
             ChangeBufferInvoke?.Invoke();
-            StageSourceToDrawBuffer();
+            RedrawEditedCells(before);
             Refresh();
             Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
         }
@@ -305,9 +307,16 @@ namespace MasaoPlus
             penPaintTimer.Tick += PenPaintTimer_Tick;
         }
 
+        // ラスター全体の更新。描画済みの配置データがあれば差分だけを再描画する。
         public void StageSourceToDrawBuffer()
         {
             ClearChipResolveCache();
+            if (Global.state.UseBuffered && EditingBitmap is Bitmap bitmap
+                && drawnSources.TryGetValue(bitmap, out LayerObject drawn) && TryRedrawChanges(drawn))
+            {
+                return;
+            }
+            BeginDirtyRegion();
             if (Global.state.EditingForeground)
             {
                 UpdateForegroundBuffer();
@@ -316,16 +325,9 @@ namespace MasaoPlus
             UpdateBackgroundBuffer();
         }
 
-        private void SavePrevDrawnLayer(bool editingForeground)
+        public void InvalidateDrawnSources()
         {
-            if (editingForeground)
-            {
-                ForePrevDrawn = (LayerObject)Global.cpd.EditingMap.Clone();
-            }
-            else
-            {
-                BackPrevDrawn = (LayerObject)Global.cpd.EditingLayer.Clone();
-            }
+            drawnSources.Clear();
         }
 
         public void InitTransparent()
@@ -523,7 +525,7 @@ namespace MasaoPlus
 
         public void UpdateForegroundBuffer()
         {
-            bool flag = false;
+            bool clear = ForeLayerBmp != null;
             if (ForeLayerBmp == null)
             {
                 if (Global.state.MapEditMode)
@@ -535,20 +537,15 @@ namespace MasaoPlus
                     ForeLayerBmp = new Bitmap(LogicalToDeviceUnits(CurrentStageSize.x * Global.cpd.runtime.Definitions.ChipSize.Width), CurrentStageSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), PixelFormat.Format32bppArgb);
                 }
             }
-            else if (!Global.state.UseBuffered)
-            {
-                flag = true;
-            }
             using (Graphics graphics = Graphics.FromImage(ForeLayerBmp))
             {
-                if (flag)
+                if (clear)
                 {
-                    graphics.CompositingMode = CompositingMode.SourceCopy;
-                    graphics.FillRectangle(Brushes.Transparent, new Rectangle(0, 0, ForeLayerBmp.Width, ForeLayerBmp.Height));
-                    graphics.CompositingMode = CompositingMode.SourceOver;
+                    graphics.Clear(Color.Transparent);
                 }
                 MakeDrawBuffer(graphics, true);
             }
+            RememberDrawnSource(ForeLayerBmp, true, 0);
             bufpos = -1;
         }
 
@@ -576,31 +573,41 @@ namespace MasaoPlus
 
         private void UpdateSingleLayerBuffer(int layerIndex)
         {
-            bool flag = false;
+            bool clear = BackLayerBmp[layerIndex] != null;
 
             if (BackLayerBmp[layerIndex] == null)
             {
                 BackLayerBmp[layerIndex] = new Bitmap(LogicalToDeviceUnits(CurrentLayerSize.x * Global.cpd.runtime.Definitions.ChipSize.Width),
                     CurrentLayerSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), PixelFormat.Format32bppArgb);
             }
-            else if (!Global.state.UseBuffered)
-            {
-                flag = true;
-            }
 
-            using Graphics graphics = Graphics.FromImage(BackLayerBmp[layerIndex]);
-            if (flag)
+            using (Graphics graphics = Graphics.FromImage(BackLayerBmp[layerIndex]))
             {
-                graphics.CompositingMode = CompositingMode.SourceCopy;
-                graphics.FillRectangle(Brushes.Transparent, new Rectangle(0, 0, BackLayerBmp[layerIndex].Width, BackLayerBmp[layerIndex].Height));
-                graphics.CompositingMode = CompositingMode.SourceOver;
+                if (clear)
+                {
+                    graphics.Clear(Color.Transparent);
+                }
+                MakeDrawBuffer(graphics, false, layerIndex);
             }
-
-            MakeDrawBuffer(graphics, false, layerIndex);
+            RememberDrawnSource(BackLayerBmp[layerIndex], false, layerIndex);
         }
 
-        private void MakeDrawBuffer(Graphics g, bool foreground, int layerIndex = 0)
+        // region指定時は範囲外の「セル内に収まるチップ」を省略する（呼び出し側でクリップすること）。
+        private void MakeDrawBuffer(Graphics g, bool foreground, int layerIndex = 0, Rectangle? region = null)
         {
+            Dictionary<string, ChipData> resolved = new(StringComparer.Ordinal);
+            ChipData Resolve(string text, ChipsData data)
+            {
+                if (!resolved.TryGetValue(text, out ChipData chip))
+                {
+                    resolved[text] = chip = ResolveChipData(data);
+                }
+                return chip;
+            }
+            bool CanSkip(ChipData chip, int x, int y) => region is Rectangle area && !area.Contains(x, y)
+                && chip.size == default && chip.view_size == default && chip.xdraw == default
+                && !HasUnknownDrawBounds(chip);
+
             g.PixelOffsetMode = PixelOffsetMode.Half;
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             void viewSecondHaikei(int type)
@@ -669,17 +676,7 @@ namespace MasaoPlus
                             text = Global.cpd.EditingLayers[layerIndex].GetCell(num, num2, true, 1);
                         }
                         if (
-                            (!Global.state.UseBuffered
-                                || (
-                                    (!foreground
-                                        || ForePrevDrawn == null
-                                        || !(ForePrevDrawn.GetCell(num, num2, true, 1) == text)
-                                    ) && (foreground
-                                        || BackPrevDrawn == null
-                                        || !(BackPrevDrawn.GetCell(num, num2, true, 1) == text)
-                                    )
-                                   )
-                            ) && (!Global.config.draw.SkipFirstChip
+                            (!Global.config.draw.SkipFirstChip
                                 || (
                                     (!foreground || !text.Equals(Global.cpd.Mapchip[0].code))
                                     && (foreground || !text.Equals(Global.cpd.Layerchip[0].code))
@@ -698,15 +695,12 @@ namespace MasaoPlus
                             {
                                 chipsData = DrawLayerCodeRef[text];
                             }
-                            c = ResolveChipData(chipsData);
-                            if (c.size != default) // 標準サイズより大きい
+                            c = Resolve(text, chipsData);
+                            if (CanSkip(c, num2, num))
                             {
-                                if (Global.state.UseBuffered)
-                                {
-                                    g.CompositingMode = CompositingMode.SourceCopy;
-                                    g.FillRectangle(Brushes.Transparent, new Rectangle(new Point(LogicalToDeviceUnits(num2 * chipsize.Width - c.center.X), LogicalToDeviceUnits(num * chipsize.Height - c.center.Y)), LogicalToDeviceUnits(c.size)));
-                                    g.CompositingMode = CompositingMode.SourceOver;
-                                }
+                            }
+                            else if (c.size != default) // 標準サイズより大きい
+                            {
                                 DrawExtendSizeMap(c, g, new Point(num2, num), foreground, chipsData.character, layerIndex);
                             }
                             else
@@ -743,17 +737,7 @@ namespace MasaoPlus
                             text = Global.cpd.EditingLayer.GetCell(num, num2, false, LayerSize.bytesize);
                         }
                         if (
-                            (!Global.state.UseBuffered
-                                || (
-                                    (!foreground
-                                        || ForePrevDrawn == null
-                                        || !(ForePrevDrawn.GetCell(num, num2, false, Global.state.MapEditMode ? MapSize.bytesize : StageSize.bytesize) == text)
-                                     ) && (foreground
-                                        || BackPrevDrawn == null
-                                        || !(BackPrevDrawn.GetCell(num, num2, false, LayerSize.bytesize) == text)
-                                     )
-                                    )
-                            ) && (!Global.config.draw.SkipFirstChip
+                            (!Global.config.draw.SkipFirstChip
                                 || (
                                     (!foreground || !text.Equals(Global.cpd.Mapchip[0].character))
                                     && (foreground || !text.Equals(Global.cpd.Layerchip[0].character))
@@ -773,15 +757,12 @@ namespace MasaoPlus
                             {
                                 chipsData = DrawLayerRef[text];
                             }
-                            c = ResolveChipData(chipsData);
-                            if (c.size != default) // 標準サイズより大きい
+                            c = Resolve(text, chipsData);
+                            if (CanSkip(c, num2, num))
                             {
-                                if (Global.state.UseBuffered)
-                                {
-                                    g.CompositingMode = CompositingMode.SourceCopy;
-                                    g.FillRectangle(Brushes.Transparent, new Rectangle(new Point(LogicalToDeviceUnits(num2 * chipsize.Width - c.center.X), LogicalToDeviceUnits(num * chipsize.Height - c.center.Y)), LogicalToDeviceUnits(c.size)));
-                                    g.CompositingMode = CompositingMode.SourceOver;
-                                }
+                            }
+                            else if (c.size != default) // 標準サイズより大きい
+                            {
                                 DrawExtendSizeMap(c, g, new Point(num2, num), foreground, chipsData.character, layerIndex);
                             }
                             else
@@ -797,12 +778,6 @@ namespace MasaoPlus
             foreach (KeepDrawData keepDrawData in list)
             {
                 ChipData cschip = keepDrawData.cd;
-                if (Global.state.UseBuffered)
-                {
-                    g.CompositingMode = CompositingMode.SourceCopy;
-                    g.FillRectangle(Brushes.Transparent, new Rectangle(new Point(LogicalToDeviceUnits(keepDrawData.pos.X * chipsize.Width), LogicalToDeviceUnits(keepDrawData.pos.Y * chipsize.Height)), LogicalToDeviceUnits(chipsize)));
-                    g.CompositingMode = CompositingMode.SourceOver;
-                }
                 DrawNormalSizeMap(cschip, g, keepDrawData.pos, foreground, keepDrawData.chara, keepDrawData.pos.X, layerIndex);
                 if (keepDrawData.idColor != null)
                 {
@@ -827,7 +802,6 @@ namespace MasaoPlus
                 // セカンド前景画像固定表示
                 viewSecondHaikei(2);
             }
-            SavePrevDrawnLayer(foreground);
             list.Clear();
         }
 
@@ -1502,6 +1476,7 @@ namespace MasaoPlus
                         ], StringSplitOptions.None);
                         int clipboardRow = 0;
                         LayerObject target = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+                        LayerObject before = (LayerObject)target.Clone();
                         bool use3rd = Global.state.Use3rdMapDataCurrently;
                         int chipWidth = Global.state.GetCByte;
                         for (int j = rectangle.Top; j < rectangle.Bottom; j++)
@@ -1513,7 +1488,7 @@ namespace MasaoPlus
                             }
                         }
                         Global.MainWnd.CopyPasteInit();
-                        StageSourceToDrawBuffer();
+                        RedrawEditedCells(before);
                         AddBuffer();
                         MousePressed = false;
                         DrawMode = DirectDrawMode.None;
@@ -1544,6 +1519,7 @@ namespace MasaoPlus
                             return;
                         case EditTool.Fill:
                             Global.MainWnd.UpdateStatus(CoreText.Get("Core082"));
+                            LayerObject beforeFill = (LayerObject)EditingSource.Clone();
                             FillStart(Global.state.CurrentChip,
                                 new Point(
                                     (int)(
@@ -1554,7 +1530,7 @@ namespace MasaoPlus
                                     )
                                 )
                             );
-                            StageSourceToDrawBuffer();
+                            RedrawEditedCells(beforeFill);
                             AddBuffer();
                             Refresh();
                             Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
@@ -1927,6 +1903,7 @@ namespace MasaoPlus
                                 {
                                     Global.MainWnd.UpdateStatus(CoreText.Get("Core084"));
                                     LayerObject target = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
+                                    LayerObject before = (LayerObject)target.Clone();
                                     bool use3rd = Global.state.Use3rdMapDataCurrently;
                                     int chipWidth = Global.state.GetCByte;
                                     ChipsData empty = Global.state.EditingForeground ? Global.cpd.Mapchip[0] : Global.cpd.Layerchip[0];
@@ -1945,7 +1922,7 @@ namespace MasaoPlus
                                             target.SetCells(j, cells, use3rd, chipWidth);
                                         }
                                     }
-                                    StageSourceToDrawBuffer();
+                                    RedrawEditedCells(before);
                                     AddBuffer();
                                     DrawMode = DirectDrawMode.None;
                                 }
@@ -1970,9 +1947,8 @@ namespace MasaoPlus
                                     (int)((e.Y + Global.state.MapPoint.Y) / (LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * Global.config.draw.ZoomIndex)));
                                 PutPenItemDataOnly(penPoint, Global.state.CurrentChip);
                                 penPaintTimer.Stop();
-                                FlushPenDirtyRegion();
+                                FlushDirtyRegion();
                                 AddBuffer();
-                                SavePrevDrawnLayer(Global.state.EditingForeground);
                                 Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                                 return;
                             case EditTool.Line:
@@ -2005,19 +1981,9 @@ namespace MasaoPlus
                                         num2--;
                                     }
                                     Global.MainWnd.UpdateStatus(CoreText.Get("Core085"));
-                                    if (Global.state.EditingForeground)
-                                    {
-                                        using (Graphics graphics2 = Graphics.FromImage(ForeLayerBmp))
-                                        {
-                                            DrawLine(graphics2, dr, num2 != 0);
-                                            goto IL_5AE;
-                                        }
-                                    }
-                                    using (Graphics graphics3 = Graphics.FromImage(BackLayerBmp[Global.state.EdittingLayerIndex]))
-                                    {
-                                        DrawLine(graphics3, dr, num2 != 0);
-                                    }
-                                IL_5AE:
+                                    BeginDirtyRegion();
+                                    DrawLine(dr, num2 != 0);
+                                    FlushDirtyRegion();
                                     AddBuffer();
                                     Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
                                     Refresh();
@@ -2048,6 +2014,7 @@ namespace MasaoPlus
                                         rectangle2.Y = MouseStartPoint.Y;
                                         rectangle2.Height = MouseLastPoint.Y - MouseStartPoint.Y;
                                     }
+                                    LayerObject before = (LayerObject)EditingSource.Clone();
                                     for (int l = rectangle2.Top; l <= rectangle2.Bottom; l++)
                                     {
                                         if (Global.state.Use3rdMapDataCurrently)
@@ -2075,7 +2042,7 @@ namespace MasaoPlus
                                             }
                                         }
                                     }
-                                    StageSourceToDrawBuffer();
+                                    RedrawEditedCells(before);
                                     AddBuffer();
                                     DrawMode = DirectDrawMode.None;
                                     Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
@@ -2091,7 +2058,7 @@ namespace MasaoPlus
             }
         }
 
-        public void DrawLine(Graphics g, Rectangle dr, bool L2R)
+        private void DrawLine(Rectangle dr, bool L2R)
         {
             Point point = new(0, 0);
             PointF pointF = new(0f, 0f);
@@ -2125,41 +2092,12 @@ namespace MasaoPlus
             Point mapPos = point2;
             while (Math.Abs((int)Math.Round(num)) <= dr.Width && (int)Math.Round(num2) <= dr.Height)
             {
-                PutItem(g, mapPos, Global.state.CurrentChip);
+                PutPenItemDataOnly(mapPos, Global.state.CurrentChip);
                 num += point.X + (double)pointF.X;
                 num2 += point.Y + (double)pointF.Y;
                 mapPos.X = point2.X + (int)Math.Round(num);
                 mapPos.Y = point2.Y + (int)Math.Round(num2);
             }
-            SavePrevDrawnLayer(Global.state.EditingForeground);
-            Refresh();
-        }
-
-        public void PutItem(Point MapPos)
-        {
-            PutItem(MapPos, Global.state.CurrentChip);
-        }
-
-        public void PutItem(Point MapPos, ChipsData cd)
-        {
-            Graphics graphics = null;
-            try
-            {
-                if (Global.state.EditingForeground)
-                {
-                    graphics = Graphics.FromImage(ForeLayerBmp);
-                }
-                else
-                {
-                    graphics = Graphics.FromImage(BackLayerBmp[Global.state.EdittingLayerIndex]);
-                }
-                PutItem(graphics, MapPos, cd);
-            }
-            finally
-            {
-                graphics.Dispose();
-            }
-            Refresh();
         }
 
         public static void PutItemText(ref string[] ca, Point MapPos, ChipsData cd)
@@ -2251,346 +2189,6 @@ namespace MasaoPlus
             Global.cpd.EditingLayer[Y] = new string(item);
         }
 
-        public static Point GetLargerPoint(Point fst, Point snd)
-        {
-            return new Point
-            {
-                X = (fst.X > snd.X) ? fst.X : snd.X,
-                Y = (fst.Y > snd.Y) ? fst.Y : snd.Y
-            };
-        }
-
-        public static Size GetLargerSize(Size fst, Size snd)
-        {
-            return new Size
-            {
-                Width = (fst.Width > snd.Width) ? fst.Width : snd.Width,
-                Height = (fst.Height > snd.Height) ? fst.Height : snd.Height
-            };
-        }
-
-        // チップを置いたとき
-        public void PutItem(Graphics g, Point MapPos, ChipsData cd)
-        {
-            if (StageText.IsOverflow(MapPos)) return;
-            string stageChar = StageText.GetStageChar(MapPos);
-            if (Global.state.MapEditMode && cd.character.Equals(stageChar)
-                || !Global.state.MapEditMode && (!Global.cpd.project.Use3rdMapData && cd.character.Equals(stageChar)
-                    || Global.cpd.project.Use3rdMapData && cd.code == stageChar)) return;
-            LayerObject layer = Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer;
-            bool use3rd = Global.state.Use3rdMapDataCurrently;
-            layer.SetCell(MapPos.Y, MapPos.X, use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte), use3rd, Global.state.GetCByte);
-            Size chipsize = Global.cpd.runtime.Definitions.ChipSize;
-            if (Global.state.EditingForeground)
-            { // 標準レイヤー
-                Size size = default;
-                if (cd.character != null || cd.code != null)
-                {
-                    if (Global.state.ChipRegister.TryGetValue("oriboss_v", out string value) && int.Parse(value) == 3 && cd.character == "Z" && DrawOribossOrig != null)
-                    {
-                        size = DrawOribossOrig.Size;
-                    }
-                    else
-                    {
-                        size = (cd.GetCSChip().view_size != default) ? cd.GetCSChip().view_size : cd.GetCSChip().size; // 置きたいチップデータのサイズ
-
-                        if (cd.GetCSChip().name.Contains("曲線による") && cd.GetCSChip().name.Contains('坂') &&
-                            128 + MapPos.Y * chipsize.Height < CurrentStageSize.y * chipsize.Height)
-                            size.Height += CurrentStageSize.y * chipsize.Height - (128 + MapPos.Y * chipsize.Height);
-                        else if (cd.GetCSChip().name == "半円" && !cd.GetCSChip().description.Contains("乗れる") &&
-                            64 + MapPos.Y * chipsize.Height < CurrentStageSize.y * chipsize.Height)
-                            size.Height += CurrentStageSize.y * chipsize.Height - (64 + MapPos.Y * chipsize.Height);
-                    }
-                }
-                ChipsData chipsData = default; // 置く前から元々あったチップデータのサイズ
-                ChipData chipData = default;
-                if (DrawItemRef.ContainsKey(stageChar) || DrawItemCodeRef.ContainsKey(stageChar))
-                {
-                    if (Global.state.MapEditMode) chipsData = DrawWorldRef[stageChar];
-                    else
-                    {
-                        if (Global.cpd.project.Use3rdMapData) chipsData = DrawItemCodeRef[stageChar];
-                        else chipsData = DrawItemRef[stageChar];
-                    }
-                    chipData = chipsData.GetCSChip();
-                    if (Global.state.ChipRegister.TryGetValue("oriboss_v", out string value) && int.Parse(value) == 3 && chipsData.character == "Z" && DrawOribossOrig != null)
-                        size = GetLargerSize(size, DrawOribossOrig.Size);
-                    else if (chipData.name.Contains("曲線による") && chipData.name.Contains('坂') || chipData.name == "半円" && !chipData.description.Contains("乗れる"))
-                        size = GetLargerSize(size, new Size(chipData.view_size.Width, CurrentStageSize.y * chipsize.Height));
-                    else size = GetLargerSize(size, (chipData.view_size != default) ? chipData.view_size : chipData.size);  //サイズを比較して、大きい方に合わせる
-                }
-                if (size == default) RedrawMap(g, new Rectangle(MapPos, new Size(1, 1)));
-                else
-                {
-                    Point largerPoint = GetLargerPoint(cd.GetCSChip().center, chipData.center);
-                    if (Global.state.ChipRegister.TryGetValue("oriboss_v", out string value) && int.Parse(value) == 3)
-                    {
-                        if (cd.character == "Z") largerPoint = GetLargerPoint(new Point(0, 0), chipData.center);
-                        else if (chipsData.character == "Z") largerPoint = GetLargerPoint(cd.GetCSChip().center, new Point(0, 0));
-                    }
-                    Rectangle rectangle = new(MapPos.X * chipsize.Width - largerPoint.X, MapPos.Y * chipsize.Height - largerPoint.Y, size.Width, size.Height);
-                    RedrawMap(g,
-                        new Rectangle((int)Math.Ceiling((decimal)rectangle.X / chipsize.Width), (int)Math.Ceiling((decimal)rectangle.Y / chipsize.Height),
-                            (int)Math.Ceiling((decimal)rectangle.Width / chipsize.Width), (int)Math.Ceiling((decimal)rectangle.Height / chipsize.Height)));
-                }
-            }
-            else
-            { // 背景レイヤー
-                ChipData cschip = cd.GetCSChip();
-                Size size2 = cschip.size;
-                ChipData cschip2 = default(ChipsData).GetCSChip();
-                if (DrawLayerRef.ContainsKey(stageChar) || DrawLayerCodeRef.ContainsKey(stageChar))
-                {
-                    size2 = GetLargerSize(size2, cschip2.size);
-                }
-                if (size2 == default) RedrawMap(g, new Rectangle(MapPos, new Size(1, 1)));
-                else
-                {
-                    Point largerPoint2 = GetLargerPoint(cschip.center, cschip2.center);
-                    Rectangle rectangle2 = new(MapPos.X * chipsize.Width - largerPoint2.X, MapPos.Y * chipsize.Height - largerPoint2.Y, size2.Width, size2.Height);
-                    RedrawMap(g,
-                        new Rectangle(rectangle2.X / chipsize.Width, rectangle2.Y / chipsize.Height,
-                            rectangle2.Width / chipsize.Width, rectangle2.Height / chipsize.Height));
-                }
-            }
-        }
-
-        private bool TryResolveRedrawChip(Point point, out ChipsData chipsData)
-        {
-            return TryResolveChipsData(point, Global.state.EditingForeground, out chipsData);
-        }
-
-        private bool TryRedrawStandardMapDirect(Graphics g, Rectangle rect)
-        {
-            if (rect.Width <= 0 || rect.Height <= 0)
-            {
-                return true;
-            }
-
-            Rectangle stageRect = Rectangle.Intersect(
-                rect,
-                new Rectangle(0, 0, Global.state.GetCSSize.x, Global.state.GetCSSize.y));
-            if (stageRect.Width <= 0 || stageRect.Height <= 0)
-            {
-                return true;
-            }
-
-            const int overlapSearchMargin = 32;
-            int left = Math.Max(0, stageRect.Left - overlapSearchMargin);
-            int top = Math.Max(0, stageRect.Top - overlapSearchMargin);
-            int right = Math.Min(Global.state.GetCSSize.x, stageRect.Right + overlapSearchMargin);
-            int bottom = Math.Min(Global.state.GetCSSize.y, stageRect.Bottom + overlapSearchMargin);
-            for (int y = top; y < bottom; y++)
-            {
-                for (int x = left; x < right; x++)
-                {
-                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData neighbor))
-                    {
-                        continue;
-                    }
-                    ChipData neighborChip = ResolveChipData(neighbor);
-                    if (neighborChip.size == default && neighborChip.view_size == default)
-                    {
-                        continue;
-                    }
-                    Rectangle neighborRect = GetPenChipStageRect(new Point(x, y), neighbor);
-                    if (neighborRect.IntersectsWith(stageRect))
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            for (int y = stageRect.Top; y < stageRect.Bottom; y++)
-            {
-                for (int x = stageRect.Left; x < stageRect.Right; x++)
-                {
-                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData chipsData))
-                    {
-                        continue;
-                    }
-                    ChipData chip = ResolveChipData(chipsData);
-                    if (chip.size != default || chip.view_size != default)
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            Size chipSize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
-            Rectangle pixelRect = new(
-                stageRect.X * chipSize.Width,
-                stageRect.Y * chipSize.Height,
-                stageRect.Width * chipSize.Width,
-                stageRect.Height * chipSize.Height);
-
-            g.CompositingMode = CompositingMode.SourceCopy;
-            g.FillRectangle(Brushes.Transparent, pixelRect);
-            g.CompositingMode = CompositingMode.SourceOver;
-
-            g.PixelOffsetMode = PixelOffsetMode.Half;
-            g.InterpolationMode = InterpolationMode.NearestNeighbor;
-            for (int y = stageRect.Top; y < stageRect.Bottom; y++)
-            {
-                for (int x = stageRect.Left; x < stageRect.Right; x++)
-                {
-                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData chipsData))
-                    {
-                        continue;
-                    }
-                    ChipData chip = ResolveChipData(chipsData);
-                    DrawNormalSizeMap(chip, g, new Point(x, y), Global.state.EditingForeground, chipsData.character, x, Global.state.EdittingLayerIndex);
-                    if (chipsData.idColor != null)
-                    {
-                        ChipRenderer.DrawIdColorMark(g, new Point(LogicalToDeviceUnits(x * Global.cpd.runtime.Definitions.ChipSize.Width),
-                            LogicalToDeviceUnits(y * Global.cpd.runtime.Definitions.ChipSize.Height)), chipsData.idColor, this);
-                    }
-                }
-            }
-            return true;
-        }
-
-        public void RedrawMap(Graphics g, Rectangle rect)
-        {
-            if (TryRedrawStandardMapDirect(g, rect))
-            {
-                return;
-            }
-
-            Size chipsize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
-            using Bitmap bitmap = new(rect.Width * chipsize.Width, rect.Height * chipsize.Height, PixelFormat.Format32bppArgb);
-            using (Graphics graphics = Graphics.FromImage(bitmap))
-            {
-                graphics.PixelOffsetMode = PixelOffsetMode.Half;
-                graphics.FillRectangle(Brushes.Transparent, new Rectangle(new Point(0, 0), bitmap.Size));
-                graphics.PixelOffsetMode = PixelOffsetMode.Half;
-                graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
-                Point point = new(-1, -1);
-                for (int i = rect.Y; i < rect.Bottom; i++)
-                {
-                    point.Y++;
-                    point.X = -1;
-                    for (int j = rect.X; j < rect.Right; j++)
-                    {
-                        point.X++;
-                        if (!StageText.IsOverflow(new Point(j, i)))
-                        {
-                            string stageChar = StageText.GetStageChar(new Point(j, i));
-                            ChipsData chipsData;
-                            if (Global.state.EditingForeground)
-                            {
-                                if (!DrawItemRef.ContainsKey(stageChar) && !DrawItemCodeRef.ContainsKey(stageChar))
-                                {
-                                    goto IL_514;
-                                }
-                                if (Global.state.MapEditMode)
-                                {
-                                    chipsData = DrawWorldRef[stageChar];
-                                }
-                                else
-                                {
-                                    if (Global.cpd.project.Use3rdMapData) chipsData = DrawItemCodeRef[stageChar];
-                                    else chipsData = DrawItemRef[stageChar];
-                                }
-
-                                if (Global.state.MapEditMode && chipsData.character.Equals(Global.cpd.Mapchip[0].character)
-                                    || !Global.state.MapEditMode
-                                        && (Global.cpd.project.Use3rdMapData && chipsData.code == Global.cpd.Mapchip[0].code
-                                        || !Global.cpd.project.Use3rdMapData && chipsData.character.Equals(Global.cpd.Mapchip[0].character)))
-                                {
-                                    goto IL_514;
-                                }
-                            }
-                            else
-                            {
-                                if (!DrawLayerRef.ContainsKey(stageChar) && !DrawLayerCodeRef.ContainsKey(stageChar))
-                                {
-                                    goto IL_514;
-                                }
-                                if (Global.cpd.project.Use3rdMapData) chipsData = DrawLayerCodeRef[stageChar];
-                                else chipsData = DrawLayerRef[stageChar];
-
-                                if (Global.cpd.project.Use3rdMapData && chipsData.code == Global.cpd.Layerchip[0].code
-                                   || !Global.cpd.project.Use3rdMapData && chipsData.character.Equals(Global.cpd.Layerchip[0].character))
-                                {
-                                    goto IL_514;
-                                }
-                            }
-                            ChipData cschip = ResolveChipData(chipsData);
-                            if (cschip.size != default) DrawExtendSizeMap(cschip, graphics, point, Global.state.EditingForeground, chipsData.character, Global.state.EdittingLayerIndex);
-                        }
-                    IL_514:;
-                    }
-                }
-                point = new Point(-1, -1); // こっちは何のためにあるのか不明
-                for (int k = rect.Y; k < rect.Bottom; k++)
-                {
-                    point.Y++;
-                    point.X = -1;
-                    for (int l = rect.X; l < rect.Right; l++)
-                    {
-                        point.X++;
-                        if (!StageText.IsOverflow(new Point(l, k)))
-                        {
-                            string stageChar = StageText.GetStageChar(new Point(l, k));
-                            ChipsData chipsData;
-                            if (Global.state.EditingForeground)
-                            {
-                                if (!DrawItemRef.ContainsKey(stageChar) && !DrawItemCodeRef.ContainsKey(stageChar))
-                                {
-                                    goto IL_9DD;
-                                }
-                                if (Global.state.MapEditMode)
-                                {
-                                    chipsData = DrawWorldRef[stageChar];
-                                }
-                                else
-                                {
-                                    if (Global.cpd.project.Use3rdMapData) chipsData = DrawItemCodeRef[stageChar];
-                                    else chipsData = DrawItemRef[stageChar];
-                                }
-
-                                if (Global.state.MapEditMode && chipsData.character.Equals(Global.cpd.Mapchip[0].character)
-                                    || !Global.state.MapEditMode
-                                        && (Global.cpd.project.Use3rdMapData && chipsData.code == Global.cpd.Mapchip[0].code
-                                        || !Global.cpd.project.Use3rdMapData && chipsData.character.Equals(Global.cpd.Mapchip[0].character)))
-                                {
-                                    goto IL_9DD;
-                                }
-                            }
-                            else
-                            {
-                                if (!DrawLayerRef.ContainsKey(stageChar) && !DrawLayerCodeRef.ContainsKey(stageChar))
-                                {
-                                    goto IL_9DD;
-                                }
-                                if (Global.cpd.project.Use3rdMapData) chipsData = DrawLayerCodeRef[stageChar];
-                                else chipsData = DrawLayerRef[stageChar];
-
-                                if (Global.cpd.project.Use3rdMapData && chipsData.code == Global.cpd.Layerchip[0].code
-                                   || !Global.cpd.project.Use3rdMapData && chipsData.character.Equals(Global.cpd.Layerchip[0].character))
-                                {
-                                    goto IL_9DD;
-                                }
-                            }
-                            ChipData cschip = ResolveChipData(chipsData);
-                            if (cschip.size == default)
-                            {
-                                DrawNormalSizeMap(cschip, graphics, point, Global.state.EditingForeground, chipsData.character, rect.X, Global.state.EdittingLayerIndex);
-                                if (chipsData.idColor != null)
-                                {
-                                    ChipRenderer.DrawIdColorMark(graphics, new Point(point.X * chipsize.Width, point.Y * chipsize.Height), chipsData.idColor, this);
-                                }
-                            }
-                        }
-                    IL_9DD:;
-                    }
-                }
-            }
-            g.CompositingMode = CompositingMode.SourceCopy;
-            g.DrawImage(bitmap, rect.X * chipsize.Width, rect.Y * chipsize.Height);
-            g.CompositingMode = CompositingMode.SourceOver;
-        }
 
         private void GUIDesigner_MouseCaptureChanged(object sender, EventArgs e)
         {
@@ -2912,9 +2510,8 @@ namespace MasaoPlus
 
         private bool bdraw = true;
 
-        private LayerObject ForePrevDrawn;
-
-        private LayerObject BackPrevDrawn;
+        // 各描画バッファに反映済みの配置データ
+        private readonly ConditionalWeakTable<Bitmap, LayerObject> drawnSources = [];
 
         private Bitmap ForegroundBuffer = new(1, 1);
 
@@ -2984,39 +2581,121 @@ namespace MasaoPlus
                 return Rectangle.Empty;
             }
             Size chipSize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
-            return new Rectangle(
-                dirtyStageRegion.X * chipSize.Width - Global.state.MapPoint.X,
-                dirtyStageRegion.Y * chipSize.Height - Global.state.MapPoint.Y,
-                dirtyStageRegion.Width * chipSize.Width,
-                        dirtyStageRegion.Height * chipSize.Height);
+            double zoom = Global.config.draw.ZoomIndex;
+            return Rectangle.FromLTRB(
+                (int)Math.Floor(dirtyStageRegion.Left * chipSize.Width * zoom) - Global.state.MapPoint.X,
+                (int)Math.Floor(dirtyStageRegion.Top * chipSize.Height * zoom) - Global.state.MapPoint.Y,
+                (int)Math.Ceiling(dirtyStageRegion.Right * chipSize.Width * zoom) - Global.state.MapPoint.X,
+                (int)Math.Ceiling(dirtyStageRegion.Bottom * chipSize.Height * zoom) - Global.state.MapPoint.Y);
         }
 
-        private void FlushPenDirtyRegion()
+        private void FlushDirtyRegion()
         {
             if (!hasDirtyRegion)
             {
                 return;
             }
 
-            Rectangle dirtyRect = dirtyStageRegion;
             Rectangle pixelRect = GetDirtyPixelRect();
-            Bitmap target = Global.state.EditingForeground
-                ? ForeLayerBmp
-                : BackLayerBmp[Global.state.EdittingLayerIndex];
-            using (Graphics graphics = Graphics.FromImage(target))
-            {
-                RedrawMap(graphics, dirtyRect);
-            }
+            RedrawRegion(EditingBitmap, dirtyStageRegion);
 
             bufpos = -1;
             Invalidate(pixelRect);
-            hasDirtyRegion = false;
-            dirtyStageRegion = Rectangle.Empty;
+            BeginDirtyRegion();
         }
 
         private void PenPaintTimer_Tick(object sender, EventArgs e)
         {
-            FlushPenDirtyRegion();
+            FlushDirtyRegion();
+        }
+
+        private Bitmap EditingBitmap => Global.state.EditingForeground
+            ? ForeLayerBmp
+            : BackLayerBmp[Global.state.EdittingLayerIndex];
+
+        private static LayerObject EditingSource => Global.state.EditingForeground
+            ? Global.cpd.EditingMap
+            : Global.cpd.EditingLayer;
+
+        private static LayerObject GetDrawSource(bool foreground, int layerIndex)
+        {
+            if (foreground) return Global.cpd.EditingMap;
+            return Global.state.Use3rdMapDataCurrently ? Global.cpd.EditingLayers[layerIndex] : Global.cpd.EditingLayer;
+        }
+
+        private void RememberDrawnSource(Bitmap bitmap, bool foreground, int layerIndex)
+        {
+            drawnSources.AddOrUpdate(bitmap, (LayerObject)GetDrawSource(foreground, layerIndex).Clone());
+        }
+
+        // 全体描画と同じ手順を指定範囲にクリップして実行する。
+        private void RedrawRegion(Bitmap target, Rectangle stageRect)
+        {
+            bool foreground = Global.state.EditingForeground;
+            int layerIndex = Global.state.EdittingLayerIndex;
+            Size chipSize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
+            using (Graphics graphics = Graphics.FromImage(target))
+            {
+                graphics.SetClip(new Rectangle(stageRect.X * chipSize.Width, stageRect.Y * chipSize.Height,
+                    stageRect.Width * chipSize.Width, stageRect.Height * chipSize.Height));
+                graphics.Clear(Color.Transparent);
+                MakeDrawBuffer(graphics, foreground, layerIndex, stageRect);
+            }
+            RememberDrawnSource(target, foreground, layerIndex);
+        }
+
+        // 編集前との差分だけを再描画する。
+        private bool TryRedrawChanges(LayerObject before)
+        {
+            List<(int X, int Y, string Old, string New)> changes = [];
+            LayerObject current = EditingSource;
+            // テキストから作り直した直後のデータは、分割形式を揃えてから比較する。
+            current.Configure(Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
+            if (EditingBitmap == null || !current.TryGetChangedCells(before, changes))
+            {
+                return false;
+            }
+            foreach ((int x, int y, string oldText, string newText) in changes)
+            {
+                AddDirtyCell(new Point(x, y), oldText, newText);
+            }
+            FlushDirtyRegion();
+            return true;
+        }
+
+        private void RedrawEditedCells(LayerObject before)
+        {
+            if (!TryRedrawChanges(before))
+            {
+                StageSourceToDrawBuffer();
+            }
+        }
+
+        private void AddDirtyCell(Point mapPos, string oldText, string newText)
+        {
+            Rectangle dirtyRect = new(mapPos, new Size(1, 1));
+            foreach (string text in new[] { oldText, newText })
+            {
+                ChipsData chipsData = GetPenChipData(text);
+                if (chipsData.Chips == null)
+                {
+                    continue;
+                }
+                if (HasUnknownDrawBounds(ResolveChipData(chipsData)))
+                {
+                    AddDirtyStageRect(new Rectangle(0, 0, Global.state.GetCSSize.x, Global.state.GetCSSize.y));
+                    return;
+                }
+                dirtyRect = Rectangle.Union(dirtyRect, GetPenChipStageRect(mapPos, chipsData));
+            }
+            AddDirtyStageRect(dirtyRect);
+        }
+
+        private static bool HasUnknownDrawBounds(ChipData chip)
+        {
+            return chip.repeat != 0 || chip.repeat_x != 0 || chip.repeat_y != 0
+                || Global.state.EditingForeground && ChipRenderer.IsAthleticChip(chip.name)
+                || chip.view_size == default && chip.size != default && (chip.rotate % 180 != 0 || chip.scale != default);
         }
 
         public void ClearChipResolveCache()
@@ -3052,48 +2731,6 @@ namespace MasaoPlus
             return resolved;
         }
 
-        private bool TryResolveChipsData(Point point, bool foreground, out ChipsData chipsData)
-        {
-            chipsData = default;
-            if (StageText.IsOverflow(point))
-            {
-                return false;
-            }
-            string stageChar = StageText.GetStageChar(point);
-            string prefix = Global.state.MapEditMode ? "world|" :
-                foreground
-                    ? (Global.state.Use3rdMapDataCurrently ? "item-code|" : "item-char|")
-                    : (Global.state.Use3rdMapDataCurrently ? "layer-code|" : "layer-char|");
-            string cacheKey = prefix + stageChar;
-            if (resolvedChipsCache.TryGetValue(cacheKey, out chipsData))
-            {
-                return true;
-            }
-
-            bool resolved;
-            if (Global.state.MapEditMode)
-            {
-                resolved = DrawWorldRef.TryGetValue(stageChar, out chipsData);
-            }
-            else if (foreground)
-            {
-                resolved = Global.state.Use3rdMapDataCurrently
-                    ? DrawItemCodeRef.TryGetValue(stageChar, out chipsData)
-                    : DrawItemRef.TryGetValue(stageChar, out chipsData);
-            }
-            else
-            {
-                resolved = Global.state.Use3rdMapDataCurrently
-                    ? DrawLayerCodeRef.TryGetValue(stageChar, out chipsData)
-                    : DrawLayerRef.TryGetValue(stageChar, out chipsData);
-            }
-            if (resolved)
-            {
-                resolvedChipsCache[cacheKey] = chipsData;
-            }
-            return resolved;
-        }
-
         private bool PutPenItemDataOnly(Point mapPos, ChipsData cd)
         {
             if (StageText.IsOverflow(mapPos))
@@ -3115,24 +2752,10 @@ namespace MasaoPlus
                 return false;
             }
 
-            Rectangle dirtyRect = GetPenChipStageRect(mapPos, cd);
-            ChipsData oldChipData = GetPenChipData(stageChar);
-            if (oldChipData.Chips != null)
-            {
-                dirtyRect = Rectangle.Union(dirtyRect, GetPenChipStageRect(mapPos, oldChipData));
-            }
-
-            LayerObject target = Global.state.EditingForeground
-                ? Global.cpd.EditingMap
-                : Global.cpd.EditingLayer;
             bool use3rd = Global.state.Use3rdMapDataCurrently;
-            target.SetCell(
-                mapPos.Y,
-                mapPos.X,
-                use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte),
-                use3rd,
-                Global.state.GetCByte);
-            AddDirtyStageRect(dirtyRect);
+            string newText = use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte);
+            EditingSource.SetCell(mapPos.Y, mapPos.X, newText, use3rd, Global.state.GetCByte);
+            AddDirtyCell(mapPos, stageChar, newText);
             return true;
         }
 

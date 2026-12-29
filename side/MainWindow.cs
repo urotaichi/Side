@@ -2308,7 +2308,13 @@ namespace MasaoPlus
         public void MSysConfig_Click(object sender, EventArgs e)
         {
             using SideConfig sideConfig = new();
-            if (sideConfig.ShowDialog() == DialogResult.OK && EditTab.SelectedIndex == 0)
+            bool accepted = sideConfig.ShowDialog() == DialogResult.OK;
+            if (accepted)
+            {
+                // 設定変更後は差分更新せず全体を再生成する
+                MainDesigner.InvalidateDrawnSources();
+            }
+            if (accepted && EditTab.SelectedIndex == 0)
             {
                 UpdateStatus(MainText.Get("UpdatingDisplay"));
                 GuiChipList.Refresh();

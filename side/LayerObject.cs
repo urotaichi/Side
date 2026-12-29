@@ -91,6 +91,25 @@ namespace MasaoPlus
             return result;
         }
 
+        // 編集時は行ごと置き換わるため、同じ行の参照は比較を省略できる。
+        internal bool TryGetChangedCells(LayerObject previous, List<(int X, int Y, string Old, string New)> changes)
+        {
+            if (previous.commaSeparated != commaSeparated || previous.chipWidth != chipWidth || previous.Length != Length)
+                return false;
+
+            for (int y = 0; y < cells.Length; y++)
+            {
+                string[] row = cells[y], oldRow = previous.cells[y];
+                if (ReferenceEquals(row, oldRow)) continue;
+                if (row == null || oldRow == null || row.Length != oldRow.Length) return false;
+                for (int x = 0; x < row.Length; x++)
+                {
+                    if (row[x] != oldRow[x]) changes.Add((x, y, oldRow[x], row[x]));
+                }
+            }
+            return true;
+        }
+
         public object Clone()
         {
             return new LayerObject
