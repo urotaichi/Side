@@ -388,7 +388,7 @@ namespace MasaoPlus
             Rectangle rectangle = new(new Point(LogicalToDeviceUnits(p.X * chipsize.Width - cschip.center.X), LogicalToDeviceUnits(p.Y * chipsize.Height - cschip.center.Y)), LogicalToDeviceUnits(chipsize));
             if (Global.config.draw.ExtendDraw && cschip.xdraw != default && cschip.xdbackgrnd)
             { // 拡張画像　背面
-                ChipRenderer.DrawExtendChip(g, rectangle, cschip.xdraw, chipsize);
+                ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
             if (foreground)
             { // 標準パターン画像
@@ -423,7 +423,7 @@ namespace MasaoPlus
             }
             else if (Global.config.draw.ExtendDraw && cschip.xdraw != default && !cschip.xdbackgrnd)
             { // 拡張画像　前面
-                ChipRenderer.DrawExtendChip(g, rectangle, cschip.xdraw, chipsize);
+                ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
         }
         private void DrawNormalSizeMap(ChipData cschip, Graphics g, Point p, bool foreground, string chara, int x, int layerIndex)
@@ -433,7 +433,7 @@ namespace MasaoPlus
             Rectangle rectangle = new(new Point(LogicalToDeviceUnits(p.X * chipsize.Width), LogicalToDeviceUnits(p.Y * chipsize.Height)), LogicalToDeviceUnits(chipsize));
             if (Global.config.draw.ExtendDraw && cschip.xdraw != default && cschip.xdbackgrnd)
             { // 拡張画像　背面
-                ChipRenderer.DrawExtendChip(g, rectangle, cschip.xdraw, chipsize);
+                ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
             if (foreground)
             { // 標準パターン画像
@@ -498,7 +498,7 @@ namespace MasaoPlus
             }
             if (Global.config.draw.ExtendDraw && cschip.xdraw != default && !cschip.xdbackgrnd)
             { // 拡張画像　前面
-                ChipRenderer.DrawExtendChip(g, rectangle, cschip.xdraw, chipsize);
+                ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
         }
 
@@ -1018,6 +1018,7 @@ namespace MasaoPlus
             // 拡張チップ画像の読み込みと処理
             filename = Path.Combine(Global.cpd.where, Global.cpd.runtime.Definitions.ChipExtender);
             DrawExOrig = LoadImageFromFile(filename);
+            DrawPatternExtensions = ChipRenderer.CreatePatternExtensions(DrawChipOrig, DrawExOrig, Global.cpd.runtime.Definitions.ChipSize);
             DrawExMask = CreateMaskFromImage(DrawExOrig);
             using (Bitmap drawExMask = DrawExMask)
             {
@@ -1087,6 +1088,7 @@ namespace MasaoPlus
             DisposeAndSetNull(ref DrawOribossOrig);
             // DisposeAndSetNull(ref DrawOribossMask);
             DisposeAndSetNull(ref DrawExOrig);
+            DisposeAndSetNull(ref DrawPatternExtensions);
             DisposeAndSetNull(ref DrawExMask);
             DisposeAndSetNull(ref DrawHaikeiOrig);
             DisposeAndSetNull(ref DrawHaikei2Orig);
@@ -2820,6 +2822,8 @@ namespace MasaoPlus
         // public Bitmap DrawOribossMask;
 
         public Image DrawExOrig;
+
+        public Bitmap DrawPatternExtensions;
 
         public Bitmap DrawExMask;
 
