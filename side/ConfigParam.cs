@@ -37,6 +37,13 @@ namespace MasaoPlus
         [XmlAttribute("value")]
         public string Value;
 
+        // int型の入力範囲。省略した側は制限しない
+        [XmlAttribute("min")]
+        public string Min;
+
+        [XmlAttribute("max")]
+        public string Max;
+
         [XmlAttribute("desc")]
         public string Description;
 

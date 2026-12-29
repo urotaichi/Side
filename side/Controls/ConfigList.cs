@@ -269,6 +269,14 @@ namespace MasaoPlus.Controls
             {
                 Value = configParam.Value
             };
+            if (int.TryParse(configParam.Min, out int min))
+            {
+                cell.Min = min;
+            }
+            if (int.TryParse(configParam.Max, out int max))
+            {
+                cell.Max = max;
+            }
             ConfView[1, rowIndex] = cell;
         }
 
