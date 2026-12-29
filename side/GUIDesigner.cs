@@ -507,6 +507,9 @@ namespace MasaoPlus
             }
         }
 
+        // 画面への重ね描きを速くするため、レイヤー画像は乗算済みアルファで持つ。
+        private const PixelFormat LayerPixelFormat = PixelFormat.Format32bppPArgb;
+
         public void UpdateForegroundBuffer()
         {
             bool clear = ForeLayerBmp != null;
@@ -514,11 +517,11 @@ namespace MasaoPlus
             {
                 if (Global.state.MapEditMode)
                 {
-                    ForeLayerBmp = new Bitmap(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.MapSize.x * Global.cpd.runtime.Definitions.ChipSize.Width), LogicalToDeviceUnits(Global.cpd.runtime.Definitions.MapSize.y * Global.cpd.runtime.Definitions.ChipSize.Height), PixelFormat.Format32bppArgb);
+                    ForeLayerBmp = new Bitmap(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.MapSize.x * Global.cpd.runtime.Definitions.ChipSize.Width), LogicalToDeviceUnits(Global.cpd.runtime.Definitions.MapSize.y * Global.cpd.runtime.Definitions.ChipSize.Height), LayerPixelFormat);
                 }
                 else
                 {
-                    ForeLayerBmp = new Bitmap(LogicalToDeviceUnits(CurrentStageSize.x * Global.cpd.runtime.Definitions.ChipSize.Width), CurrentStageSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), PixelFormat.Format32bppArgb);
+                    ForeLayerBmp = new Bitmap(LogicalToDeviceUnits(CurrentStageSize.x * Global.cpd.runtime.Definitions.ChipSize.Width), CurrentStageSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), LayerPixelFormat);
                 }
             }
             using (Graphics graphics = Graphics.FromImage(ForeLayerBmp))
@@ -562,7 +565,7 @@ namespace MasaoPlus
             if (BackLayerBmp[layerIndex] == null)
             {
                 BackLayerBmp[layerIndex] = new Bitmap(LogicalToDeviceUnits(CurrentLayerSize.x * Global.cpd.runtime.Definitions.ChipSize.Width),
-                    CurrentLayerSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), PixelFormat.Format32bppArgb);
+                    CurrentLayerSize.y * LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height), LayerPixelFormat);
             }
 
             using (Graphics graphics = Graphics.FromImage(BackLayerBmp[layerIndex]))
@@ -869,18 +872,20 @@ namespace MasaoPlus
             b.UnlockBits(bitmapData);
         }
 
-        // 全ピクセルのアルファ値を半分にする（読み込み時間に響くため直接書き換える）
+        // 全ピクセルの不透明度を半分にする（読み込み時間に響くため直接書き換える）
         public static unsafe void HalfTransparentBitmap2(Bitmap b)
         {
-            BitmapData bitmapData = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
+            // 乗算済みアルファなので、色もアルファと一緒に半分にする。
+            BitmapData bitmapData = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
             nint scan0 = bitmapData.Scan0;
             int stride = bitmapData.Stride, width = bitmapData.Width;
             Parallel.For(0, bitmapData.Height, y =>
             {
-                byte* alpha = (byte*)scan0 + (long)y * stride + 3;
-                for (byte* end = alpha + width * 4; alpha < end; alpha += 4)
+                uint* pixel = (uint*)((byte*)scan0 + (long)y * stride);
+                for (uint* end = pixel + width; pixel < end; pixel++)
                 {
-                    *alpha = (byte)((*alpha + 1) >> 1);
+                    // 4チャンネルそれぞれを(値+1)/2にする。
+                    *pixel -= (*pixel >> 1) & 0x7F7F7F7Fu;
                 }
             });
             b.UnlockBits(bitmapData);
