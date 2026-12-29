@@ -96,7 +96,12 @@ namespace MasaoPlus.Dialogs
                         setLayerSize(ref Global.cpd.project.Runtime.Definitions.LayerSize4);
                     }
                     SetState(DialogText.Get("LoadingChipData"));
-                    ChipDataClass chipDataClass = ChipDataClass.ParseXML(Path.Combine(Path.GetDirectoryName(load), Global.cpd.runtime.Definitions.ChipDefinition));
+                    string chipDefinitionPath = Path.Combine(Path.GetDirectoryName(load), Global.cpd.runtime.Definitions.ChipDefinition);
+                    ChipDataClass chipDataClass = ChipDataClass.ParseXML(chipDefinitionPath);
+                    if (chipDataClass != null)
+                    {
+                        ValidateLayerChipDefinition(chipDataClass, Global.cpd.runtime, chipDefinitionPath);
+                    }
                     if (CurrentProjectData.UseLayer)
                     {
                         for (int i = 0; i < chipDataClass.Layerchip.Length; i++)
@@ -158,6 +163,14 @@ namespace MasaoPlus.Dialogs
                 MessageBox.Show(DialogText.Get("ProjectLoadFailedWithDetails", Environment.NewLine, ex.Message), DialogText.Get("ProjectLoadErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 Application.Restart();
                 Environment.Exit(-1);
+            }
+        }
+
+        public static void ValidateLayerChipDefinition(ChipDataClass chips, Runtime runtime, string path)
+        {
+            if (runtime.Definitions.LayerSize.bytesize != 0 && (chips.Layerchip == null || chips.Layerchip.Length == 0))
+            {
+                throw new InvalidDataException(DialogText.Get("MissingLayerChipDefinition", path));
             }
         }
 

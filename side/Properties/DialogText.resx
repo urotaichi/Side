@@ -249,6 +249,9 @@
   <data name="LoadingChipData" xml:space="preserve">
     <value>チップデータを読み込んでいます...</value>
   </data>
+  <data name="MissingLayerChipDefinition" xml:space="preserve">
+    <value>チップ定義ファイル「{0}」に、プロジェクトに必要な背景レイヤーのチップ定義がありません。対応するランタイムのチップ定義を復元してください。</value>
+  </data>
   <data name="PreparingImages" xml:space="preserve">
     <value>画像を準備しています...</value>
   </data>
