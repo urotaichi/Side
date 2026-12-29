@@ -135,6 +135,8 @@ SOFTWARE.
 
 現在はurotaichiが開発・メンテナンスを行っています。
 
+開発には .NET 10 SDK と Visual Studio の MSBuild が必要です。`global.json` により、インストール済みの .NET 10 SDK の最新機能バンドが選択されます。通常版のビルドには COM 参照があるため、Visual Studio の MSBuild を使用してください。
+
 - 🌐 開発者サイト: [urotaichi corporation](https://urotaichi.com/)
 - 📖 詳しい使い方: [Sideを使って正男を作成する - スーパー正男～GMS～](http://masao.kame33.com/setsumei/sakusei/side/)
 
