@@ -22,6 +22,7 @@ try {
     $pattern.SetPixel(140, 20, [Drawing.Color]::Transparent)
     $result = $renderer::CreatePatternExtensions($pattern, $extension, $size)
     try {
+        $markerPixels = 0
         for ($y = 0; $y -lt 32; $y++) {
             for ($x = 0; $x -lt 32; $x++) {
                 $item = $pattern.GetPixel(32 + $x, 128 + $y)
@@ -29,8 +30,12 @@ try {
                 if ($actualItem.A -ne $item.A -or ($item.A -ne 0 -and $actualItem.ToArgb() -ne $item.ToArgb())) {
                     throw "Item pattern mismatch at $x,$y"
                 }
-                $marked = $extension.GetPixel(160 + $x, $y).ToArgb() -ne $extension.GetPixel(192 + $x, $y).ToArgb()
-                $expected = if ($marked) { $extension.GetPixel(192 + $x, $y) } else { $item }
+                $marked = $x -lt 31 -and $y -lt 31 -and
+                    $extension.GetPixel(161 + $x, $y + 1).ToArgb() -ne $extension.GetPixel(193 + $x, $y + 1).ToArgb()
+                $expected = if ($marked) {
+                    $markerPixels++
+                    $extension.GetPixel(193 + $x, $y + 1)
+                } else { $item }
                 $actual = $result.GetPixel(32 + $x, $y)
                 if ($actual.A -ne $expected.A -or ($expected.A -ne 0 -and $actual.ToArgb() -ne $expected.ToArgb())) {
                     throw "Three-coin marker mismatch at $x,$y"
@@ -46,6 +51,7 @@ try {
                 }
             }
         }
+        if ($markerPixels -eq 0) { throw 'Three-coin marker was not found.' }
     } finally { $result.Dispose() }
 
     $pattern.SetPixel(32, 128, [Drawing.Color]::Lime)
