@@ -112,38 +112,24 @@ namespace MasaoPlus
 
         public void ClearBuffer()
         {
-            StageBuffer.Clear();
+            history.Clear();
             ChangeBufferInvoke?.Invoke();
         }
 
         public void AddBuffer()
         {
-            if (StageBuffer.Count > BufferCurrent + 1)
-            {
-                StageBuffer.RemoveRange(BufferCurrent + 1, StageBuffer.Count - (BufferCurrent + 1));
-            }
-            if (Global.state.EditingForeground)
-            {
-                StageBuffer.Add((LayerObject)Global.cpd.EditingMap.Clone());
-            }
-            else
-            {
-                StageBuffer.Add((LayerObject)Global.cpd.EditingLayer.Clone());
-            }
-            BufferCurrent = StageBuffer.Count - 1;
-            if (BufferCurrent != 0)
+            if (history.Add(EditingSource, Global.state.Use3rdMapDataCurrently, Global.state.GetCByte)
+                && history.Position != 0)
             {
                 Global.state.EditFlag = true;
             }
             ChangeBufferInvoke?.Invoke();
         }
 
-        private void ApplyBuffer(int newBufferCurrent)
+        private void ApplyBuffer(LayerObject clonedBuffer)
         {
             Global.state.EditFlag = true;
             Global.MainWnd.UpdateStatus(CoreText.Get("Core081"));
-            BufferCurrent = newBufferCurrent;
-            LayerObject clonedBuffer = (LayerObject)StageBuffer[BufferCurrent].Clone();
             LayerObject before = EditingSource;
 
             if (Global.state.EditingForeground)
@@ -202,20 +188,19 @@ namespace MasaoPlus
 
         public void Undo()
         {
-            if (BufferCurrent <= 0)
+            // ドラッグ中の操作は未保存なので、マウスを離すまで履歴を移動しない。
+            if (!MousePressed && history.Undo() is LayerObject restored)
             {
-                return;
+                ApplyBuffer(restored);
             }
-            ApplyBuffer(BufferCurrent - 1);
         }
 
         public void Redo()
         {
-            if (BufferCurrent >= StageBuffer.Count - 1)
+            if (!MousePressed && history.Redo() is LayerObject restored)
             {
-                return;
+                ApplyBuffer(restored);
             }
-            ApplyBuffer(BufferCurrent + 1);
         }
 
         public Size BufferSize
@@ -2498,9 +2483,13 @@ namespace MasaoPlus
 
         private CopyPasteTool cpaste;
 
-        public List<LayerObject> StageBuffer = [];
+        private const int UndoLimit = 100;
 
-        public int BufferCurrent = -1;
+        private readonly StageHistory history = new(UndoLimit);
+
+        public int BufferCurrent => history.Position;
+
+        public int BufferCount => history.Count;
 
         public string ClipedString;
 
