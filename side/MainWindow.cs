@@ -1015,9 +1015,12 @@ namespace MasaoPlus
             {
                 ChipChar.Text = $"[{chara}]";
             }
+            // 一覧の再描画を待たずに左上の文字を表示する
+            ChipChar.Refresh();
+            ChipDescription.Refresh();
             if (DrawType.SelectedIndex == 3)
             {
-                GuiChipList.Refresh();
+                GuiChipList.Invalidate(true);
                 return;
             }
             int num = 0;

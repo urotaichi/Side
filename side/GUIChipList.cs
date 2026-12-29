@@ -23,13 +23,14 @@ namespace MasaoPlus
                 {
                     return;
                 }
+                ChipsData chip;
                 if (Global.state.MapEditMode)
                 {
                     if (value >= Global.cpd.Worldchip.Length || value < 0)
                     {
                         return;
                     }
-                    Global.state.CurrentChip = Global.cpd.Worldchip[value];
+                    chip = Global.cpd.Worldchip[value];
                 }
                 else if (!CurrentProjectData.UseLayer || Global.state.EditingForeground)
                 {
@@ -47,7 +48,7 @@ namespace MasaoPlus
                     {
                         return;
                     }
-                    Global.state.CurrentChip = array[value];
+                    chip = array[value];
                 }
                 else
                 {
@@ -55,10 +56,16 @@ namespace MasaoPlus
                     {
                         return;
                     }
-                    Global.state.CurrentChip = Global.cpd.Layerchip[value];
+                    chip = Global.cpd.Layerchip[value];
+                }
+                // ドラッグ中のMouseMoveで同じチップを選び直して再描画しない
+                if (value == selectedIndex && Global.state.CurrentChip.Chips == chip.Chips)
+                {
+                    return;
                 }
                 selectedIndex = value;
-                Refresh();
+                // 一覧の再描画はCurrentChipの変更イベント側で行う
+                Global.state.CurrentChip = chip;
             }
         }
 
