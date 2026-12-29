@@ -3,7 +3,7 @@
   <Definitions>
     <Name>ドットイート正男</Name>
     <translations><text lang="en-US"><name>Dot-Eating Masao</name></text></translations>
-    <DefVersion>5.06</DefVersion>
+    <DefVersion>5.07</DefVersion>
     <RequireLower>3.1</RequireLower>
     <Author>RYO</Author>
     <Update>https://urotaichi.com/other/side/mc_d.xml</Update>
