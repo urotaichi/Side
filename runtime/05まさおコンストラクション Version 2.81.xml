@@ -3,7 +3,7 @@
   <Definitions>
     <Name>まさおコンストラクション Version 2.81</Name>
     <translations><text lang="en-US"><name>Masao Construction Version 2.81</name></text></translations>
-    <DefVersion>5.06</DefVersion>
+    <DefVersion>5.07</DefVersion>
     <RequireLower>2.4</RequireLower>
     <Author>RYO</Author>
     <Update>https://urotaichi.com/other/side/mc28.xml</Update>
