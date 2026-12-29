@@ -140,7 +140,7 @@ namespace MasaoPlus
 
         public string Version;
 
-        public double CheckVersion = 4.90;
+        public double CheckVersion = 4.91;
 
         public string EditorIdStr;
 
