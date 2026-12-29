@@ -187,7 +187,7 @@ namespace MasaoPlus
                     ChipData cschip = chipData.GetCSChip();
                     if (Global.config.draw.ExtendDraw && cschip.xdraw != default && cschip.xdbackgrnd) // チップ裏に拡張画像を描画
                     {
-                        ChipRenderer.DrawExtendChip(e.Graphics, rectangle, cschip.xdraw, chipsize);
+                        ChipRenderer.DrawExtendChip(e.Graphics, rectangle, cschip, chipsize, !Global.state.MapEditMode && (!CurrentProjectData.UseLayer || Global.state.EditingForeground), chipData.character == "4");
                     }
                     if (!CurrentProjectData.UseLayer || Global.state.EditingForeground) // パターンマップチップ
                     {
@@ -242,7 +242,7 @@ namespace MasaoPlus
                     else if (Global.config.draw.ExtendDraw && cschip.xdraw != default && !cschip.xdbackgrnd)
                     {
                         // 前面拡張画像描画
-                        ChipRenderer.DrawExtendChip(e.Graphics, rectangle, cschip.xdraw, chipsize);
+                        ChipRenderer.DrawExtendChip(e.Graphics, rectangle, cschip, chipsize, !Global.state.MapEditMode && (!CurrentProjectData.UseLayer || Global.state.EditingForeground), chipData.character == "4");
                     }
                     e.Graphics.PixelOffsetMode = default;
                     if (chipData.idColor != null)

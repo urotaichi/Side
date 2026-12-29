@@ -197,17 +197,17 @@ namespace MasaoPlus
                 LineInfo.Text = CoreText.Format("Core097", StageTextEditor.Lines.Length, length);
                 if (length == Global.state.GetCByteWidth)
                 {
-                    TextStatus.Text = CoreText.Get("Core052");
+                    SetTextStatus(CoreText.Get("Core052"));
                     return;
                 }
                 if (length > Global.state.GetCByteWidth)
                 {
                     int num2 = length - Global.state.GetCByteWidth;
-                    TextStatus.Text = CoreText.Format("Core098", num2);
+                    SetTextStatus(CoreText.Format("Core098", num2));
                     return;
                 }
                 int num3 = Global.state.GetCByteWidth - length;
-                TextStatus.Text = CoreText.Format("Core099", num3);
+                SetTextStatus(CoreText.Format("Core099", num3));
             }
             else
             {
@@ -216,18 +216,74 @@ namespace MasaoPlus
                 LineInfo.Text = CoreText.Format("Core101", StageTextEditor.Lines.Length, length);
                 if (length == Global.state.GetCByteWidth)
                 {
-                    TextStatus.Text = CoreText.Get("Core052");
+                    SetTextStatus(CoreText.Get("Core052"));
                     return;
                 }
                 if (length > Global.state.GetCByteWidth)
                 {
                     int num2 = length - Global.state.GetCByteWidth;
-                    TextStatus.Text = CoreText.Format("Core102", num2);
+                    SetTextStatus(CoreText.Format("Core102", num2));
                     return;
                 }
                 int num3 = Global.state.GetCByteWidth - length;
-                TextStatus.Text = CoreText.Format("Core103", num3);
+                SetTextStatus(CoreText.Format("Core103", num3));
             }
+        }
+
+        private void SetTextStatus(string status)
+        {
+            (int Line, int Position, string Element)? invalidElement = FindInvalidMapElement();
+            TextStatus.Text = invalidElement.HasValue
+                ? CoreText.Format("Core165", invalidElement.Value.Line + 1, invalidElement.Value.Position + 1, invalidElement.Value.Element)
+                : status;
+        }
+
+        private (int Line, int Position, string Element)? FindInvalidMapElement()
+        {
+            string[] lines = StageTextEditor.Lines;
+            for (int lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+            {
+                if (Global.state.Use3rdMapDataCurrently)
+                {
+                    string[] elements = lines[lineIndex].Split(',');
+                    for (int position = 0; position < elements.Length; position++)
+                    {
+                        if (!IsKnownMapElement(elements[position]))
+                        {
+                            return (lineIndex, position, elements[position]);
+                        }
+                    }
+                }
+                else
+                {
+                    for (int position = 0; position < lines[lineIndex].Length; position++)
+                    {
+                        string element = lines[lineIndex][position].ToString();
+                        if (!IsKnownMapElement(element))
+                        {
+                            return (lineIndex, position, element);
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        private bool IsKnownMapElement(string element)
+        {
+            if (Global.state.MapEditMode)
+            {
+                return Global.MainWnd.MainDesigner.DrawWorldRef.ContainsKey(element);
+            }
+            if (Global.state.EditingForeground)
+            {
+                return Global.state.Use3rdMapDataCurrently
+                    ? Global.MainWnd.MainDesigner.DrawItemCodeRef.ContainsKey(element)
+                    : Global.MainWnd.MainDesigner.DrawItemRef.ContainsKey(element);
+            }
+            return Global.state.Use3rdMapDataCurrently
+                ? Global.MainWnd.MainDesigner.DrawLayerCodeRef.ContainsKey(element)
+                : Global.MainWnd.MainDesigner.DrawLayerRef.ContainsKey(element);
         }
 
         private void TextLineNo_Paint(object sender, PaintEventArgs e)
@@ -303,7 +359,7 @@ namespace MasaoPlus
                     return false;
                 }
             }
-            return true;
+            return FindInvalidMapElement() == null;
         }
 
         private int GetLastVisibleRowIndex()
@@ -360,6 +416,7 @@ namespace MasaoPlus
 
         private void StageTextEditor_TextChanged(object sender, EventArgs e)
         {
+            LineInfoUpdate();
             if (CanConvertTextSource())
             {
                 EnableTranslate.Enabled = true;

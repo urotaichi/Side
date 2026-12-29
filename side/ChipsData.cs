@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Xml.Serialization;
 
 namespace MasaoPlus
@@ -13,9 +14,10 @@ namespace MasaoPlus
             {
                 return default;
             }
+            ChipData selected = Chips[0];
             if (relation == "" || relation == null || !Global.state.ChipRegister.TryGetValue(relation, out string value))
             {
-                return Chips[0];
+                return GetModeItemChip(selected);
             }
             if (relation == "WaterVisible" && value == "1" &&
                 Global.state.ChipRegister.TryGetValue("InvisLayer", out string layerMode) &&
@@ -24,16 +26,41 @@ namespace MasaoPlus
                 // bool21: true は layer_mode=1（背景レイヤー未使用）。
                 value = "2";
             }
-            int num = 0;
             foreach (ChipData chipData in Chips)
             {
                 if (chipData.value == value)
                 {
-                    return Chips[num];
+                    selected = chipData;
+                    break;
                 }
-                num++;
             }
-            return Chips[0];
+            return GetModeItemChip(selected);
+        }
+
+        private readonly ChipData GetModeItemChip(ChipData chip)
+        {
+            if (!modeItem || !Global.state.ChipRegister.TryGetValue("tokugi", out string mode) ||
+                (mode != "14" && mode != "15"))
+            {
+                return chip;
+            }
+
+            if (relation == "coin1" || relation == "coin3")
+            {
+                if (chip.value != "1" ||
+                    (Global.state.ChipRegister.TryGetValue(relation, out string setting) &&
+                     int.TryParse(setting, out int type) && type >= 2))
+                {
+                    return chip;
+                }
+                if (mode == "14")
+                {
+                    chip.pattern = relation == "coin1" ? new Point(288, 320) : new Point(224, 320);
+                }
+            }
+            chip.xdraw = default;
+            chip.xdbackgrnd = false;
+            return chip;
         }
 
         // カスタムパーツの説明はベースパーツからの日本語コピー。描画判定に使うため保存値は変えず、表示時に翻訳する。
@@ -73,6 +100,9 @@ namespace MasaoPlus
 
         [XmlAttribute("rel")]
         public string relation;
+
+        [XmlAttribute("mode-item")]
+        public bool modeItem;
 
         [XmlElement("chip")]
         public ChipData[] Chips;

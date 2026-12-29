@@ -14,11 +14,53 @@ namespace MasaoPlus
         /// <summary>
         /// 拡張画像を描画します
         /// </summary>
-        public static void DrawExtendChip(Graphics g, Rectangle rectangle, Point xdraw, Size chipsize)
+        public static void DrawExtendChip(Graphics g, Rectangle rectangle, ChipData chip, Size chipsize, bool foreground, bool water)
         {
-            // 拡張描画画像は今のところ正方形だけだからInterpolationModeは固定
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
-            g.DrawImage(Global.MainWnd.MainDesigner.DrawExOrig, rectangle, new Rectangle(xdraw, chipsize), GraphicsUnit.Pixel);
+            var designer = Global.MainWnd.MainDesigner;
+            Rectangle? source = GetPatternExtensionSource(chip, chipsize, foreground, water);
+            if (source.HasValue && designer.DrawPatternExtensions != null)
+                g.DrawImage(designer.DrawPatternExtensions, rectangle, source.Value, GraphicsUnit.Pixel);
+            else
+                g.DrawImage(designer.DrawExOrig, rectangle, new Rectangle(chip.xdraw, chipsize), GraphicsUnit.Pixel);
+        }
+
+        public static Rectangle? GetPatternExtensionSource(ChipData chip, Size chipsize, bool foreground, bool water)
+        {
+            if (!foreground || chipsize != new Size(32, 32)) return null;
+            if (chip.xdbackgrnd && chip.xdraw == new Point(160, 0)) return new Rectangle(0, 0, 32, 32);
+            if (chip.xdbackgrnd && chip.xdraw == new Point(192, 0)) return new Rectangle(32, 0, 32, 32);
+            if (water && !chip.xdbackgrnd && chip.xdraw == new Point(224, 0)) return new Rectangle(64, 0, 32, 32);
+            return null;
+        }
+
+        public static Bitmap CreatePatternExtensions(Image pattern, Image extension, Size chipsize)
+        {
+            if (chipsize != new Size(32, 32) || pattern.Width < 160 || pattern.Height < 160 ||
+                extension.Width < 256 || extension.Height < 32)
+                return null;
+
+            using var patternBitmap = new Bitmap(pattern);
+            using var extensionBitmap = new Bitmap(extension);
+            using var marker = new Bitmap(32, 32, PixelFormat.Format32bppArgb);
+            var result = new Bitmap(96, 32, PixelFormat.Format32bppArgb);
+            for (int y = 0; y < 32; y++)
+            {
+                for (int x = 0; x < 32; x++)
+                {
+                    Color item = patternBitmap.GetPixel(32 + x, 128 + y);
+                    result.SetPixel(x, y, item);
+                    result.SetPixel(32 + x, y, item);
+                    // ３枚表示と通常表示の差分だけをマークとして重ねる。
+                    if (extensionBitmap.GetPixel(160 + x, y).ToArgb() != extensionBitmap.GetPixel(192 + x, y).ToArgb())
+                        marker.SetPixel(x, y, extensionBitmap.GetPixel(192 + x, y));
+                    if (x + y >= 31)
+                        result.SetPixel(64 + x, y, patternBitmap.GetPixel(128 + x, y));
+                }
+            }
+            using (Graphics graphics = Graphics.FromImage(result))
+                graphics.DrawImageUnscaled(marker, 32, 0);
+            return result;
         }
 
         /// <summary>
