@@ -2340,8 +2340,132 @@ namespace MasaoPlus
             }
         }
 
+        private bool TryResolveRedrawChip(Point point, out ChipsData chipsData)
+        {
+            chipsData = default;
+            if (StageText.IsOverflow(point))
+            {
+                return false;
+            }
+
+            string stageChar = StageText.GetStageChar(point);
+            if (Global.state.EditingForeground)
+            {
+                if (Global.state.MapEditMode)
+                {
+                    return DrawWorldRef.TryGetValue(stageChar, out chipsData);
+                }
+                if (Global.state.Use3rdMapDataCurrently)
+                {
+                    return DrawItemCodeRef.TryGetValue(stageChar, out chipsData);
+                }
+                return DrawItemRef.TryGetValue(stageChar, out chipsData);
+            }
+
+            if (Global.state.Use3rdMapDataCurrently)
+            {
+                return DrawLayerCodeRef.TryGetValue(stageChar, out chipsData);
+            }
+            return DrawLayerRef.TryGetValue(stageChar, out chipsData);
+        }
+
+        private bool TryRedrawStandardMapDirect(Graphics g, Rectangle rect)
+        {
+            if (rect.Width <= 0 || rect.Height <= 0)
+            {
+                return true;
+            }
+
+            Rectangle stageRect = Rectangle.Intersect(
+                rect,
+                new Rectangle(0, 0, Global.state.GetCSSize.x, Global.state.GetCSSize.y));
+            if (stageRect.Width <= 0 || stageRect.Height <= 0)
+            {
+                return true;
+            }
+
+            const int overlapSearchMargin = 32;
+            int left = Math.Max(0, stageRect.Left - overlapSearchMargin);
+            int top = Math.Max(0, stageRect.Top - overlapSearchMargin);
+            int right = Math.Min(Global.state.GetCSSize.x, stageRect.Right + overlapSearchMargin);
+            int bottom = Math.Min(Global.state.GetCSSize.y, stageRect.Bottom + overlapSearchMargin);
+            for (int y = top; y < bottom; y++)
+            {
+                for (int x = left; x < right; x++)
+                {
+                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData neighbor))
+                    {
+                        continue;
+                    }
+                    ChipData neighborChip = neighbor.GetCSChip();
+                    if (neighborChip.size == default && neighborChip.view_size == default)
+                    {
+                        continue;
+                    }
+                    Rectangle neighborRect = GetPenChipStageRect(new Point(x, y), neighbor);
+                    if (neighborRect.IntersectsWith(stageRect))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            for (int y = stageRect.Top; y < stageRect.Bottom; y++)
+            {
+                for (int x = stageRect.Left; x < stageRect.Right; x++)
+                {
+                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData chipsData))
+                    {
+                        continue;
+                    }
+                    ChipData chip = chipsData.GetCSChip();
+                    if (chip.size != default || chip.view_size != default)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            Size chipSize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
+            Rectangle pixelRect = new(
+                stageRect.X * chipSize.Width,
+                stageRect.Y * chipSize.Height,
+                stageRect.Width * chipSize.Width,
+                stageRect.Height * chipSize.Height);
+
+            g.CompositingMode = CompositingMode.SourceCopy;
+            g.FillRectangle(Brushes.Transparent, pixelRect);
+            g.CompositingMode = CompositingMode.SourceOver;
+
+            g.PixelOffsetMode = PixelOffsetMode.Half;
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            for (int y = stageRect.Top; y < stageRect.Bottom; y++)
+            {
+                for (int x = stageRect.Left; x < stageRect.Right; x++)
+                {
+                    if (!TryResolveRedrawChip(new Point(x, y), out ChipsData chipsData))
+                    {
+                        continue;
+                    }
+                    ChipData chip = chipsData.GetCSChip();
+                    DrawNormalSizeMap(chip, g, new Point(x, y), Global.state.EditingForeground, chipsData.character, x, Global.state.EdittingLayerIndex);
+                    if (chipsData.idColor != null)
+                    {
+                        ChipRenderer.DrawIdColorMark(g, new Point(LogicalToDeviceUnits(x * Global.cpd.runtime.Definitions.ChipSize.Width),
+                            LogicalToDeviceUnits(y * Global.cpd.runtime.Definitions.ChipSize.Height)), chipsData.idColor, this);
+                    }
+                }
+            }
+            return true;
+        }
+
         public void RedrawMap(Graphics g, Rectangle rect)
         {
+            if (TryRedrawStandardMapDirect(g, rect))
+            {
+                return;
+            }
+
             Size chipsize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
             using Bitmap bitmap = new(rect.Width * chipsize.Width, rect.Height * chipsize.Height, PixelFormat.Format32bppArgb);
             using (Graphics graphics = Graphics.FromImage(bitmap))
