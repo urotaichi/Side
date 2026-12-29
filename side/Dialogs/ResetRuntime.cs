@@ -182,25 +182,7 @@ namespace MasaoPlus.Dialogs
                 }
                 num++;
             }
-            project.Runtime.Definitions.StageSize = Global.cpd.project.Runtime.Definitions.StageSize;
-            project.Runtime.Definitions.StageSize2 = Global.cpd.project.Runtime.Definitions.StageSize2;
-            project.Runtime.Definitions.StageSize3 = Global.cpd.project.Runtime.Definitions.StageSize3;
-            project.Runtime.Definitions.StageSize4 = Global.cpd.project.Runtime.Definitions.StageSize4;
-            if (isLayerMigration)
-            {
-                // レイヤー移行時はLayerSize2-4をLayerSizeと同じサイズに設定
-                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize2, project.Runtime.Definitions.LayerSize);
-                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize3, project.Runtime.Definitions.LayerSize);
-                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize4, project.Runtime.Definitions.LayerSize);
-            }
-            else
-            {
-                project.Runtime.Definitions.LayerSize = Global.cpd.project.Runtime.Definitions.LayerSize;
-                project.Runtime.Definitions.LayerSize2 = Global.cpd.project.Runtime.Definitions.LayerSize2;
-                project.Runtime.Definitions.LayerSize3 = Global.cpd.project.Runtime.Definitions.LayerSize3;
-                project.Runtime.Definitions.LayerSize4 = Global.cpd.project.Runtime.Definitions.LayerSize4;
-            }
-            project.Runtime.Definitions.MapSize = Global.cpd.project.Runtime.Definitions.MapSize;
+            CopyRuntimeSizes(project, Global.cpd.project, isLayerMigration);
             project.Use3rdMapData = Global.cpd.project.Use3rdMapData;
             project.CustomPartsDefinition = Global.cpd.project?.CustomPartsDefinition;
             if (CurrentProjectData.UseLayer || isLayerMigration)
@@ -222,22 +204,7 @@ namespace MasaoPlus.Dialogs
                 project.StageData2 = (LayerObject)Global.cpd.project.StageData2.Clone();
                 project.StageData3 = (LayerObject)Global.cpd.project.StageData3.Clone();
                 project.StageData4 = (LayerObject)Global.cpd.project.StageData4.Clone();
-                foreach (var layer in Global.cpd.project.LayerData)
-                {
-                    project.LayerData.Add((LayerObject)layer.Clone());
-                }
-                foreach (var layer in Global.cpd.project.LayerData2)
-                {
-                    project.LayerData2.Add((LayerObject)layer.Clone());
-                }
-                foreach (var layer in Global.cpd.project.LayerData3)
-                {
-                    project.LayerData3.Add((LayerObject)layer.Clone());
-                }
-                foreach (var layer in Global.cpd.project.LayerData4)
-                {
-                    project.LayerData4.Add((LayerObject)layer.Clone());
-                }
+                CopyLayers(project, Global.cpd.project);
                 project.MapData = (LayerObject)Global.cpd.project.MapData.Clone();
             }
             else
@@ -296,6 +263,10 @@ namespace MasaoPlus.Dialogs
                             project.LayerData4.Add(LayerDataCopy(project, layer, chipDataClass.Layerchip, NullChip, project.Runtime.Definitions.LayerSize4));
                         }
                     }
+                }
+                else
+                {
+                    CopyLayers(project, Global.cpd.project);
                 }
 
                 NullChip = chipDataClass.WorldChip[0];
@@ -395,6 +366,36 @@ namespace MasaoPlus.Dialogs
             Close();
         }
 
+        private static void CopyLayers(Project project, Project previous)
+        {
+            foreach (var layer in previous.LayerData) project.LayerData.Add((LayerObject)layer.Clone());
+            foreach (var layer in previous.LayerData2) project.LayerData2.Add((LayerObject)layer.Clone());
+            foreach (var layer in previous.LayerData3) project.LayerData3.Add((LayerObject)layer.Clone());
+            foreach (var layer in previous.LayerData4) project.LayerData4.Add((LayerObject)layer.Clone());
+        }
+
+        private static void CopyRuntimeSizes(Project project, Project previous, bool isLayerMigration)
+        {
+            project.Runtime.Definitions.StageSize = previous.Runtime.Definitions.StageSize;
+            project.Runtime.Definitions.StageSize2 = previous.Runtime.Definitions.StageSize2;
+            project.Runtime.Definitions.StageSize3 = previous.Runtime.Definitions.StageSize3;
+            project.Runtime.Definitions.StageSize4 = previous.Runtime.Definitions.StageSize4;
+            if (isLayerMigration)
+            {
+                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize2, project.Runtime.Definitions.LayerSize);
+                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize3, project.Runtime.Definitions.LayerSize);
+                Project.SetStageSize(ref project.Runtime.Definitions.LayerSize4, project.Runtime.Definitions.LayerSize);
+            }
+            else if (project.Runtime.Definitions.LayerSize.bytesize != 0)
+            {
+                project.Runtime.Definitions.LayerSize = previous.Runtime.Definitions.LayerSize;
+                project.Runtime.Definitions.LayerSize2 = previous.Runtime.Definitions.LayerSize2;
+                project.Runtime.Definitions.LayerSize3 = previous.Runtime.Definitions.LayerSize3;
+                project.Runtime.Definitions.LayerSize4 = previous.Runtime.Definitions.LayerSize4;
+            }
+            project.Runtime.Definitions.MapSize = previous.Runtime.Definitions.MapSize;
+        }
+
         private LayerObject StageDataCopy(Project project, LayerObject StageData, ChipsData[] Mapchip, ChipsData nullchip, Runtime.DefinedData.StageSizeData size)
         {
             string nullcharacter;
@@ -422,6 +423,7 @@ namespace MasaoPlus.Dialogs
                         if (project.Use3rdMapData)
                         {
                             text = StageData.GetCell(k, l, true, 1);
+                            stagearray[l] = nullcharacter;
                             switch (ChipMethod.SelectedIndex)
                             {
                                 case 0: // 文字で合わせる
@@ -473,6 +475,7 @@ namespace MasaoPlus.Dialogs
                         else
                         {
                             text = StageData.GetCell(k, l, false, Global.cpd.runtime.Definitions.StageSize.bytesize);
+                            int previousLength = stringBuilder.Length;
                             switch (ChipMethod.SelectedIndex)
                             {
                                 case 0: // 文字で合わせる
@@ -520,6 +523,7 @@ namespace MasaoPlus.Dialogs
                                         break;
                                     }
                             }
+                            if (stringBuilder.Length == previousLength) stringBuilder.Append(nullcharacter);
                         }
                     }
                     while (l < size.x)
@@ -571,6 +575,7 @@ namespace MasaoPlus.Dialogs
                             if (project.Use3rdMapData)
                             {
                                 text = LayerData.GetCell(num6, num7, true, 1);
+                                stagearray[num7] = nullcharacter;
                                 switch (ChipMethod.SelectedIndex)
                                 {
                                     case 0: // 文字で合わせる
@@ -613,7 +618,7 @@ namespace MasaoPlus.Dialogs
                                             }
                                             else
                                             {
-                                                stringBuilder.Append(nullcharacter);
+                                                stagearray[num7] = nullcharacter;
                                             }
                                             break;
                                         }
@@ -622,6 +627,7 @@ namespace MasaoPlus.Dialogs
                             else
                             {
                                 text = LayerData.GetCell(num6, num7, false, size.bytesize);
+                                int previousLength = stringBuilder.Length;
                                 switch (ChipMethod.SelectedIndex)
                                 {
                                     case 0: // 文字で合わせる
@@ -669,6 +675,7 @@ namespace MasaoPlus.Dialogs
                                             break;
                                         }
                                 }
+                                if (stringBuilder.Length == previousLength) stringBuilder.Append(nullcharacter);
                             }
                         }
                         while (num7 < size.x)
@@ -724,6 +731,7 @@ namespace MasaoPlus.Dialogs
                             break;
                         }
                         string text = MapData[k].Substring(l * Global.cpd.runtime.Definitions.MapSize.bytesize, Global.cpd.runtime.Definitions.MapSize.bytesize);
+                        int previousLength = stringBuilder.Length;
                         switch (ChipMethod.SelectedIndex)
                         {
                             case 0: // 文字で合わせる
@@ -771,6 +779,7 @@ namespace MasaoPlus.Dialogs
                                     break;
                                 }
                         }
+                        if (stringBuilder.Length == previousLength) stringBuilder.Append(nullcharacter);
                     }
                     while (l < project.Runtime.Definitions.MapSize.x)
                     {

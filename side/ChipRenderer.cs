@@ -59,7 +59,10 @@ namespace MasaoPlus
                 }
             }
             using (Graphics graphics = Graphics.FromImage(result))
+            {
+                graphics.SetClip(new Rectangle(32, 0, 32, 32));
                 graphics.DrawImageUnscaled(marker, 32, 0);
+            }
             return result;
         }
 

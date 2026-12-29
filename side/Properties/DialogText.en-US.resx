@@ -249,6 +249,9 @@
   <data name="LoadingChipData" xml:space="preserve">
     <value>Loading tile data...</value>
   </data>
+  <data name="MissingLayerChipDefinition" xml:space="preserve">
+    <value>The tile definition file "{0}" is missing the background layer tile definitions required by this project. Restore the tile definitions for the matching runtime.</value>
+  </data>
   <data name="PreparingImages" xml:space="preserve">
     <value>Preparing images...</value>
   </data>
