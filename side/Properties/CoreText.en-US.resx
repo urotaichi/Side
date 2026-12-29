@@ -168,4 +168,5 @@
     <data name="Core162" xml:space="preserve"><value>Custom Part {0}</value></data>
     <data name="Core163" xml:space="preserve"><value>{0} (Copy)</value></data>
     <data name="Core164" xml:space="preserve"><value>Uncategorized</value></data>
+    <data name="Core165" xml:space="preserve"><value>Undefined character/code '{2}' (line {0}, element {1})</value></data>
 </root>

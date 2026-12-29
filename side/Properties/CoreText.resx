@@ -168,4 +168,5 @@
     <data name="Core162" xml:space="preserve"><value>カスタムパーツ{0}</value></data>
     <data name="Core163" xml:space="preserve"><value>{0}（コピー）</value></data>
     <data name="Core164" xml:space="preserve"><value>未設定</value></data>
+  <data name="Core165" xml:space="preserve"><value>未定義の文字/コード「{2}」 (行{0}, 要素{1})</value></data>
 </root>
