@@ -22,6 +22,8 @@
 			this.tabPage1 = new global::System.Windows.Forms.TabPage();
 			this.DarkModeComboBox = new global::System.Windows.Forms.ComboBox();
 			this.DarkModeLabel = new global::System.Windows.Forms.Label();
+			this.LanguageComboBox = new global::System.Windows.Forms.ComboBox();
+			this.LanguageLabel = new global::System.Windows.Forms.Label();
 			this.UsePropTextDialog = new global::System.Windows.Forms.CheckBox();
 			this.OutPutInititalSourceCode = new global::System.Windows.Forms.CheckBox();
 			this.WrapPropText = new global::System.Windows.Forms.CheckBox();
@@ -96,6 +98,8 @@
 			this.tabPage1.Controls.Add(this.WrapPropText);
 			this.tabPage1.Controls.Add(this.DarkModeLabel);
 			this.tabPage1.Controls.Add(this.DarkModeComboBox);
+			this.tabPage1.Controls.Add(this.LanguageLabel);
+			this.tabPage1.Controls.Add(this.LanguageComboBox);
 			this.tabPage1.Controls.Add(this.OutPutInititalSourceCode);
 			this.tabPage1.Controls.Add(this.UsePropTextDialog);
 			this.tabPage1.Controls.Add(this.IntegrateEditorId);
@@ -136,6 +140,24 @@
 			this.DarkModeComboBox.Name = "DarkModeComboBox";
 			this.DarkModeComboBox.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(183, 20));
 			this.DarkModeComboBox.TabIndex = 9;
+			this.LanguageLabel.AutoSize = true;
+			this.LanguageLabel.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(6), base.LogicalToDeviceUnits(189));
+			this.LanguageLabel.Name = "LanguageLabel";
+			this.LanguageLabel.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(80, 12));
+			this.LanguageLabel.TabIndex = 10;
+			this.LanguageLabel.Text = DesignerText.Get("DesignerText_side_SideConfig_LanguageLabel_Text");
+			this.LanguageComboBox.DropDownStyle = global::System.Windows.Forms.ComboBoxStyle.DropDownList;
+			this.LanguageComboBox.FlatStyle = (Global.state.DarkMode == global::System.Windows.Forms.SystemColorMode.Classic) ? global::System.Windows.Forms.FlatStyle.System : global::System.Windows.Forms.FlatStyle.Flat;
+			this.LanguageComboBox.FormattingEnabled = true;
+			this.LanguageComboBox.Items.AddRange(new object[]
+			{
+				Localization.Get("LanguageJapanese"),
+				Localization.Get("LanguageEnglish")
+			});
+			this.LanguageComboBox.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(230), base.LogicalToDeviceUnits(186));
+			this.LanguageComboBox.Name = "LanguageComboBox";
+			this.LanguageComboBox.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(183, 20));
+			this.LanguageComboBox.TabIndex = 11;
 			this.OutPutInititalSourceCode.AutoSize = true;
 			this.OutPutInititalSourceCode.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(6), base.LogicalToDeviceUnits(120));
 			this.OutPutInititalSourceCode.Name = "OutPutInititalSourceCode";
@@ -482,6 +504,10 @@
 		private global::System.Windows.Forms.Label DarkModeLabel;
 
 		private global::System.Windows.Forms.ComboBox DarkModeComboBox;
+
+		private global::System.Windows.Forms.Label LanguageLabel;
+
+		private global::System.Windows.Forms.ComboBox LanguageComboBox;
 
 		private global::System.Windows.Forms.TabPage tabPage2;
 

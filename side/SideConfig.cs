@@ -48,6 +48,7 @@ namespace MasaoPlus
             OutPutInititalSourceCode.Checked = Global.config.localSystem.OutPutInititalSourceCode;
             WrapPropText.Checked = Global.config.localSystem.WrapPropText;
             DarkModeComboBox.SelectedIndex = (int)Global.config.localSystem.DarkMode;
+            LanguageComboBox.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
             StartWithCL.Checked = Global.config.draw.StartUpWithClassicCL;
             WheelHorz.Checked = Global.config.draw.HScrollDefault;
             if (!Native.CheckRegistryAddmittion())
@@ -114,6 +115,7 @@ namespace MasaoPlus
             Global.config.localSystem.OutPutInititalSourceCode = OutPutInititalSourceCode.Checked;
             Global.config.localSystem.WrapPropText = WrapPropText.Checked;
             Global.config.localSystem.DarkMode = (SystemColorMode)DarkModeComboBox.SelectedIndex;
+            Global.config.localSystem.UiLanguage = LanguageComboBox.SelectedIndex == 1 ? "en-US" : "ja-JP";
             Global.config.draw.StartUpWithClassicCL = StartWithCL.Checked;
             Global.config.draw.HScrollDefault = WheelHorz.Checked;
             Close();

@@ -171,6 +171,7 @@ namespace MasaoPlus.Dialogs
         {
             using SideConfig sideConfig = new();
             sideConfig.ShowDialog();
+            languageSelector.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
         }
 
         private void CallRuntimeManager_Click(object sender, EventArgs e)

@@ -402,6 +402,9 @@
   <data name="DesignerText_side_SideConfig_DarkModeLabel_Text" xml:space="preserve">
     <value>Dark mode (restart required)</value>
   </data>
+  <data name="DesignerText_side_SideConfig_LanguageLabel_Text" xml:space="preserve">
+    <value>Language (restart required)</value>
+  </data>
   <data name="DesignerText_side_SideConfig_OutPutInititalSourceCode_Text" xml:space="preserve">
     <value>Output Parameters with Default Values (always output in 2.8) (&amp;P)</value>
   </data>

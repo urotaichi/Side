@@ -402,6 +402,9 @@
   <data name="DesignerText_side_SideConfig_DarkModeLabel_Text" xml:space="preserve">
     <value>ダークモードの設定[Sideの再起動が必要]</value>
   </data>
+  <data name="DesignerText_side_SideConfig_LanguageLabel_Text" xml:space="preserve">
+    <value>表示言語の設定[Sideの再起動が必要]</value>
+  </data>
   <data name="DesignerText_side_SideConfig_OutPutInititalSourceCode_Text" xml:space="preserve">
     <value>初期値のパラメータを出力する(2.8ではチェックの有無に関わらず出力)(&amp;P)</value>
   </data>
