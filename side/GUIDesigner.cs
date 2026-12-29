@@ -75,6 +75,7 @@ namespace MasaoPlus
 
         public void PaintStage(Graphics g, bool EnableExDraw)
         {
+            ClearChipResolveCache();
             g.PixelOffsetMode = PixelOffsetMode.Half;
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             bool extendDraw = Global.config.draw.ExtendDraw;
@@ -306,6 +307,7 @@ namespace MasaoPlus
 
         public void StageSourceToDrawBuffer()
         {
+            ClearChipResolveCache();
             if (Global.state.EditingForeground)
             {
                 UpdateForegroundBuffer();
@@ -375,6 +377,7 @@ namespace MasaoPlus
 
         public void ForceBufferResize()
         {
+            ClearChipResolveCache();
             ForeLayerBmp?.Dispose();
             ForeLayerBmp = null;
             for (int i = 0; i < BackLayerBmp.Count; i++)
@@ -684,7 +687,7 @@ namespace MasaoPlus
                             {
                                 chipsData = DrawLayerCodeRef[text];
                             }
-                            c = chipsData.GetCSChip();
+                            c = ResolveChipData(chipsData);
                             if (c.size != default) // 標準サイズより大きい
                             {
                                 if (Global.state.UseBuffered)
@@ -759,7 +762,7 @@ namespace MasaoPlus
                             {
                                 chipsData = DrawLayerRef[text];
                             }
-                            c = chipsData.GetCSChip();
+                            c = ResolveChipData(chipsData);
                             if (c.size != default) // 標準サイズより大きい
                             {
                                 if (Global.state.UseBuffered)
@@ -2342,31 +2345,7 @@ namespace MasaoPlus
 
         private bool TryResolveRedrawChip(Point point, out ChipsData chipsData)
         {
-            chipsData = default;
-            if (StageText.IsOverflow(point))
-            {
-                return false;
-            }
-
-            string stageChar = StageText.GetStageChar(point);
-            if (Global.state.EditingForeground)
-            {
-                if (Global.state.MapEditMode)
-                {
-                    return DrawWorldRef.TryGetValue(stageChar, out chipsData);
-                }
-                if (Global.state.Use3rdMapDataCurrently)
-                {
-                    return DrawItemCodeRef.TryGetValue(stageChar, out chipsData);
-                }
-                return DrawItemRef.TryGetValue(stageChar, out chipsData);
-            }
-
-            if (Global.state.Use3rdMapDataCurrently)
-            {
-                return DrawLayerCodeRef.TryGetValue(stageChar, out chipsData);
-            }
-            return DrawLayerRef.TryGetValue(stageChar, out chipsData);
+            return TryResolveChipsData(point, Global.state.EditingForeground, out chipsData);
         }
 
         private bool TryRedrawStandardMapDirect(Graphics g, Rectangle rect)
@@ -2397,7 +2376,7 @@ namespace MasaoPlus
                     {
                         continue;
                     }
-                    ChipData neighborChip = neighbor.GetCSChip();
+                    ChipData neighborChip = ResolveChipData(neighbor);
                     if (neighborChip.size == default && neighborChip.view_size == default)
                     {
                         continue;
@@ -2418,7 +2397,7 @@ namespace MasaoPlus
                     {
                         continue;
                     }
-                    ChipData chip = chipsData.GetCSChip();
+                    ChipData chip = ResolveChipData(chipsData);
                     if (chip.size != default || chip.view_size != default)
                     {
                         return false;
@@ -2447,7 +2426,7 @@ namespace MasaoPlus
                     {
                         continue;
                     }
-                    ChipData chip = chipsData.GetCSChip();
+                    ChipData chip = ResolveChipData(chipsData);
                     DrawNormalSizeMap(chip, g, new Point(x, y), Global.state.EditingForeground, chipsData.character, x, Global.state.EdittingLayerIndex);
                     if (chipsData.idColor != null)
                     {
@@ -2525,7 +2504,7 @@ namespace MasaoPlus
                                     goto IL_514;
                                 }
                             }
-                            ChipData cschip = chipsData.GetCSChip();
+                            ChipData cschip = ResolveChipData(chipsData);
                             if (cschip.size != default) DrawExtendSizeMap(cschip, graphics, point, Global.state.EditingForeground, chipsData.character, Global.state.EdittingLayerIndex);
                         }
                     IL_514:;
@@ -2582,7 +2561,7 @@ namespace MasaoPlus
                                     goto IL_9DD;
                                 }
                             }
-                            ChipData cschip = chipsData.GetCSChip();
+                            ChipData cschip = ResolveChipData(chipsData);
                             if (cschip.size == default)
                             {
                                 DrawNormalSizeMap(cschip, graphics, point, Global.state.EditingForeground, chipsData.character, rect.X, Global.state.EdittingLayerIndex);
@@ -2951,6 +2930,10 @@ namespace MasaoPlus
 
         private Rectangle dirtyStageRegion;
 
+        private readonly Dictionary<string, ChipsData> resolvedChipsCache = new(StringComparer.Ordinal);
+
+        private readonly Dictionary<string, ChipData> resolvedChipDataCache = new(StringComparer.Ordinal);
+
         private void BeginDirtyRegion()
         {
             hasDirtyRegion = false;
@@ -3022,6 +3005,81 @@ namespace MasaoPlus
             FlushPenDirtyRegion();
         }
 
+        public void ClearChipResolveCache()
+        {
+            resolvedChipsCache.Clear();
+            resolvedChipDataCache.Clear();
+        }
+
+        private string GetChipRelationValue(ChipsData chipsData)
+        {
+            if (string.IsNullOrEmpty(chipsData.relation))
+            {
+                return "";
+            }
+            return Global.state.ChipRegister.TryGetValue(chipsData.relation, out string value) ? value : "";
+        }
+
+        private ChipData ResolveChipData(ChipsData chipsData)
+        {
+            string mode = Global.state.ChipRegister.TryGetValue("tokugi", out string modeValue) ? modeValue : "";
+            string waterSwitch = Global.state.ChipRegister.TryGetValue("water_clear_switch", out string waterSwitchValue) ? waterSwitchValue : "";
+            string waterLevel = Global.state.ChipRegister.TryGetValue("water_clear_level", out string waterLevelValue) ? waterLevelValue : "";
+            string cacheKey =
+                $"{chipsData.character}|{chipsData.code}|{chipsData.relation}|{chipsData.modeItem}|"
+                + $"{GetChipRelationValue(chipsData)}|"
+                + $"{mode}|{waterSwitch}|{waterLevel}";
+            if (resolvedChipDataCache.TryGetValue(cacheKey, out ChipData cached))
+            {
+                return cached;
+            }
+            ChipData resolved = chipsData.GetCSChip();
+            resolvedChipDataCache[cacheKey] = resolved;
+            return resolved;
+        }
+
+        private bool TryResolveChipsData(Point point, bool foreground, out ChipsData chipsData)
+        {
+            chipsData = default;
+            if (StageText.IsOverflow(point))
+            {
+                return false;
+            }
+            string stageChar = StageText.GetStageChar(point);
+            string prefix = Global.state.MapEditMode ? "world|" :
+                foreground
+                    ? (Global.state.Use3rdMapDataCurrently ? "item-code|" : "item-char|")
+                    : (Global.state.Use3rdMapDataCurrently ? "layer-code|" : "layer-char|");
+            string cacheKey = prefix + stageChar;
+            if (resolvedChipsCache.TryGetValue(cacheKey, out chipsData))
+            {
+                return true;
+            }
+
+            bool resolved;
+            if (Global.state.MapEditMode)
+            {
+                resolved = DrawWorldRef.TryGetValue(stageChar, out chipsData);
+            }
+            else if (foreground)
+            {
+                resolved = Global.state.Use3rdMapDataCurrently
+                    ? DrawItemCodeRef.TryGetValue(stageChar, out chipsData)
+                    : DrawItemRef.TryGetValue(stageChar, out chipsData);
+            }
+            else
+            {
+                resolved = Global.state.Use3rdMapDataCurrently
+                    ? DrawLayerCodeRef.TryGetValue(stageChar, out chipsData)
+                    : DrawLayerRef.TryGetValue(stageChar, out chipsData);
+            }
+            if (resolved)
+            {
+                resolvedChipsCache[cacheKey] = chipsData;
+            }
+            return resolved;
+        }
+
         private bool PutPenItemDataOnly(Point mapPos, ChipsData cd)
         {
             if (StageText.IsOverflow(mapPos))
@@ -3066,39 +3124,39 @@ namespace MasaoPlus
 
         private ChipsData GetPenChipData(string stageChar)
         {
-            if (Global.state.MapEditMode)
+            string prefix = Global.state.MapEditMode ? "world|" :
+                Global.state.EditingForeground
+                    ? (Global.state.Use3rdMapDataCurrently ? "item-code|" : "item-char|")
+                    : (Global.state.Use3rdMapDataCurrently ? "layer-code|" : "layer-char|");
+            string cacheKey = prefix + stageChar;
+            if (resolvedChipsCache.TryGetValue(cacheKey, out ChipsData cached))
             {
-                if (DrawWorldRef.TryGetValue(stageChar, out ChipsData worldChip))
-                {
-                    return worldChip;
-                }
+                return cached;
             }
-            else if (Global.state.EditingForeground)
+            if (TryResolvePenChipByStageChar(stageChar, out ChipsData resolved))
             {
-                if (Global.state.Use3rdMapDataCurrently)
-                {
-                    if (DrawItemCodeRef.TryGetValue(stageChar, out ChipsData codeChip))
-                    {
-                        return codeChip;
-                    }
-                }
-                else if (DrawItemRef.TryGetValue(stageChar, out ChipsData chip))
-                {
-                    return chip;
-                }
-            }
-            else if (Global.state.Use3rdMapDataCurrently)
-            {
-                if (DrawLayerCodeRef.TryGetValue(stageChar, out ChipsData codeChip))
-                {
-                    return codeChip;
-                }
-            }
-            else if (DrawLayerRef.TryGetValue(stageChar, out ChipsData chip))
-            {
-                return chip;
+                resolvedChipsCache[cacheKey] = resolved;
+                return resolved;
             }
             return default;
+        }
+
+        private bool TryResolvePenChipByStageChar(string stageChar, out ChipsData chipsData)
+        {
+            chipsData = default;
+            if (Global.state.MapEditMode)
+            {
+                return DrawWorldRef.TryGetValue(stageChar, out chipsData);
+            }
+            if (Global.state.EditingForeground)
+            {
+                return Global.state.Use3rdMapDataCurrently
+                    ? DrawItemCodeRef.TryGetValue(stageChar, out chipsData)
+                    : DrawItemRef.TryGetValue(stageChar, out chipsData);
+            }
+            return Global.state.Use3rdMapDataCurrently
+                ? DrawLayerCodeRef.TryGetValue(stageChar, out chipsData)
+                : DrawLayerRef.TryGetValue(stageChar, out chipsData);
         }
 
         private Rectangle GetPenChipStageRect(Point mapPos, ChipsData chipData)
@@ -3108,7 +3166,7 @@ namespace MasaoPlus
                 return new Rectangle(mapPos, new Size(1, 1));
             }
 
-            ChipData chip = chipData.GetCSChip();
+            ChipData chip = ResolveChipData(chipData);
             Size chipSize = Global.cpd.runtime.Definitions.ChipSize;
 
             Size displaySize = chip.view_size != default ? chip.view_size : chip.size;

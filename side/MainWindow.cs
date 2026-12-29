@@ -55,6 +55,7 @@ namespace MasaoPlus
         {
             UpdateStatus(MainText.Get("ApplyingParameters"));
             Global.state.ForceNoBuffering = true;
+            MainDesigner.ClearChipResolveCache();
             GuiChipList.Refresh();
             ChipList.Refresh();
             if (Global.cpd.project.Use3rdMapData) GuiCustomPartsChipList.Refresh();
