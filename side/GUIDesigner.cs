@@ -443,11 +443,22 @@ namespace MasaoPlus
             { // 拡張画像　背面
                 ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
-            if (foreground)
+            bool athletic = foreground && ChipRenderer.IsAthleticChip(cschip.name);
+            bool cacheable = !athletic && cschip.repeat == 0 && cschip.repeat_x == 0 && cschip.repeat_y == 0;
+            bool flipped = cacheable && foreground && chara == Global.cpd.Mapchip[1].character &&
+                !(Global.state.MapEditMode && x > Global.cpd.runtime.Definitions.MapSize.x / 2 ||
+                  Global.state.ChipRegister.TryGetValue("view_move_type", out string moveType) && int.Parse(moveType) == 2);
+            float? waterLevel = cacheable && foreground && chara == "4" && ChipRenderer.ShouldApplyWaterTransparency(out float level) ? level : null;
+            bool cached = cacheable &&
+                LogicalToDeviceUnits(chipsize.Width / 2) * 2 == rectangle.Width &&
+                LogicalToDeviceUnits(chipsize.Height / 2) * 2 == rectangle.Height &&
+                chipBitmapCache.Draw(g, foreground ? DrawChipOrig : DrawLayerOrig[layerIndex],
+                    new Rectangle(cschip.pattern, chipsize), rectangle, foreground ? cschip.rotate : 0, flipped, waterLevel);
+            if (!cached && foreground)
             { // 標準パターン画像
                 transState = g.Save();
                 TranslateTransform(g, p.X * chipsize.Width, p.Y * chipsize.Height);
-                if (ChipRenderer.IsAthleticChip(cschip.name))
+                if (athletic)
                 {
                     AthleticView.list[cschip.name].Max(this, cschip, g, chipsize, this, p.Y);
                 }
@@ -500,7 +511,7 @@ namespace MasaoPlus
                 }
                 g.Restore(transState);
             }
-            else
+            else if (!cached)
             { // 背景レイヤー画像
                 g.DrawImage(DrawLayerOrig[layerIndex], rectangle, new Rectangle(cschip.pattern, chipsize), GraphicsUnit.Pixel);
             }
@@ -1089,6 +1100,7 @@ namespace MasaoPlus
 
         private void DisposeImageResources()
         {
+            chipBitmapCache.Clear();
             DisposeAndSetNull(ref DrawChipOrig);
             // DisposeAndSetNull(ref DrawMask);
             DisposeAndSetNull(ref DrawLayerOrig);
@@ -2905,6 +2917,8 @@ namespace MasaoPlus
         private LayerObject BackPrevDrawn;
 
         private Bitmap ForegroundBuffer = new(1, 1);
+
+        private readonly ChipBitmapCache chipBitmapCache = new();
 
         private int bufpos = -1;
 
