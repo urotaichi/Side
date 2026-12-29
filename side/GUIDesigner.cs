@@ -297,6 +297,11 @@ namespace MasaoPlus
             SetStyle(ControlStyles.DoubleBuffer, true);
             SetStyle(ControlStyles.UserPaint, true);
             SetStyle(ControlStyles.AllPaintingInWmPaint, true);
+            penPaintTimer = new System.Windows.Forms.Timer
+            {
+                Interval = 30
+            };
+            penPaintTimer.Tick += PenPaintTimer_Tick;
         }
 
         public void StageSourceToDrawBuffer()
@@ -1311,6 +1316,8 @@ namespace MasaoPlus
 
         void IDisposable.Dispose()
         {
+            penPaintTimer?.Stop();
+            penPaintTimer?.Dispose();
             DisposeImageResources();
             DisposeAndSetNull(ref ForeLayerBmp);
             for (int i = 0; i < BackLayerBmp.Count; i++)
@@ -1507,6 +1514,9 @@ namespace MasaoPlus
                             return;
                         case EditTool.Pen:
                             MouseLastPoint = new Point(-1, -1);
+                            BeginDirtyRegion();
+                            penPaintTimer.Stop();
+                            penPaintTimer.Start();
                             GUIDesigner_MouseMove(this, e);
                             return;
                         case EditTool.Line:
@@ -1589,7 +1599,7 @@ namespace MasaoPlus
                                 drawRectangle.Height++;
                                 DrawRectangle = drawRectangle;
                                 DrawMode = DirectDrawMode.Rectangle;
-                                Refresh();
+                                Invalidate();
                                 return;
                             }
                         default:
@@ -1615,11 +1625,7 @@ namespace MasaoPlus
                                         {
                                             return;
                                         }
-                                        PutItem(new Point
-                                        {
-                                            X = (int)((e.X + Global.state.MapPoint.X) / (LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * Global.config.draw.ZoomIndex)),
-                                            Y = (int)((e.Y + Global.state.MapPoint.Y) / (LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * Global.config.draw.ZoomIndex))
-                                        });
+                                        PutPenItemDataOnly(point2, Global.state.CurrentChip);
                                         MouseLastPoint = point2;
                                         return;
                                     }
@@ -1667,7 +1673,7 @@ namespace MasaoPlus
                                         {
                                             DrawMode = DirectDrawMode.Line;
                                         }
-                                        Refresh();
+                                        Invalidate();
                                         return;
                                     }
                                 case EditTool.Rect:
@@ -1704,7 +1710,7 @@ namespace MasaoPlus
                                         drawRectangle3.Height++;
                                         DrawRectangle = drawRectangle3;
                                         DrawMode = DirectDrawMode.Rectangle;
-                                        Refresh();
+                                        Invalidate();
                                         break;
                                     }
                                 default:
@@ -1729,7 +1735,7 @@ namespace MasaoPlus
             Rectangle drawRectangle4 = new(MouseLastPoint, GetBufferSize());
             DrawRectangle = drawRectangle4;
             DrawMode = DirectDrawMode.Rectangle;
-            Refresh();
+            Invalidate();
         }
 
         public bool CheckBuffer()
@@ -1944,7 +1950,12 @@ namespace MasaoPlus
                         switch (CurrentTool)
                         {
                             case EditTool.Pen:
-                                GUIDesigner_MouseMove(sender, e);
+                                Point penPoint = new(
+                                    (int)((e.X + Global.state.MapPoint.X) / (LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * Global.config.draw.ZoomIndex)),
+                                    (int)((e.Y + Global.state.MapPoint.Y) / (LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * Global.config.draw.ZoomIndex)));
+                                PutPenItemDataOnly(penPoint, Global.state.CurrentChip);
+                                penPaintTimer.Stop();
+                                FlushPenDirtyRegion();
                                 AddBuffer();
                                 SavePrevDrawnLayer(Global.state.EditingForeground);
                                 Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
@@ -2809,6 +2820,118 @@ namespace MasaoPlus
         private Point MouseLastPoint = default;
 
         private bool MousePressed;
+
+        private System.Windows.Forms.Timer penPaintTimer;
+
+        private bool hasDirtyRegion;
+
+        private Rectangle dirtyStageRegion;
+
+        private void BeginDirtyRegion()
+        {
+            hasDirtyRegion = false;
+            dirtyStageRegion = Rectangle.Empty;
+        }
+
+        private void AddDirtyStageRect(Rectangle rect)
+        {
+            if (rect.Width <= 0 || rect.Height <= 0)
+            {
+                return;
+            }
+            Rectangle stageRect = new(rect.Location, new Size(rect.Width + 1, rect.Height + 1));
+            stageRect = Rectangle.Intersect(stageRect, new Rectangle(0, 0, Global.state.GetCSSize.x, Global.state.GetCSSize.y));
+            if (stageRect.Width <= 0 || stageRect.Height <= 0)
+            {
+                return;
+            }
+            if (!hasDirtyRegion)
+            {
+                dirtyStageRegion = stageRect;
+                hasDirtyRegion = true;
+            }
+            else
+            {
+                dirtyStageRegion = Rectangle.Union(dirtyStageRegion, stageRect);
+            }
+        }
+
+        private Rectangle GetDirtyPixelRect()
+        {
+            if (!hasDirtyRegion)
+            {
+                return Rectangle.Empty;
+            }
+            Size chipSize = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize);
+            return new Rectangle(
+                dirtyStageRegion.X * chipSize.Width - Global.state.MapPoint.X,
+                dirtyStageRegion.Y * chipSize.Height - Global.state.MapPoint.Y,
+                dirtyStageRegion.Width * chipSize.Width,
+                        dirtyStageRegion.Height * chipSize.Height);
+        }
+
+        private void FlushPenDirtyRegion()
+        {
+            if (!hasDirtyRegion)
+            {
+                return;
+            }
+
+            Rectangle dirtyRect = dirtyStageRegion;
+            Rectangle pixelRect = GetDirtyPixelRect();
+            Bitmap target = Global.state.EditingForeground
+                ? ForeLayerBmp
+                : BackLayerBmp[Global.state.EdittingLayerIndex];
+            using (Graphics graphics = Graphics.FromImage(target))
+            {
+                RedrawMap(graphics, dirtyRect);
+            }
+
+            bufpos = -1;
+            Invalidate(pixelRect);
+            hasDirtyRegion = false;
+            dirtyStageRegion = Rectangle.Empty;
+        }
+
+        private void PenPaintTimer_Tick(object sender, EventArgs e)
+        {
+            FlushPenDirtyRegion();
+        }
+
+        private bool PutPenItemDataOnly(Point mapPos, ChipsData cd)
+        {
+            if (StageText.IsOverflow(mapPos))
+            {
+                return false;
+            }
+
+            string stageChar = StageText.GetStageChar(mapPos);
+            if (!Global.state.Use3rdMapDataCurrently && cd.character == null)
+            {
+                return false;
+            }
+            if (Global.state.MapEditMode
+                ? cd.character == stageChar
+                : Global.state.Use3rdMapDataCurrently
+                    ? cd.code == stageChar
+                    : cd.character.Substring(0, Global.state.GetCByte) == stageChar)
+            {
+                return false;
+            }
+
+            LayerObject target = Global.state.EditingForeground
+                ? Global.cpd.EditingMap
+                : Global.cpd.EditingLayer;
+            bool use3rd = Global.state.Use3rdMapDataCurrently;
+            target.SetCell(
+                mapPos.Y,
+                mapPos.X,
+                use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte),
+                use3rd,
+                Global.state.GetCByte);
+            AddDirtyStageRect(new Rectangle(mapPos, new Size(1, 1)));
+            return true;
+        }
 
         private readonly FillToolHelper fillToolHelper = new();
 
