@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace MasaoPlus
@@ -325,7 +326,7 @@ namespace MasaoPlus
                 }
                 else
                 {
-                    HalfTransparentBitmap2(ref ForeLayerBmp);
+                    HalfTransparentBitmap2(ForeLayerBmp);
                     InitTransparentForBackground();
                 }
             }
@@ -355,9 +356,7 @@ namespace MasaoPlus
             {
                 if (BackLayerBmp[i] != null && shouldProcess(i))
                 {
-                    Bitmap temp = BackLayerBmp[i];
-                    HalfTransparentBitmap2(ref temp);
-                    BackLayerBmp[i] = temp;
+                    HalfTransparentBitmap2(BackLayerBmp[i]);
                 }
             }
         }
@@ -870,25 +869,21 @@ namespace MasaoPlus
             b.UnlockBits(bitmapData);
         }
 
-        public static void HalfTransparentBitmap2(ref Bitmap b)
+        // 全ピクセルのアルファ値を半分にする（読み込み時間に響くため直接書き換える）
+        public static unsafe void HalfTransparentBitmap2(Bitmap b)
         {
-            Bitmap bitmap = new(b.Width, b.Height, PixelFormat.Format32bppArgb);
-            using (Graphics graphics = Graphics.FromImage(bitmap))
+            BitmapData bitmapData = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
+            nint scan0 = bitmapData.Scan0;
+            int stride = bitmapData.Stride, width = bitmapData.Width;
+            Parallel.For(0, bitmapData.Height, y =>
             {
-                ColorMatrix colorMatrix = new()
+                byte* alpha = (byte*)scan0 + (long)y * stride + 3;
+                for (byte* end = alpha + width * 4; alpha < end; alpha += 4)
                 {
-                    Matrix00 = 1f,
-                    Matrix11 = 1f,
-                    Matrix22 = 1f,
-                    Matrix33 = 0.5f,
-                    Matrix44 = 1f
-                };
-                using ImageAttributes imageAttributes = new();
-                imageAttributes.SetColorMatrix(colorMatrix);
-                graphics.DrawImage(b, new Rectangle(0, 0, b.Width, b.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel, imageAttributes);
-            }
-            b.Dispose();
-            b = bitmap;
+                    *alpha = (byte)((*alpha + 1) >> 1);
+                }
+            });
+            b.UnlockBits(bitmapData);
         }
 
         public void CreateDrawItemReference()
