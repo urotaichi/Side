@@ -508,7 +508,7 @@ namespace MasaoPlus.Controls
 
         protected static bool TryCopyFileToProject(string sourceFile, ref string targetPath)
         {
-            if (Path.GetDirectoryName(sourceFile) == Global.cpd.where)
+            if (IsInProjectDirectory(sourceFile))
             {
                 return true;
             }
@@ -518,14 +518,20 @@ namespace MasaoPlus.Controls
                 return false;
             }
 
-            try
+            while (true)
             {
-                File.Copy(sourceFile, targetPath, true);
-                return true;
-            }
-            catch (IOException)
-            {
-                return HandleFileCopyError(sourceFile, ref targetPath);
+                try
+                {
+                    File.Copy(sourceFile, targetPath, true);
+                    return true;
+                }
+                catch (IOException)
+                {
+                    if (!HandleFileCopyError(sourceFile, ref targetPath))
+                    {
+                        return false;
+                    }
+                }
             }
         }
 
@@ -570,26 +576,30 @@ namespace MasaoPlus.Controls
             dialog.Filter = ControlsText.Get("FileDialogSaveFile") + "|*" + Path.GetExtension(sourceFile);
             dialog.AddExtension = true;
             dialog.DefaultExt = Path.GetExtension(sourceFile);
+            dialog.OverwritePrompt = true;
         }
 
         private static bool ValidateAlternativePath(string selectedPath, ref string targetPath)
         {
-            if (File.Exists(selectedPath))
-            {
-                MessageBox.Show(ControlsText.Format("FileOverwriteDeniedMessage", Environment.NewLine),
-                              ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-                return false;
-            }
-
-            if (Path.GetDirectoryName(selectedPath) != Global.cpd.where)
+            string fullSelectedPath = Path.GetFullPath(selectedPath);
+            string selectedDirectory = Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(fullSelectedPath));
+            string projectDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Global.cpd.where));
+            if (!string.Equals(selectedDirectory, projectDirectory, StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show(ControlsText.Get("ProjectDirectoryOnlyMessage"),
                               ControlsText.Get("SelectionErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 return false;
             }
 
-            targetPath = selectedPath;
+            targetPath = fullSelectedPath;
             return true;
+        }
+
+        private static bool IsInProjectDirectory(string filePath)
+        {
+            string fileDirectory = Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(Path.GetFullPath(filePath)));
+            string projectDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Global.cpd.where));
+            return string.Equals(fileDirectory, projectDirectory, StringComparison.OrdinalIgnoreCase);
         }
 
         private void UpdateFileConfigValue(ConfigParam configParam, int configIndex, string filePath, DataGridViewCellEventArgs e)

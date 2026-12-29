@@ -10,9 +10,8 @@
   <data name="ConfigTextNewlineTooltip" xml:space="preserve"><value>Shift+Enterで改行できます。</value></data>
   <data name="FileCopyConfirmMessage" xml:space="preserve"><value>ファイルはプロジェクトディレクトリに含まれていません。{0}プロジェクトディレクトリへコピーします。{0}また、同じ名前のファイルがある場合は上書きされます。{0}よろしいですか？</value></data>
   <data name="FileAddTitle" xml:space="preserve"><value>ファイルの追加</value></data>
-  <data name="FileCopyFailedMessage" xml:space="preserve"><value>ファイルをコピーできませんでした。{0}ファイルのコピー先を再指定してください。</value></data>
+  <data name="FileCopyFailedMessage" xml:space="preserve"><value>ファイルをコピーできませんでした。{0}保存先を選択して、コピーを再試行してください。</value></data>
   <data name="FileCopyFailedTitle" xml:space="preserve"><value>コピー失敗</value></data>
-  <data name="FileOverwriteDeniedMessage" xml:space="preserve"><value>上書きはできません。{0}元のファイルを消すか、別のファイルを指定してください。</value></data>
   <data name="SelectionErrorTitle" xml:space="preserve"><value>選択エラー</value></data>
   <data name="ProjectDirectoryOnlyMessage" xml:space="preserve"><value>プロジェクトディレクトリ内に保存してください。</value></data>
   <data name="FileReadFailedMessage" xml:space="preserve"><value>ファイルの読み込みに失敗しました。</value></data>
