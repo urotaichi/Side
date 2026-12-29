@@ -972,6 +972,7 @@ namespace MasaoPlus
                 filename = Path.Combine(Global.cpd.where, patternValue);
                 if (File.Exists(filename))
                 {
+                    DisposeAndSetNull(ref DrawChipOrig);
                     DrawChipOrig = LoadImageFromFile(filename);
                 }
             }
@@ -1053,9 +1054,7 @@ namespace MasaoPlus
                 var filename = Path.Combine(Global.cpd.where, source);
                 try
                 {
-                    var fs = File.OpenRead(filename);
-
-                    return Image.FromStream(fs, false, false);
+                    return LoadImageFromFile(filename);
                 }
                 catch
                 {
@@ -1068,7 +1067,9 @@ namespace MasaoPlus
         // ヘルパーメソッドの定義（クラス内に追加）
         private static Image LoadImageFromFile(string filePath)
         {
-            return Image.FromStream(File.OpenRead(filePath), false, false);
+            using var stream = File.OpenRead(filePath);
+            using var sourceImage = Image.FromStream(stream, false, false);
+            return new Bitmap(sourceImage);
         }
 
         private static Bitmap CreateMaskFromImage(Image sourceImage)
