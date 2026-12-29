@@ -163,4 +163,9 @@
   <data name="Core157" xml:space="preserve"><value>The distribution file size or SHA-256 is invalid.</value></data>
   <data name="Core158" xml:space="preserve"><value>The update signing public key resource could not be found.</value></data>
   <data name="Core159" xml:space="preserve"><value>Configure the update signing public key in side\UpdateSigningPublicKey.pem.</value></data>
+    <data name="Core160" xml:space="preserve"><value>Side Project File</value></data>
+    <data name="Core161" xml:space="preserve"><value>Side Runtime Package</value></data>
+    <data name="Core162" xml:space="preserve"><value>Custom Part {0}</value></data>
+    <data name="Core163" xml:space="preserve"><value>{0} (Copy)</value></data>
+    <data name="Core164" xml:space="preserve"><value>Uncategorized</value></data>
 </root>

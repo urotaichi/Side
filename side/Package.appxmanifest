@@ -1,29 +1,30 @@
 ﻿<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
   <Identity Name="urotaichicorporation.Side-theSupermasaoIntegratedD" Publisher="CN=2086D10A-4660-4D0C-AAB2-595399EE7B10" Version="4.8.5.0" />
   <Properties>
-    <DisplayName>Side（ゲーム作成ツール）</DisplayName>
+    <DisplayName>ms-resource:PackageDisplayName</DisplayName>
     <PublisherDisplayName>urotaichi</PublisherDisplayName>
     <Logo>Assets\StoreLogo.scale-400.png</Logo>
-    <Description>正男エディタ - Supermasao Integrated Development Environment</Description>
+    <Description>ms-resource:PackageDescription</Description>
   </Properties>
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.1" />
   </Dependencies>
   <Resources>
     <Resource Language="ja-JP" />
+    <Resource Language="en-US" />
   </Resources>
   <Applications>
     <Application Id="Side" Executable="side.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Side" Description="正男エディタ" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.scale-400.png" Square44x44Logo="Assets\Square44x44Logo.scale-400.png">
+      <uap:VisualElements DisplayName="Side" Description="ms-resource:AppDescription" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.scale-400.png" Square44x44Logo="Assets\Square44x44Logo.scale-400.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.scale-400.png" Square310x310Logo="Assets\LargeTile.scale-400.png" Square71x71Logo="Assets\SmallTile.scale-400.png"></uap:DefaultTile>
         <uap:SplashScreen Image="Assets\SplashScreen.scale-400.png" />
       </uap:VisualElements>
       <Extensions>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="sideproject">
-            <uap:DisplayName>Side プロジェクトファイル</uap:DisplayName>
+            <uap:DisplayName>ms-resource:ProjectFileName</uap:DisplayName>
             <uap:Logo>Assets\Square44x44Logo.altform-unplated_targetsize-256.png</uap:Logo>
-            <uap:InfoTip>Supermasao Integrated Development Environment プロジェクトファイル</uap:InfoTip>
+            <uap:InfoTip>ms-resource:ProjectFileInfoTip</uap:InfoTip>
             <uap:SupportedFileTypes>
               <uap:FileType ContentType="application/x-side-project">.spj</uap:FileType>
             </uap:SupportedFileTypes>
@@ -31,9 +32,9 @@
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="sideruntime">
-            <uap:DisplayName>Side ランタイムパッケージ</uap:DisplayName>
+            <uap:DisplayName>ms-resource:RuntimePackageName</uap:DisplayName>
             <uap:Logo>Assets\Square44x44Logo.altform-unplated_targetsize-256.png</uap:Logo>
-            <uap:InfoTip>Supermasao Integrated Development Environment ランタイムパッケージ</uap:InfoTip>
+            <uap:InfoTip>ms-resource:RuntimePackageInfoTip</uap:InfoTip>
             <uap:SupportedFileTypes>
               <uap:FileType ContentType="application/x-side-runtime">.srp</uap:FileType>
             </uap:SupportedFileTypes>

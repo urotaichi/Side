@@ -99,7 +99,7 @@ namespace MasaoPlus
         {
             if (string.IsNullOrEmpty(configParam.Category))
             {
-                Configurations[index].Category = "未設定";
+                Configurations[index].Category = CoreText.Get("Core164");
             }
 
             if (!Categories.Contains(configParam.Category))

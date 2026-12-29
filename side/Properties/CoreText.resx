@@ -163,4 +163,9 @@
   <data name="Core157" xml:space="preserve"><value>配布ファイルのサイズまたはSHA-256が不正です。</value></data>
   <data name="Core158" xml:space="preserve"><value>アップデート署名の公開鍵リソースが見つかりません。</value></data>
   <data name="Core159" xml:space="preserve"><value>side\UpdateSigningPublicKey.pem にアップデート署名の公開鍵を設定してください。</value></data>
+    <data name="Core160" xml:space="preserve"><value>Side プロジェクトファイル</value></data>
+    <data name="Core161" xml:space="preserve"><value>Side ランタイムパッケージ</value></data>
+    <data name="Core162" xml:space="preserve"><value>カスタムパーツ{0}</value></data>
+    <data name="Core163" xml:space="preserve"><value>{0}（コピー）</value></data>
+    <data name="Core164" xml:space="preserve"><value>未設定</value></data>
 </root>

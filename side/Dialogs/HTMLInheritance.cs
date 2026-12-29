@@ -396,7 +396,7 @@ namespace MasaoPlus.Dialogs
                                     for (int j = 0; j < baseChip?.Chips.Length; j++)
                                     {
                                         chipData.Chips[j] = (ChipData)(baseChip?.Chips[j]);
-                                        chipData.Chips[j].name = customPartName.Length > 0 ? customPartName : $"カスタムパーツ{i + 1}";
+                                        chipData.Chips[j].name = customPartName.Length > 0 ? customPartName : CoreText.Format("Core162", i + 1);
                                         chipData.Chips[j].translations = null;
                                     }
                                 }

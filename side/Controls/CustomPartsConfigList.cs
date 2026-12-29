@@ -1580,7 +1580,7 @@ namespace MasaoPlus.Controls
 
         public void CopyFromCurrentParts()
         {
-            string name = $"{Global.state.CurrentCustomPartsChip.Chips[0].name}（コピー）";
+            string name = CoreText.Format("Core163", Global.state.CurrentCustomPartsChip.Chips[0].name);
             CopyCurrentParts(name);
             ConfView[1, 0].Value = name;
         }
@@ -1593,10 +1593,10 @@ namespace MasaoPlus.Controls
                 if (int.Parse(Global.cpd.VarietyChip[i].code) > 5000)
                 {
                     int num2 = Global.cpd.CustomPartsChip?.Length ?? 0;
-                    CreateNewParts(Global.cpd.VarietyChip[i], $"カスタムパーツ{num2 + 1}");
+                    CreateNewParts(Global.cpd.VarietyChip[i], CoreText.Format("Core162", num2 + 1));
 
                     // ConfViewの値を即座に更新
-                    ConfView[1, 0].Value = $"カスタムパーツ{num2 + 1}";
+                    ConfView[1, 0].Value = CoreText.Format("Core162", num2 + 1);
                     ConfView[1, 0].ReadOnly = false;
                     ConfView[1, 1].ReadOnly = false;
 
