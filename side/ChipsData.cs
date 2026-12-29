@@ -17,11 +17,17 @@ namespace MasaoPlus
             {
                 return Chips[0];
             }
+            if (relation == "WaterVisible" && value == "1" &&
+                Global.state.ChipRegister.TryGetValue("InvisLayer", out string layerMode) &&
+                layerMode == "true")
+            {
+                // bool21: true は layer_mode=1（背景レイヤー未使用）。
+                value = "2";
+            }
             int num = 0;
-            string b = value;
             foreach (ChipData chipData in Chips)
             {
-                if (chipData.value == b)
+                if (chipData.value == value)
                 {
                     return Chips[num];
                 }
