@@ -525,7 +525,7 @@ namespace MasaoPlus
                 else
                 {
                     name = cschip.DisplayName;
-                    description = cschip.DisplayDescription;
+                    description = chipsData.DisplayDescription;
                 }
 
                 if (Global.state.Use3rdMapDataCurrently) ChipNavigator.Text = $"[{chipsData.code}]{name}/{description}";
@@ -844,7 +844,7 @@ namespace MasaoPlus
             foreach (ChipsData chipsData in array)
             {
                 ChipData chipData = chipsData.GetCSChip();
-                if (string.IsNullOrEmpty(chipData.DisplayDescription))
+                if (string.IsNullOrEmpty(chipsData.DisplayDescription))
                 {
                     ChipList.Items.Add(chipData.DisplayName);
                 }
@@ -862,7 +862,7 @@ namespace MasaoPlus
                 }
                 else
                 {
-                    ChipList.Items.Add($"{chipData.DisplayName}/{chipData.DisplayDescription}");
+                    ChipList.Items.Add($"{chipData.DisplayName}/{chipsData.DisplayDescription}");
                 }
             }
             if (ChipList.Items.Count != 0)
@@ -994,7 +994,7 @@ namespace MasaoPlus
             if (cc.character == "Z" && oriboss_view)
                 ChipDescription.Text = MainText.Get("OriginalBoss");
             else ChipDescription.Text = cc.GetCSChip().DisplayName;
-            if (!string.IsNullOrEmpty(cc.GetCSChip().DisplayDescription))
+            if (!string.IsNullOrEmpty(cc.DisplayDescription))
             {
                 if (Global.state.EditingForeground && cc.character == "Z" && oriboss_view)
                 {
@@ -1008,7 +1008,7 @@ namespace MasaoPlus
                     ChipChar.Text = $"[{chara}]{description}";
 
                 }
-                else ChipChar.Text = $"[{chara}]{cc.GetCSChip().DisplayDescription}";
+                else ChipChar.Text = $"[{chara}]{cc.DisplayDescription}";
             }
             else
             {
@@ -1137,9 +1137,9 @@ namespace MasaoPlus
             ChipsData cc = Global.state.CurrentCustomPartsChip;
 
             CustomPartsChipDescription.Text = cc.GetCSChip().DisplayName;
-            if (!string.IsNullOrEmpty(cc.GetCSChip().DisplayDescription))
+            if (!string.IsNullOrEmpty(cc.DisplayDescription))
             {
-                CustomPartsChipChar.Text = $"[{cc.code}]{cc.GetCSChip().DisplayDescription}";
+                CustomPartsChipChar.Text = $"[{cc.code}]{cc.DisplayDescription}";
             }
             else
             {

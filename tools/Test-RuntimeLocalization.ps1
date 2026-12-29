@@ -131,6 +131,21 @@ try {
     Assert-Equal $roundtrip.Mapchip[0].Chips[0].DisplayName 'specific' 'Translation round trip'
     Assert-Equal $roundtrip.Mapchip[0].Chips[0].name 'original' 'Original value round trip'
 
+    # Custom parts keep a Japanese description copied from the base part
+    $cpd = $assembly.GetType('MasaoPlus.Global').GetField('cpd', [Reflection.BindingFlags]'Static,Public').GetValue($null)
+    $previousVariety = $cpd.VarietyChip
+    try {
+        $xml = '<ChipDefinition><VarietyChip><chips code="5001"><chip><name>亀</name><description>左向き</description><translations><text lang="en-US"><name>Turtle</name><description>Facing Left</description></text></translations></chip></chips><chips code="custom" basecode="5001"><chip><name>mine</name><description>亀 左向き</description></chip></chips><chips code="imported" basecode="5001"><chip><name>mine</name><description>左向き</description></chip></chips></VarietyChip></ChipDefinition>'
+        $reader = [IO.StringReader]::new($xml)
+        try { $parts = $chipSerializer.Deserialize($reader).VarietyChip }
+        finally { $reader.Dispose() }
+        $cpd.VarietyChip = $parts
+        Assert-Equal $parts[1].DisplayDescription 'Turtle Facing Left' 'Custom part description'
+        Assert-Equal $parts[2].DisplayDescription 'Facing Left' 'Imported custom part description'
+        Assert-Equal $parts[1].Chips[0].description '亀 左向き' 'Stored custom part description'
+    }
+    finally { $cpd.VarietyChip = $previousVariety }
+
     $configXml = '<Configurations><param name="p" desc="original setting" category="original category" type="list" value="2"><list>first</list><list>second</list><translations><text lang="en-US"><description>translated setting</description><category>translated category</category><list>same</list><list>same</list></text></translations></param><param name="partial" desc="original" category="other" type="list" value="1"><list>first</list><list>second</list><translations><text lang="en"><list>parent first</list><list>parent second</list></text><text lang="en-US"><list>specific first</list></text></translations></param><param name="athletic" desc="athletic" category="other" type="list_athletic" value="1001"><list>first</list><list>second</list><list>third</list><list>fourth</list><translations><text lang="en-US"><list>same</list><list>same</list><list>same</list><list>same</list></text></translations></param></Configurations>'
     $reader = [IO.StringReader]::new($configXml)
     try { $configuration = $configSerializer.Deserialize($reader) }
