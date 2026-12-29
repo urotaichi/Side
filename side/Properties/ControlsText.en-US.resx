@@ -10,9 +10,8 @@
   <data name="ConfigTextNewlineTooltip" xml:space="preserve"><value>Press Shift+Enter to insert a line break.</value></data>
   <data name="FileCopyConfirmMessage" xml:space="preserve"><value>This file is outside the project folder.{0}It will be copied into the project folder.{0}Any file with the same name will be overwritten.{0}Continue?</value></data>
   <data name="FileAddTitle" xml:space="preserve"><value>Add File</value></data>
-  <data name="FileCopyFailedMessage" xml:space="preserve"><value>The file could not be copied.{0}Please choose a different destination.</value></data>
+  <data name="FileCopyFailedMessage" xml:space="preserve"><value>The file could not be copied.{0}Choose a destination and retry the copy.</value></data>
   <data name="FileCopyFailedTitle" xml:space="preserve"><value>Copy Failed</value></data>
-  <data name="FileOverwriteDeniedMessage" xml:space="preserve"><value>The file cannot be overwritten.{0}Delete the existing file or choose a different file.</value></data>
   <data name="SelectionErrorTitle" xml:space="preserve"><value>Selection Error</value></data>
   <data name="ProjectDirectoryOnlyMessage" xml:space="preserve"><value>Save the file inside the project folder.</value></data>
   <data name="FileReadFailedMessage" xml:space="preserve"><value>Failed to load the file.</value></data>

@@ -63,6 +63,7 @@ namespace MasaoPlus
                     project.Config.ConfigReady();
                     result = project;
                 }
+                result.ConfigureStageStorage();
             }
             catch (Exception ex)
             {
@@ -70,6 +71,25 @@ namespace MasaoPlus
                 result = null;
             }
             return result;
+        }
+
+        public void ConfigureStageStorage()
+        {
+            StageData?.Configure(Use3rdMapData, Runtime.Definitions.StageSize.bytesize);
+            StageData2?.Configure(Use3rdMapData, Runtime.Definitions.StageSize2.bytesize);
+            StageData3?.Configure(Use3rdMapData, Runtime.Definitions.StageSize3.bytesize);
+            StageData4?.Configure(Use3rdMapData, Runtime.Definitions.StageSize4.bytesize);
+            MapData?.Configure(false, Runtime.Definitions.MapSize.bytesize);
+            ConfigureLayers(LayerData, Runtime.Definitions.LayerSize.bytesize);
+            ConfigureLayers(LayerData2, Runtime.Definitions.LayerSize2.bytesize);
+            ConfigureLayers(LayerData3, Runtime.Definitions.LayerSize3.bytesize);
+            ConfigureLayers(LayerData4, Runtime.Definitions.LayerSize4.bytesize);
+        }
+
+        private void ConfigureLayers(List<LayerObject> layers, int bytesize)
+        {
+            if (layers == null) return;
+            foreach (LayerObject layer in layers) layer?.Configure(Use3rdMapData, bytesize);
         }
 
         //public static Project ParseBinary(string file)
@@ -134,6 +154,7 @@ namespace MasaoPlus
                 }
                 StageData[i] = string.Join(",", array2);
             }
+            StageData.Configure(true, 1);
         }
 
         public static void ConvertAllStageTo3rdMapData(Project project)
@@ -195,6 +216,7 @@ namespace MasaoPlus
                 }
                 StageData[i] = string.Join("", array);
             }
+            StageData.Configure(false, bytesize);
         }
 
         private static void CheckStageSize(ref Runtime.DefinedData.StageSizeData size)
@@ -291,6 +313,7 @@ namespace MasaoPlus
                 SetLayerData(project.LayerData3, baseProject.Runtime.Definitions.LayerSize3.x, character);
                 SetLayerData(project.LayerData4, baseProject.Runtime.Definitions.LayerSize4.x, character);
             }
+            project.ConfigureStageStorage();
             return chipDataClass;
         }
 

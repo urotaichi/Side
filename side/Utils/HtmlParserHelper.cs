@@ -105,6 +105,14 @@ namespace MasaoPlus.Utils
             "filename_se_senkuuza", "filename_se_dokan"
         ];
 
+        public static bool GetMapSource(LayerObject overwrite, string f, Runtime.DefinedData.StageSizeData stageSizeData, ref Dictionary<string, string> parameters, ChipsData[] mapChip, int split = 0)
+        {
+            string[] rows = overwrite.Strings;
+            bool found = GetMapSource(ref rows, f, stageSizeData, ref parameters, mapChip, split);
+            if (found) overwrite.Strings = rows;
+            return found;
+        }
+
         public static bool GetMapSource(ref string[] overwrite, string f, Runtime.DefinedData.StageSizeData StageSizeData, ref Dictionary<string, string> Params, ChipsData[] MapChip, int Split = 0)
         {
             int dxsize = StageSizeData.x, dysize = StageSizeData.y;

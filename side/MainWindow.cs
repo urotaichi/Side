@@ -55,6 +55,7 @@ namespace MasaoPlus
         {
             UpdateStatus(MainText.Get("ApplyingParameters"));
             Global.state.ForceNoBuffering = true;
+            MainDesigner.ClearChipResolveCache();
             GuiChipList.Refresh();
             ChipList.Refresh();
             if (Global.cpd.project.Use3rdMapData) GuiCustomPartsChipList.Refresh();
@@ -75,9 +76,9 @@ namespace MasaoPlus
 
         private void MainDesigner_ChangeBufferInvoke()
         {
-            ItemUndo.Enabled = MainDesigner.BufferCurrent != 0;
+            ItemUndo.Enabled = MainDesigner.BufferCurrent > 0;
             GMUndo.Enabled = ItemUndo.Enabled;
-            ItemRedo.Enabled = MainDesigner.BufferCurrent != MainDesigner.StageBuffer.Count - 1;
+            ItemRedo.Enabled = MainDesigner.BufferCurrent < MainDesigner.BufferCount - 1;
             GMRedo.Enabled = ItemRedo.Enabled;
         }
 
@@ -418,13 +419,11 @@ namespace MasaoPlus
                 string text;
                 if (Global.state.EditingForeground)
                 {
-                    if (Global.state.Use3rdMapDataCurrently) text = Global.cpd.EditingMap[p.Y].Split(',')[p.X];
-                    else text = Global.cpd.EditingMap[p.Y].Substring(p.X * num, num);
+                    text = Global.cpd.EditingMap.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, num);
                 }
                 else
                 {
-                    if (Global.cpd.project.Use3rdMapData) text = Global.cpd.EditingLayer[p.Y].Split(',')[p.X];
-                    else text = Global.cpd.EditingLayer[p.Y].Substring(p.X * num, num);
+                    text = Global.cpd.EditingLayer.GetCell(p.Y, p.X, Global.state.Use3rdMapDataCurrently, num);
                 }
                 ChipsData chipsData;
                 if (Global.state.MapEditMode)
@@ -721,7 +720,9 @@ namespace MasaoPlus
             {
                 if (MainEditor.CanConvertTextSource())
                 {
-                    LayerObject clonedText = [.. (string[])MainEditor.StageTextEditor.Lines.Clone()];
+                    LayerObject clonedText = [.. MainEditor.StageTextEditor.Lines];
+                    clonedText.Configure(Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
+                    clonedText.Source = (Global.state.EditingForeground ? Global.cpd.EditingMap : Global.cpd.EditingLayer).Source;
                     if (Global.state.EditingForeground)
                     {
                         switch (Global.state.EdittingStage)
@@ -1014,9 +1015,12 @@ namespace MasaoPlus
             {
                 ChipChar.Text = $"[{chara}]";
             }
+            // 一覧の再描画を待たずに左上の文字を表示する
+            ChipChar.Refresh();
+            ChipDescription.Refresh();
             if (DrawType.SelectedIndex == 3)
             {
-                GuiChipList.Refresh();
+                GuiChipList.Invalidate(true);
                 return;
             }
             int num = 0;
@@ -2307,7 +2311,13 @@ namespace MasaoPlus
         public void MSysConfig_Click(object sender, EventArgs e)
         {
             using SideConfig sideConfig = new();
-            if (sideConfig.ShowDialog() == DialogResult.OK && EditTab.SelectedIndex == 0)
+            bool accepted = sideConfig.ShowDialog() == DialogResult.OK;
+            if (accepted)
+            {
+                // 設定変更後は差分更新せず全体を再生成する
+                MainDesigner.InvalidateDrawnSources();
+            }
+            if (accepted && EditTab.SelectedIndex == 0)
             {
                 UpdateStatus(MainText.Get("UpdatingDisplay"));
                 GuiChipList.Refresh();

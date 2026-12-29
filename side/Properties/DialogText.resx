@@ -163,7 +163,7 @@
     <value>レイヤープロジェクトへの移行</value>
   </data>
   <data name="LayerImageFilter" xml:space="preserve">
-    <value>gif画像 (*.gif)|*.gif|png画像 (*.png)|*.png|全てのファイル (*.*)|*.*</value>
+    <value>画像 (*.gif;*.png;*.webp)|*.gif;*.png;*.webp|全てのファイル (*.*)|*.*</value>
   </data>
   <data name="MigrationStartPrompt" xml:space="preserve">
     <value>移行を開始します。この操作は取り消せません。{0}よろしいですか？</value>
@@ -280,7 +280,7 @@
     <value>プロジェクトのルートディレクトリを選択してください。</value>
   </data>
   <data name="ImageFilterGifPngBmp" xml:space="preserve">
-    <value>画像(*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|全てのファイル (*.*)|*.*</value>
+    <value>画像(*.gif;*.png;*.bmp;*.webp)|*.gif;*.png;*.bmp;*.webp|全てのファイル (*.*)|*.*</value>
   </data>
   <data name="ImageFilterCommonFormats" xml:space="preserve">
     <value>画像(*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|全てのファイル (*.*)|*.*</value>

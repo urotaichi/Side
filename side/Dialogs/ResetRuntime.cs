@@ -421,7 +421,7 @@ namespace MasaoPlus.Dialogs
                         string text;
                         if (project.Use3rdMapData)
                         {
-                            text = StageData[k].Split(',')[l];
+                            text = StageData.GetCell(k, l, true, 1);
                             switch (ChipMethod.SelectedIndex)
                             {
                                 case 0: // 文字で合わせる
@@ -472,7 +472,7 @@ namespace MasaoPlus.Dialogs
                         }
                         else
                         {
-                            text = StageData[k].Substring(l * Global.cpd.runtime.Definitions.StageSize.bytesize, Global.cpd.runtime.Definitions.StageSize.bytesize);
+                            text = StageData.GetCell(k, l, false, Global.cpd.runtime.Definitions.StageSize.bytesize);
                             switch (ChipMethod.SelectedIndex)
                             {
                                 case 0: // 文字で合わせる
@@ -570,7 +570,7 @@ namespace MasaoPlus.Dialogs
                             string text;
                             if (project.Use3rdMapData)
                             {
-                                text = LayerData[num6].Split(',')[num7];
+                                text = LayerData.GetCell(num6, num7, true, 1);
                                 switch (ChipMethod.SelectedIndex)
                                 {
                                     case 0: // 文字で合わせる
@@ -621,7 +621,7 @@ namespace MasaoPlus.Dialogs
                             }
                             else
                             {
-                                text = LayerData[num6].Substring(num7 * size.bytesize, size.bytesize);
+                                text = LayerData.GetCell(num6, num7, false, size.bytesize);
                                 switch (ChipMethod.SelectedIndex)
                                 {
                                     case 0: // 文字で合わせる

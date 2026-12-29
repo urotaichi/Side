@@ -333,7 +333,7 @@ namespace MasaoPlus.Dialogs
 
                 StatusText.Text = DialogText.Get("MapSourceGenerating");
                 StatusText.Refresh();
-                HtmlParserHelper.GetMapSource(ref project.MapData.Strings, project.Runtime.Definitions.MapName, project.Runtime.Definitions.MapSize, ref dictionary, chipDataClass.WorldChip);
+                HtmlParserHelper.GetMapSource(project.MapData, project.Runtime.Definitions.MapName, project.Runtime.Definitions.MapSize, ref dictionary, chipDataClass.WorldChip);
 
                 if (dictionary.ContainsKey("advanced-map") || dictionary.ContainsKey("advance-map"))
                 {
@@ -798,30 +798,30 @@ namespace MasaoPlus.Dialogs
                 {
                     StatusText.Text = DialogText.Get("StageSourceGenerating", 1);
                     StatusText.Refresh();
-                    HtmlParserHelper.GetMapSource(ref project.StageData.Strings, project.Runtime.Definitions.ParamName, project.Runtime.Definitions.StageSize, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
+                    HtmlParserHelper.GetMapSource(project.StageData, project.Runtime.Definitions.ParamName, project.Runtime.Definitions.StageSize, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
                     StatusText.Text = DialogText.Get("StageSourceGenerating", 2);
                     StatusText.Refresh();
-                    HtmlParserHelper.GetMapSource(ref project.StageData2.Strings, project.Runtime.Definitions.ParamName2, project.Runtime.Definitions.StageSize2, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
+                    HtmlParserHelper.GetMapSource(project.StageData2, project.Runtime.Definitions.ParamName2, project.Runtime.Definitions.StageSize2, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
                     StatusText.Text = DialogText.Get("StageSourceGenerating", 3);
                     StatusText.Refresh();
-                    HtmlParserHelper.GetMapSource(ref project.StageData3.Strings, project.Runtime.Definitions.ParamName3, project.Runtime.Definitions.StageSize3, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
+                    HtmlParserHelper.GetMapSource(project.StageData3, project.Runtime.Definitions.ParamName3, project.Runtime.Definitions.StageSize3, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
                     StatusText.Text = DialogText.Get("StageSourceGenerating", 4);
                     StatusText.Refresh();
-                    HtmlParserHelper.GetMapSource(ref project.StageData4.Strings, project.Runtime.Definitions.ParamName4, project.Runtime.Definitions.StageSize4, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
+                    HtmlParserHelper.GetMapSource(project.StageData4, project.Runtime.Definitions.ParamName4, project.Runtime.Definitions.StageSize4, ref dictionary, chipDataClass.Mapchip, project.Runtime.Definitions.StageSplit);
                     if (project.Runtime.Definitions.LayerSize.bytesize != 0)
                     {
                         StatusText.Text = DialogText.Get("LayerSourceGenerating", 1);
                         StatusText.Refresh();
-                        HtmlParserHelper.GetMapSource(ref project.LayerData[0].Strings, project.Runtime.Definitions.LayerName, project.Runtime.Definitions.LayerSize, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
+                        HtmlParserHelper.GetMapSource(project.LayerData[0], project.Runtime.Definitions.LayerName, project.Runtime.Definitions.LayerSize, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
                         StatusText.Text = DialogText.Get("LayerSourceGenerating", 2);
                         StatusText.Refresh();
-                        HtmlParserHelper.GetMapSource(ref project.LayerData2[0].Strings, project.Runtime.Definitions.LayerName2, project.Runtime.Definitions.LayerSize2, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
+                        HtmlParserHelper.GetMapSource(project.LayerData2[0], project.Runtime.Definitions.LayerName2, project.Runtime.Definitions.LayerSize2, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
                         StatusText.Text = DialogText.Get("LayerSourceGenerating", 3);
                         StatusText.Refresh();
-                        HtmlParserHelper.GetMapSource(ref project.LayerData3[0].Strings, project.Runtime.Definitions.LayerName3, project.Runtime.Definitions.LayerSize3, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
+                        HtmlParserHelper.GetMapSource(project.LayerData3[0], project.Runtime.Definitions.LayerName3, project.Runtime.Definitions.LayerSize3, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
                         StatusText.Text = DialogText.Get("LayerSourceGenerating", 4);
                         StatusText.Refresh();
-                        HtmlParserHelper.GetMapSource(ref project.LayerData4[0].Strings, project.Runtime.Definitions.LayerName4, project.Runtime.Definitions.LayerSize4, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
+                        HtmlParserHelper.GetMapSource(project.LayerData4[0], project.Runtime.Definitions.LayerName4, project.Runtime.Definitions.LayerSize4, ref dictionary, chipDataClass.Layerchip, project.Runtime.Definitions.LayerSplit);
                     }
 
                     if (dictionary.TryGetValue("layer2_mode", out var layer2Mode) && layer2Mode == "2")
@@ -1213,6 +1213,7 @@ namespace MasaoPlus.Dialogs
                         File.Copy(Path.Combine(Path.GetDirectoryName(ParseFile), text5), Path.Combine(text, Path.GetFileName(text5)), true);
                     }
                 }
+                project.ConfigureStageStorage();
                 project.SaveXML(ProjectFile);
             }
             catch (Exception ex)
