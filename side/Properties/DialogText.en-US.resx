@@ -163,7 +163,7 @@
     <value>Migrate to a layered project</value>
   </data>
   <data name="LayerImageFilter" xml:space="preserve">
-    <value>GIF images (*.gif)|*.gif|PNG images (*.png)|*.png|All files (*.*)|*.*</value>
+    <value>Images (*.gif;*.png;*.webp)|*.gif;*.png;*.webp|All files (*.*)|*.*</value>
   </data>
   <data name="MigrationStartPrompt" xml:space="preserve">
     <value>Migration will begin. This action cannot be undone.{0}Do you want to continue?</value>
@@ -280,7 +280,7 @@
     <value>Select the project root directory.</value>
   </data>
   <data name="ImageFilterGifPngBmp" xml:space="preserve">
-    <value>Images (*.gif;*.png;*.bmp)|*.gif;*.png;*.bmp|All files (*.*)|*.*</value>
+    <value>Images (*.gif;*.png;*.bmp;*.webp)|*.gif;*.png;*.bmp;*.webp|All files (*.*)|*.*</value>
   </data>
   <data name="ImageFilterCommonFormats" xml:space="preserve">
     <value>Images (*.gif;*.png;*.jpg;*.webp;*.bmp)|*.gif;*.png;*.jpg;*.webp;*.bmp|All files (*.*)|*.*</value>

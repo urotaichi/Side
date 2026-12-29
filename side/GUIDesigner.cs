@@ -8,9 +8,11 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Sdcb.SimdCodecs.Webp;
 
 namespace MasaoPlus
 {
@@ -1067,6 +1069,48 @@ namespace MasaoPlus
         // ヘルパーメソッドの定義（クラス内に追加）
         private static Image LoadImageFromFile(string filePath)
         {
+            if (string.Equals(Path.GetExtension(filePath), ".webp", StringComparison.OrdinalIgnoreCase))
+            {
+                WebpImage webpImage = WebpDecoder.Decode(File.ReadAllBytes(filePath));
+                Bitmap bitmap = new(webpImage.Width, webpImage.Height, PixelFormat.Format32bppArgb);
+                try
+                {
+                    BitmapData bitmapData = bitmap.LockBits(
+                        new Rectangle(0, 0, bitmap.Width, bitmap.Height),
+                        ImageLockMode.WriteOnly,
+                        PixelFormat.Format32bppArgb);
+                    try
+                    {
+                        byte[] rgba = webpImage.Rgba;
+                        byte[] bgraRow = new byte[checked(webpImage.Width * 4)];
+                        for (int y = 0; y < webpImage.Height; y++)
+                        {
+                            int rowOffset = checked(y * bgraRow.Length);
+                            for (int x = 0; x < webpImage.Width; x++)
+                            {
+                                int pixelOffset = x * 4;
+                                bgraRow[pixelOffset] = rgba[rowOffset + pixelOffset + 2];
+                                bgraRow[pixelOffset + 1] = rgba[rowOffset + pixelOffset + 1];
+                                bgraRow[pixelOffset + 2] = rgba[rowOffset + pixelOffset];
+                                bgraRow[pixelOffset + 3] = rgba[rowOffset + pixelOffset + 3];
+                            }
+                            Marshal.Copy(bgraRow, 0, IntPtr.Add(bitmapData.Scan0, y * bitmapData.Stride), bgraRow.Length);
+                        }
+                    }
+                    finally
+                    {
+                        bitmap.UnlockBits(bitmapData);
+                    }
+
+                    return bitmap;
+                }
+                catch
+                {
+                    bitmap.Dispose();
+                    throw;
+                }
+            }
+
             using var stream = File.OpenRead(filePath);
             using var sourceImage = Image.FromStream(stream, false, false);
             return new Bitmap(sourceImage);

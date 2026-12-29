@@ -197,6 +197,7 @@
     <PackageReference Include="Microsoft.Web.WebView2">
       <Version>1.0.4443.33</Version>
     </PackageReference>
+    <PackageReference Include="Sdcb.SimdCodecs.Webp" Version="2.1.0" />
     <PackageReference Include="WindowsAPICodePack">
       <Version>8.0.15.2</Version>
     </PackageReference>
@@ -227,6 +228,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="side.ico" />
+    <Content Include="..\THIRD-PARTY-NOTICES.txt">
+      <Link>THIRD-PARTY-NOTICES.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <!-- Microsoft Store用マニフェストとアセット -->
     <Content Include="Package.appxmanifest" Condition="'$(Configuration)' == 'Store'" />
     <Content Include="Assets\**" Condition="'$(Configuration)' == 'Store'">

@@ -500,7 +500,7 @@ namespace MasaoPlus.Controls
 
             dialog.Filter = configParam.Type switch
             {
-                ConfigParam.Types.f_i => ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png;*.jpg;*.bmp)|*.gif;*.png;*.jpg;*.bmp|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
+                ConfigParam.Types.f_i => ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png;*.jpg;*.bmp;*.webp)|*.gif;*.png;*.jpg;*.bmp;*.webp|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
                 ConfigParam.Types.f_a => ControlsText.Get("FileDialogAudioFiles") + "(*.wav;*.mp3;*.ogg)|*.wav;*.mp3;*.ogg|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*",
                 _ => ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*"
             };

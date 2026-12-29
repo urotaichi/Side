@@ -346,7 +346,7 @@ namespace MasaoPlus.Controls
             using OpenFileDialog openFileDialog = new();
             openFileDialog.InitialDirectory = Global.cpd.where;
             openFileDialog.FileName = currentSource; // 現在の値を初期ファイル名に
-            openFileDialog.Filter = ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png)|*.gif;*.png|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*";
+            openFileDialog.Filter = ControlsText.Get("FileDialogImageFiles") + "(*.gif;*.png;*.webp)|*.gif;*.png;*.webp|" + ControlsText.Get("FileDialogAllFiles") + " (*.*)|*.*";
 
             if (openFileDialog.ShowDialog() != DialogResult.OK)
             {
