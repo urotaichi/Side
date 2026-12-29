@@ -2919,6 +2919,13 @@ namespace MasaoPlus
                 return false;
             }
 
+            Rectangle dirtyRect = GetPenChipStageRect(mapPos, cd);
+            ChipsData oldChipData = GetPenChipData(stageChar);
+            if (oldChipData.Chips != null)
+            {
+                dirtyRect = Rectangle.Union(dirtyRect, GetPenChipStageRect(mapPos, oldChipData));
+            }
+
             LayerObject target = Global.state.EditingForeground
                 ? Global.cpd.EditingMap
                 : Global.cpd.EditingLayer;
@@ -2929,8 +2936,90 @@ namespace MasaoPlus
                 use3rd ? cd.code : cd.character.Substring(0, Global.state.GetCByte),
                 use3rd,
                 Global.state.GetCByte);
-            AddDirtyStageRect(new Rectangle(mapPos, new Size(1, 1)));
+            AddDirtyStageRect(dirtyRect);
             return true;
+        }
+
+        private ChipsData GetPenChipData(string stageChar)
+        {
+            if (Global.state.MapEditMode)
+            {
+                if (DrawWorldRef.TryGetValue(stageChar, out ChipsData worldChip))
+                {
+                    return worldChip;
+                }
+            }
+            else if (Global.state.EditingForeground)
+            {
+                if (Global.state.Use3rdMapDataCurrently)
+                {
+                    if (DrawItemCodeRef.TryGetValue(stageChar, out ChipsData codeChip))
+                    {
+                        return codeChip;
+                    }
+                }
+                else if (DrawItemRef.TryGetValue(stageChar, out ChipsData chip))
+                {
+                    return chip;
+                }
+            }
+            else if (Global.state.Use3rdMapDataCurrently)
+            {
+                if (DrawLayerCodeRef.TryGetValue(stageChar, out ChipsData codeChip))
+                {
+                    return codeChip;
+                }
+            }
+            else if (DrawLayerRef.TryGetValue(stageChar, out ChipsData chip))
+            {
+                return chip;
+            }
+            return default;
+        }
+
+        private Rectangle GetPenChipStageRect(Point mapPos, ChipsData chipData)
+        {
+            if (chipData.Chips == null)
+            {
+                return new Rectangle(mapPos, new Size(1, 1));
+            }
+
+            ChipData chip = chipData.GetCSChip();
+            Size chipSize = Global.cpd.runtime.Definitions.ChipSize;
+
+            Size displaySize = chip.view_size != default ? chip.view_size : chip.size;
+            if (displaySize == default)
+            {
+                displaySize = chipSize;
+            }
+
+            if (Global.state.EditingForeground
+                && chipData.character == "Z"
+                && Global.state.ChipRegister.TryGetValue("oriboss_v", out string oribossView)
+                && oribossView == "3"
+                && DrawOribossOrig != null)
+            {
+                displaySize = DrawOribossOrig.Size;
+                chip.center = default;
+            }
+            else if (chip.name.Contains("曲線による") && chip.name.Contains('坂')
+                && 128 + mapPos.Y * chipSize.Height < CurrentStageSize.y * chipSize.Height)
+            {
+                displaySize.Height += CurrentStageSize.y * chipSize.Height - (128 + mapPos.Y * chipSize.Height);
+            }
+            else if (chip.name == "半円" && chip.description != null && !chip.description.Contains("乗れる")
+                && 64 + mapPos.Y * chipSize.Height < CurrentStageSize.y * chipSize.Height)
+            {
+                displaySize.Height += CurrentStageSize.y * chipSize.Height - (64 + mapPos.Y * chipSize.Height);
+            }
+
+            int originX = mapPos.X * chipSize.Width - chip.center.X;
+            int originY = mapPos.Y * chipSize.Height - chip.center.Y;
+            int left = (int)Math.Floor(originX / (double)chipSize.Width);
+            int top = (int)Math.Floor(originY / (double)chipSize.Height);
+            int right = (int)Math.Ceiling((originX + displaySize.Width) / (double)chipSize.Width);
+            int bottom = (int)Math.Ceiling((originY + displaySize.Height) / (double)chipSize.Height);
+            return new Rectangle(left, top, right - left, bottom - top);
         }
 
         private readonly FillToolHelper fillToolHelper = new();
