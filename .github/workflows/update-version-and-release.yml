@@ -74,6 +74,14 @@ jobs:
         if ($content[4] -match '\d+\.\d+\.\d+') {
             $version = $matches[0]
             echo "version=$version" >> $env:GITHUB_OUTPUT
+            $parsedVersion = [version]$version
+            if ($parsedVersion.Major -gt 65535 -or $parsedVersion.Minor -gt 65535 -or $parsedVersion.Build -gt 65535) {
+                throw "Version components must not exceed 65535: $version"
+            }
+            $checkVersion = [long]$parsedVersion.Major * 4294967296L +
+                [long]$parsedVersion.Minor * 65536L +
+                [long]$parsedVersion.Build
+            echo "check_version=$checkVersion" >> $env:GITHUB_OUTPUT
             
             $existingTag = git tag -l "v$version"
             if ($existingTag) {
@@ -121,13 +129,6 @@ jobs:
         } catch {
             Write-Error "Error processing readme.txt: $_"
         }
-
-    - name: Update Definition.cs
-      shell: pwsh
-      run: |
-        $version = '${{ steps.read_version.outputs.version }}'
-        $version_double = $version -replace '\.(\d+)\.(\d+)$', '.$1$2'
-        (Get-Content side/Definition.cs) -replace 'CheckVersion = .*;', "CheckVersion = $version_double;" | Set-Content side/Definition.cs
 
     - name: Update side.csproj
       shell: pwsh
@@ -305,7 +306,7 @@ jobs:
         $installerHash = (Get-FileHash -LiteralPath $installerPath -Algorithm SHA256).Hash
         $installerSize = (Get-Item -LiteralPath $installerPath).Length
         $version = '${{ steps.read_version.outputs.version }}'
-        $definitionVersion = $version -replace '\.(\d+)\.(\d+)$', '.$1$2'
+        $definitionVersion = '${{ steps.read_version.outputs.check_version }}'
         $manifest = @"
         <?xml version="1.0" encoding="utf-8" standalone="yes"?>
         <SideUpdate>

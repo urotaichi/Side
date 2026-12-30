@@ -7,13 +7,28 @@ namespace MasaoPlus
 {
     public class Definition
     {
+        private const double VersionComponentRadix = 65536;
+
         public Definition()
         {
             var version = Assembly.GetExecutingAssembly().GetName().Version;
 
             Version = $"{version.Major}.{version.Minor}.{version.Build}";
+            CheckVersion = EncodeVersion(version);
 
             EditorIdStr = $"Created By:{AppName} - the {AppNameFull} v{Version}";
+        }
+
+        private static double EncodeVersion(System.Version version)
+        {
+            if (version.Major > 65535 || version.Minor > 65535 || version.Build < 0 || version.Build > 65535)
+            {
+                throw new InvalidOperationException($"Version components must be between 0 and 65535: {version}");
+            }
+
+            return version.Major * VersionComponentRadix * VersionComponentRadix
+                + version.Minor * VersionComponentRadix
+                + version.Build;
         }
 
         public string AppName = "Side";
@@ -140,7 +155,7 @@ namespace MasaoPlus
 
         public string Version;
 
-        public double CheckVersion = 4.91;
+        public double CheckVersion;
 
         public string EditorIdStr;
 
