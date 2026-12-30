@@ -14,6 +14,8 @@ namespace MasaoPlus.Dialogs
 
         private readonly ComboBox languageSelector = new();
 
+        private readonly CommandLinkButton masaoSpaceImport = new();
+
         public StartUp()
         {
             InitializeComponent();
@@ -40,23 +42,37 @@ namespace MasaoPlus.Dialogs
             CmdOpenFile.Description = Localization.Get("StartupOpenProjectDescription");
             CmdInheritNew.Text = Localization.Get("StartupInheritProject");
             CmdInheritNew.Description = Localization.Get("StartupInheritProjectDescription");
+            masaoSpaceImport.Text = Localization.Get("StartupMasaoSpace");
+            masaoSpaceImport.Description = Localization.Get("StartupMasaoSpaceDescription");
         }
 
         private void InitializeLanguageSelector()
         {
             languageLabel.AutoSize = true;
-            languageLabel.Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(201));
+            masaoSpaceImport.Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(163));
+            masaoSpaceImport.Size = CmdNewProj.Size;
+            masaoSpaceImport.Image = new IconImageView(DeviceDpi, Resources.world_add).View();
+            masaoSpaceImport.TabIndex = 4;
+            masaoSpaceImport.Click += MasaoSpaceImport_Click;
+            Controls.Add(masaoSpaceImport);
+
+            ExMenu.Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(204));
+            ExMenu.TabIndex = 5;
+            Exit.Location = new Point(LogicalToDeviceUnits(147), LogicalToDeviceUnits(204));
+            Exit.TabIndex = 6;
+
+            languageLabel.Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(241));
             languageLabel.Text = Localization.Get("LanguageLabel");
 
             languageSelector.DropDownStyle = ComboBoxStyle.DropDownList;
             languageSelector.Items.Add(Localization.Get("LanguageJapanese"));
             languageSelector.Items.Add(Localization.Get("LanguageEnglish"));
-            languageSelector.Location = new Point(LogicalToDeviceUnits(150), LogicalToDeviceUnits(196));
+            languageSelector.Location = new Point(LogicalToDeviceUnits(150), LogicalToDeviceUnits(236));
             languageSelector.Size = LogicalToDeviceUnits(new Size(234, 23));
             languageSelector.SelectedIndex = Localization.NormalizeLanguage(Global.config.localSystem.UiLanguage) == "en-US" ? 1 : 0;
             languageSelector.SelectedIndexChanged += LanguageSelector_SelectedIndexChanged;
 
-            ClientSize = LogicalToDeviceUnits(new Size(396, 232));
+            ClientSize = LogicalToDeviceUnits(new Size(396, 272));
             Controls.Add(languageLabel);
             Controls.Add(languageSelector);
         }
@@ -209,6 +225,15 @@ namespace MasaoPlus.Dialogs
                     Close();
                 }
             }
+        }
+
+        private void MasaoSpaceImport_Click(object sender, EventArgs e)
+        {
+            string project = MasaoSpaceImportWorkflow.CreateProjectFromList(this);
+            if (project == null) return;
+            ProjectPath = project;
+            DialogResult = DialogResult.OK;
+            Close();
         }
 
         public string ProjectPath = "";

@@ -20,10 +20,19 @@ namespace MasaoPlus.Dialogs
             ParseFile = pf;
         }
 
+        internal HTMLInheritance(string source, string json, string version, string assetDirectory, string projectName) : this(source)
+        {
+            importedJson = json;
+            importedVersion = version;
+            importedAssetDirectory = assetDirectory;
+            importedProjectName = projectName;
+        }
+
         private void Inheritance_Load(object sender, EventArgs e)
         {
             TargetFile.Text = ParseFile;
-            ProjectName.Text = Path.GetFileNameWithoutExtension(ParseFile);
+            ProjectName.Text = importedProjectName ?? Path.GetFileNameWithoutExtension(ParseFile);
+            if (importedJson != null) SeekHeaderFooter.Checked = false;
             RootDir.Text = Global.config.lastData.ProjDirF;
             OK.Text = DialogText.Get("PleaseWait");
             OK.Enabled = false;
@@ -51,6 +60,8 @@ namespace MasaoPlus.Dialogs
                         Runtime runtime = Runtime.ParseXML(text);
                         if (runtime != null)
                         {
+                            if (importedVersion != null && !SupportsImportedRuntime(importedVersion, runtime, text2))
+                                continue;
                             string[] array2 = Runtime.CheckFiles(text2, runtime);
                             if (array2.Length == 0)
                             {
@@ -95,6 +106,32 @@ namespace MasaoPlus.Dialogs
             }
             OK.Enabled = true;
             OK.Text = "OK";
+        }
+
+        internal static bool MatchesImportedRuntime(string version, string package)
+        {
+            string expected = version switch
+            {
+                "2.8" => "CanvasMasao_v28.js",
+                "fx16" => "CanvasMasao.js",
+                "kani2" when string.Equals(Path.GetFileName(package), "CanvasMasao.js", StringComparison.OrdinalIgnoreCase) => "CanvasMasao.js",
+                "kani2" => "MasaoKani2.js",
+                _ => null
+            };
+            return expected != null && string.Equals(Path.GetFileName(package), expected, StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static bool SupportsImportedRuntime(string version, Runtime runtime, string directory)
+        {
+            string package = runtime.Definitions.Package;
+            if (!MatchesImportedRuntime(version, package)) return false;
+            if (version != "kani2" || !string.Equals(Path.GetFileName(package), "CanvasMasao.js", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            // Bundled Kani2 runtimes declare CanvasMasao.js as the package and load the extension separately.
+            string header = Subsystem.DecodeBase64(runtime.DefaultConfigurations.HeaderHTML);
+            return File.Exists(Path.Combine(directory, "MasaoKani2.js")) &&
+                header.Contains("MasaoKani2.js", StringComparison.OrdinalIgnoreCase);
         }
 
         private void RootDirBrowse_Click(object sender, EventArgs e)
@@ -144,6 +181,12 @@ namespace MasaoPlus.Dialogs
                 StatusText.Refresh();
                 Global.config.lastData.ProjDir = RootDir.Text;
                 string text = Path.Combine(RootDir.Text, ProjectName.Text);
+                if (importedJson != null && Directory.Exists(text))
+                {
+                    MessageBox.Show(this, Localization.Get("MasaoSpace_ImportDirectoryExists"),
+                        Localization.Get("MasaoSpace_Import"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (Directory.Exists(text) && MessageBox.Show(DialogText.Get("ExistingDirectoryWarning", Environment.NewLine, text), DialogText.Get("ProjectCreationWarningTitle"), MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.Cancel)
                 {
                     return;
@@ -162,7 +205,7 @@ namespace MasaoPlus.Dialogs
                 string input = "";
                 try
                 {
-                    input = Subsystem.LoadUnknownTextFile(ParseFile);
+                    input = importedJson ?? Subsystem.LoadUnknownTextFile(ParseFile);
                 }
                 catch
                 {
@@ -193,7 +236,7 @@ namespace MasaoPlus.Dialogs
 
                 // JavaScriptのパラメータを解析
                 Regex regex_js = HtmlParserHelper.reg_script_start();
-                Match js_match = regex_js.Match(input);
+                Match js_match = regex_js.Match(importedJson == null ? input : "");
                 if (js_match.Success)
                 {
                     // JavaScriptのコードを取得
@@ -217,7 +260,7 @@ namespace MasaoPlus.Dialogs
                 {
                     // スクリプトタグ内容全体から正男パラメータを探す
                     Regex regexScriptTag = HtmlParserHelper.reg_script_tag();
-                    foreach (Match scriptMatch in regexScriptTag.Matches(input))
+                    foreach (Match scriptMatch in regexScriptTag.Matches(importedJson == null ? input : ""))
                     {
                         string scriptContent = scriptMatch.Groups[1].Value;
 
@@ -369,6 +412,8 @@ namespace MasaoPlus.Dialogs
 
                                 // baseCodeに対応するチップ定義を探してプロパティをコピー
                                 var baseChip = chipDataClass.VarietyChip?.FirstOrDefault(x => x.code == chipData.basecode);
+                                if (baseChip == null && importedJson != null)
+                                    throw new InvalidOperationException(string.Format(Localization.Get("MasaoSpace_ImportUnsupportedPart"), chipData.basecode));
                                 if (baseChip != null)
                                 {
                                     chipData.color = baseChip?.color;
@@ -465,6 +510,10 @@ namespace MasaoPlus.Dialogs
                                             case "init_vy":
                                                 chipData.Properties.init_vy = prop.Value.GetInt32();
                                                 break;
+                                            default:
+                                                if (importedJson != null)
+                                                    throw new InvalidOperationException(string.Format(Localization.Get("MasaoSpace_ImportUnsupportedPartProperty"), prop.Name));
+                                                break;
                                         }
                                     }
                                 }
@@ -513,7 +562,7 @@ namespace MasaoPlus.Dialogs
                             JsonElement layers = default;
                             try
                             {
-                                if (stage.TryGetProperty("size", out var size))
+                                if (stage.ValueKind != JsonValueKind.Undefined && stage.TryGetProperty("size", out var size))
                                 {
                                     int sizeX = size.GetProperty("x").GetInt32();
                                     int sizeY = size.GetProperty("y").GetInt32();
@@ -524,6 +573,8 @@ namespace MasaoPlus.Dialogs
                                     // マップサイズが500x500を超える場合は警告して500に丸める
                                     if (sizeX > Global.state.MaximumStageSize.Width || sizeY > Global.state.MaximumStageSize.Height)
                                     {
+                                        if (importedJson != null)
+                                            throw new InvalidOperationException(DialogText.Get("MaximumMapSizeWarning", Global.state.MaximumStageSize.Width, Global.state.MaximumStageSize.Height, Environment.NewLine));
                                         if (sizeX > Global.state.MaximumStageSize.Width)
                                         {
                                             sizeX = Global.state.MaximumStageSize.Width;
@@ -537,6 +588,8 @@ namespace MasaoPlus.Dialogs
                                     try
                                     {
                                         layerCount = stage.TryGetProperty("layers", out layers) ? layers.GetArrayLength() : 0;
+                                        if (importedJson != null && layerCount > 1 && project.Runtime.Definitions.LayerSize.bytesize == 0)
+                                            throw new InvalidOperationException(Localization.Get("MasaoSpace_ImportNeedsLayers"));
                                         if (layerCount > 1) layerSrc = new string[layerCount - 1];
                                         if (stage.TryGetProperty("layers", out layers))
                                         {
@@ -560,6 +613,7 @@ namespace MasaoPlus.Dialogs
                                     }
                                     catch (Exception)
                                     {
+                                        if (importedJson != null) throw;
                                     }
 
                                     // ステージ番号に応じてサイズとデータ配列を更新
@@ -654,6 +708,7 @@ namespace MasaoPlus.Dialogs
                             }
                             catch (Exception)
                             {
+                                if (importedJson != null) throw;
                             }
 
                             // 指定サイズでデフォルト値を設定
@@ -733,7 +788,7 @@ namespace MasaoPlus.Dialogs
                             try
                             {
                                 int layerIndex = 0;
-                                if (stage.TryGetProperty("layers", out layers))
+                                if (stage.ValueKind != JsonValueKind.Undefined && stage.TryGetProperty("layers", out layers))
                                 {
                                     foreach (var layer in layers.EnumerateArray())
                                     {
@@ -785,11 +840,13 @@ namespace MasaoPlus.Dialogs
                             }
                             catch (Exception)
                             {
+                                if (importedJson != null) throw;
                             }
                         }
                     }
                     catch (Exception ex)
                     {
+                        if (importedJson != null) throw;
                         MessageBox.Show(DialogText.Get("MapDataParseFailed", Environment.NewLine, ex.Message),
                             DialogText.Get("MapDataParseErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
@@ -1194,6 +1251,19 @@ namespace MasaoPlus.Dialogs
                     }
                     goto IL_DF3;
                 }
+                if (importedJson != null && rootJsonElement.TryGetProperty("resources", out var importedResources))
+                {
+                    foreach (var resource in importedResources.EnumerateArray())
+                    {
+                        string target = resource.GetProperty("target").GetString();
+                        if (!project.Config.Configurations.Any(setting => setting.Name == target &&
+                            (setting.Type == ConfigParam.Types.f || setting.Type == ConfigParam.Types.f_i || setting.Type == ConfigParam.Types.f_a)))
+                            throw new InvalidOperationException(string.Format(Localization.Get("MasaoSpace_ImportUnsupportedResource"), target));
+                        string id = resource.GetProperty("id").GetString();
+                        if (!File.Exists(Path.Combine(importedAssetDirectory, id)))
+                            throw new FileNotFoundException(string.Format(Localization.Get("MasaoSpace_ImportMissingResource"), id));
+                    }
+                }
                 Directory.CreateDirectory(text);
                 foreach (string text3 in Directory.GetFiles(text2, "*", SearchOption.TopDirectoryOnly))
                 {
@@ -1208,9 +1278,10 @@ namespace MasaoPlus.Dialogs
                 }
                 foreach (string text5 in list)
                 {
-                    if (File.Exists(Path.Combine(Path.GetDirectoryName(ParseFile), text5)))
+                    string sourceDirectory = importedAssetDirectory ?? Path.GetDirectoryName(ParseFile);
+                    if (File.Exists(Path.Combine(sourceDirectory, text5)))
                     {
-                        File.Copy(Path.Combine(Path.GetDirectoryName(ParseFile), text5), Path.Combine(text, Path.GetFileName(text5)), true);
+                        File.Copy(Path.Combine(sourceDirectory, text5), Path.Combine(text, Path.GetFileName(text5)), true);
                     }
                 }
                 project.ConfigureStageStorage();
@@ -1239,6 +1310,10 @@ namespace MasaoPlus.Dialogs
         public List<bool> runtimeuselayer = [];
 
         private readonly string ParseFile = "";
+        private readonly string importedJson;
+        private readonly string importedVersion;
+        private readonly string importedAssetDirectory;
+        private readonly string importedProjectName;
 
         private static JsonElement rootJsonElement;
     }

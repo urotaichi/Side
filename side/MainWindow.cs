@@ -52,6 +52,31 @@ namespace MasaoPlus
             MainEditor.BackgroundLayer.Click += EditBackground_Click;
             MainDesigner.MouseWheel += MainDesigner_MouseWheel;
             AddClearCommands();
+            var postMenu = new ToolStripMenuItem(Localization.Get("MasaoSpace_Tab"))
+            {
+                Name = "MasaoSpacePostMenu",
+                Image = new IconImageView(DeviceDpi, Resources.world_go).View()
+            };
+            postMenu.Click += MasaoSpacePost_Click;
+            int postMenuIndex = MFile.DropDownItems.IndexOf(MExit);
+            MFile.DropDownItems.Insert(postMenuIndex, postMenu);
+            MFile.DropDownItems.Insert(postMenuIndex + 1, new ToolStripSeparator());
+            var postButton = new ToolStripButton(Localization.Get("MasaoSpace_Tab"))
+            {
+                Name = "MasaoSpacePostButton",
+                Image = new IconImageView(DeviceDpi, Resources.world_go).View(),
+                DisplayStyle = ToolStripItemDisplayStyle.Image
+            };
+            postButton.Click += MasaoSpacePost_Click;
+            int postButtonIndex = GuiEditorTool.Items.IndexOf(GUIProjTestRun) + 1;
+            GuiEditorTool.Items.Insert(postButtonIndex, new ToolStripSeparator());
+            GuiEditorTool.Items.Insert(postButtonIndex + 1, postButton);
+            var importMenu = new ToolStripMenuItem(Localization.Get("MasaoSpace_Import"))
+            {
+                Name = "MasaoSpaceImportMenu"
+            };
+            importMenu.Click += MasaoSpaceImport_Click;
+            他の方法で新規MToolStripMenuItem.DropDownItems.Add(importMenu);
             var switchPreview = new ToolStripMenuItem(MainText.Get("SwitchPreview"));
             switchPreview.Click += (_, _) => MainDesigner.SetSwitchPreview(!MainDesigner.SwitchPreviewOn);
             GMTool.DropDownOpening += (_, _) =>
@@ -2439,6 +2464,9 @@ namespace MasaoPlus
         {
             using SideConfig sideConfig = new();
             bool accepted = sideConfig.ShowDialog() == DialogResult.OK;
+            if (accepted && sideConfig.MasaoSpaceCredentialsVerified)
+                MessageBox.Show(this, Localization.Get("MasaoSpace_SettingsVerificationSuccess"),
+                    Localization.Get("MasaoSpace_Login"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             if (accepted)
             {
                 // 設定変更後は差分更新せず全体を再生成する
@@ -2643,6 +2671,26 @@ namespace MasaoPlus
             }
         IL_1DF:
             MessageBox.Show(MainText.Get("SavedPeriod"), MainText.Get("SaveStageImage"), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+        }
+
+        private void MasaoSpacePost_Click(object sender, EventArgs e)
+        {
+            if (Global.cpd.project == null)
+            {
+                MessageBox.Show(this, Localization.Get("MasaoSpace_ProjectRequired"), Localization.Get("MasaoSpace_Tab"),
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using var dialog = new MasaoSpacePostHost();
+            dialog.ShowDialog(this);
+        }
+
+        private void MasaoSpaceImport_Click(object sender, EventArgs e)
+        {
+            if (Global.state.EditFlag && MessageBox.Show(MainText.Get("UnsavedContinue"), MainText.Get("ConfirmSave"),
+                MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No) return;
+            string project = MasaoSpaceImportWorkflow.CreateProjectFromList(this);
+            if (project != null) RestartUp(project);
         }
 
         private void MResetProjRuntime_Click(object sender, EventArgs e)

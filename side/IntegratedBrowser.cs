@@ -309,7 +309,7 @@ namespace MasaoPlus
             }
         }
 
-        private static string GetWebView2UserDataDirectory()
+        internal static string GetWebView2UserDataDirectory()
         {
             try
             {

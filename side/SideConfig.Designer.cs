@@ -78,7 +78,6 @@
 			this.Cancel.TabIndex = 2;
 			this.Cancel.Text = DesignerText.Get("DesignerText_side_SideConfig_Cancel_Text");
 			this.Cancel.UseVisualStyleBackColor = true;
-			this.Accept.DialogResult = global::System.Windows.Forms.DialogResult.OK;
 			this.Accept.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(345), base.LogicalToDeviceUnits(283));
 			this.Accept.Name = "Accept";
 			this.Accept.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(108, 27));

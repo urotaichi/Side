@@ -4,6 +4,85 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MasaoSpace_Tab" xml:space="preserve"><value>masao.spaceに投稿</value></data>
+  <data name="MasaoSpace_Connecting" xml:space="preserve"><value>masao.spaceに接続しています…</value></data>
+  <data name="MasaoSpace_ConnectionTimeout" xml:space="preserve"><value>masao.spaceへの接続がタイムアウトしました。</value></data>
+  <data name="MasaoSpace_Import" xml:space="preserve"><value>masao.spaceの作品から新規作成</value></data>
+  <data name="MasaoSpace_ImportError" xml:space="preserve"><value>作品を取得できませんでした。</value></data>
+  <data name="MasaoSpace_ImportPrivate" xml:space="preserve"><value>この作品は非公開です。投稿者のアカウントでログインしてください。</value></data>
+  <data name="MasaoSpace_ImportNotOwned" xml:space="preserve"><value>ログイン中のアカウントが投稿した作品のみ取り込めます。</value></data>
+  <data name="MasaoSpace_ImportUnsupportedVersion" xml:space="preserve"><value>この作品のランタイムには対応していません。</value></data>
+  <data name="MasaoSpace_ImportResourcesError" xml:space="preserve"><value>作品に対応していない、または不正な素材情報が含まれています。</value></data>
+  <data name="MasaoSpace_ImportFileTooLarge" xml:space="preserve"><value>素材ファイルのサイズが大きすぎます。</value></data>
+  <data name="MasaoSpace_ImportNeedsLayers" xml:space="preserve"><value>この作品にはレイヤー対応のランタイムが必要です。</value></data>
+  <data name="MasaoSpace_ImportUnsupportedPart" xml:space="preserve"><value>選択したランタイムはカスタムパーツの元パーツ「{0}」に対応していません。</value></data>
+  <data name="MasaoSpace_ImportUnsupportedPartProperty" xml:space="preserve"><value>カスタムパーツの設定「{0}」には対応していません。</value></data>
+  <data name="MasaoSpace_ImportUnsupportedResource" xml:space="preserve"><value>選択したランタイムは素材「{0}」に対応していません。</value></data>
+  <data name="MasaoSpace_ImportDirectoryExists" xml:space="preserve"><value>同名のフォルダーが既にあります。別のプロジェクト名を指定してください。</value></data>
+  <data name="MasaoSpace_ImportMissingResource" xml:space="preserve"><value>取得した素材「{0}」が見つかりません。</value></data>
+  <data name="MasaoSpace_ImportScriptWarning" xml:space="preserve"><value>この作品にはスクリプトが含まれています。信頼できる作品だけを取り込んでください。&#xD;&#xA;続行しますか？</value></data>
+  <data name="MasaoSpace_Login" xml:space="preserve"><value>ログイン</value></data>
+  <data name="MasaoSpace_ChangeAccount" xml:space="preserve"><value>別のアカウントでログイン</value></data>
+  <data name="MasaoSpace_User" xml:space="preserve"><value>ユーザーID</value></data>
+  <data name="MasaoSpace_Password" xml:space="preserve"><value>パスワード</value></data>
+  <data name="MasaoSpace_Remember" xml:space="preserve"><value>このWindowsユーザーに保存して自動ログイン&#xD;&#xA;（オフの場合は保存情報を削除し、操作後にログアウト）</value></data>
+  <data name="MasaoSpace_LoginRequired" xml:space="preserve"><value>ユーザーIDとパスワードを入力してください。</value></data>
+  <data name="MasaoSpace_LoginError" xml:space="preserve"><value>ログインできませんでした。</value></data>
+  <data name="MasaoSpace_InvalidCredentials" xml:space="preserve"><value>ユーザー名またはパスワードが間違っています。</value></data>
+  <data name="MasaoSpace_AutoLoginError" xml:space="preserve"><value>自動ログインできませんでした。ログイン情報を確認してください。</value></data>
+  <data name="MasaoSpace_CredentialError" xml:space="preserve"><value>Windows資格情報の保存または削除に失敗しました。以前の保存情報が残っている可能性があります。</value></data>
+  <data name="MasaoSpace_CredentialInvalid" xml:space="preserve"><value>ログイン情報が不正です。</value></data>
+  <data name="MasaoSpace_SettingsPasswordHint" xml:space="preserve"><value>新規登録・変更時に入力</value></data>
+  <data name="MasaoSpace_SettingsRemove" xml:space="preserve"><value>保存したログイン情報を削除してログアウトする</value></data>
+  <data name="MasaoSpace_SettingsHint" xml:space="preserve"><value>「OK」でログインを確認し、成功した場合にWindows資格情報マネージャーに保存します。保存済みの場合、パスワードを空欄にすると変更・再確認しません。</value></data>
+  <data name="MasaoSpace_SettingsCredentialsRequired" xml:space="preserve"><value>ログイン情報を新規登録・変更するには、ユーザーIDとパスワードの両方を入力してください。</value></data>
+  <data name="MasaoSpace_SettingsReadError" xml:space="preserve"><value>保存済みログイン情報を読み込めません。</value></data>
+  <data name="MasaoSpace_SettingsVerifying" xml:space="preserve"><value>masao.spaceへのログインを確認しています…</value></data>
+  <data name="MasaoSpace_SettingsSigningOut" xml:space="preserve"><value>masao.spaceからログアウトしています…</value></data>
+  <data name="MasaoSpace_SettingsLogoutError" xml:space="preserve"><value>ログアウトまたは保存情報の削除に失敗しました。再試行してください。</value></data>
+  <data name="MasaoSpace_TemporaryLogoutError" xml:space="preserve"><value>自動ログアウト</value></data>
+  <data name="MasaoSpace_TemporaryLogoutLocal" xml:space="preserve"><value>サイト側のログアウトを確認できなかったため、Side内のmasao.spaceのCookieを削除しました。</value></data>
+  <data name="MasaoSpace_TemporaryLogoutFailed" xml:space="preserve"><value>自動ログアウトとCookieの削除に失敗しました。ログイン状態が残っている可能性があります。</value></data>
+  <data name="MasaoSpace_SettingsVerificationError" xml:space="preserve"><value>ログインを確認できませんでした。入力した情報は保存されていません。</value></data>
+  <data name="MasaoSpace_SettingsVerificationSuccess" xml:space="preserve"><value>ログインの確認に成功し、ログイン情報を保存しました。</value></data>
+  <data name="MasaoSpace_SettingsTokenError" xml:space="preserve"><value>masao.spaceのログイン確認に必要な情報を取得できませんでした。</value></data>
+  <data name="MasaoSpace_DialogTitle" xml:space="preserve"><value>投稿内容</value></data>
+  <data name="MasaoSpace_Title" xml:space="preserve"><value>タイトル</value></data>
+  <data name="MasaoSpace_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="MasaoSpace_Tags" xml:space="preserve"><value>タグ（半角カンマ区切り）</value></data>
+  <data name="MasaoSpace_Hidden" xml:space="preserve"><value>非公開にする</value></data>
+  <data name="MasaoSpace_FilesHint" xml:space="preserve"><value>送信するファイルにチェックしてください。未選択の項目はサイトの既定画像・音声等になります。対応外の素材は送信されません。</value></data>
+  <data name="MasaoSpace_Upload" xml:space="preserve"><value>送信</value></data>
+  <data name="MasaoSpace_Resource" xml:space="preserve"><value>用途</value></data>
+  <data name="MasaoSpace_File" xml:space="preserve"><value>プロジェクト内のファイル</value></data>
+  <data name="MasaoSpace_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="MasaoSpace_Confirm" xml:space="preserve"><value>確認へ</value></data>
+  <data name="MasaoSpace_InvalidMetadata" xml:space="preserve"><value>タイトルは1～30文字、説明は500文字以内、タグは10個まで（各50文字以内）にしてください。</value></data>
+  <data name="MasaoSpace_InvalidFile" xml:space="preserve"><value>ファイルが見つからないか、対応する画像・音声形式ではありません: {0}</value></data>
+  <data name="MasaoSpace_NavigateToSite" xml:space="preserve"><value>下のブラウザで https://masao.space/ を開き、ログインしてから再試行してください。</value></data>
+  <data name="MasaoSpace_NotLoggedIn" xml:space="preserve"><value>ログインを確認できませんでした。下のブラウザでログインしてください。</value></data>
+  <data name="MasaoSpace_Private" xml:space="preserve"><value>非公開</value></data>
+  <data name="MasaoSpace_Public" xml:space="preserve"><value>公開</value></data>
+  <data name="MasaoSpace_PostWarning" xml:space="preserve"><value>「{0}」を{1}で投稿します。選択された画像・音声 {2} 件もアップロードします。&#xD;&#xA;&#xD;&#xA;仮想パッド、HTMLのスクリプト・オプション、未選択や対応外の素材は反映されません。投稿後にサイトで動作を確認してください。&#xD;&#xA;&#xD;&#xA;投稿しますか？</value></data>
+  <data name="MasaoSpace_CompatibilityTitle" xml:space="preserve"><value>masao.spaceで利用できない機能</value></data>
+  <data name="MasaoSpace_CompatibilityIntro" xml:space="preserve"><value>次の設定・レイヤーはmasao.spaceでは再現されません。</value></data>
+  <data name="MasaoSpace_CompatibilityContinue" xml:space="preserve"><value>続行すると、一部の非対応パラメータは投稿データから除外されます。Sideのプロジェクトは変更されません。確認してから投稿する場合はキャンセルしてください。</value></data>
+  <data name="MasaoSpace_CompatibilityProceed" xml:space="preserve"><value>このまま続行</value></data>
+  <data name="MasaoSpace_CompatibilitySetting" xml:space="preserve"><value>設定「{0} / {1}」: {2} = {3}</value></data>
+  <data name="MasaoSpace_CompatibilityLayers" xml:space="preserve"><value>ステージ{0}: 背景レイヤーが{1}枚あります。サイトでは最後の1枚のみ使用されます。</value></data>
+  <data name="MasaoSpace_CompatibilityMainLayer" xml:space="preserve"><value>標準レイヤー</value></data>
+  <data name="MasaoSpace_CompatibilityBackgroundLayer" xml:space="preserve"><value>背景レイヤー{0}</value></data>
+  <data name="MasaoSpace_CompatibilityLayerOrder" xml:space="preserve"><value>ステージ{0} / {1}: 標準レイヤーより手前に表示する順序は反映されません。</value></data>
+  <data name="MasaoSpace_CompatibilityLayerSource" xml:space="preserve"><value>ステージ{0} / {1}: 個別画像「{2}」は反映されません。</value></data>
+  <data name="MasaoSpace_PostSuccessOpen" xml:space="preserve"><value>投稿しました。ゲームID: {0}&#xD;&#xA;ブラウザーで作品を開きますか？</value></data>
+  <data name="MasaoSpace_ProjectRequired" xml:space="preserve"><value>投稿するプロジェクトを開いてください。</value></data>
+  <data name="MasaoSpace_PostError" xml:space="preserve"><value>投稿処理に失敗しました。</value></data>
+  <data name="MasaoSpace_PartialUpload" xml:space="preserve"><value>アップロード完了を確認できたファイルは {0} 件です。通信エラーの場合、他にも登録済みの可能性があります。再試行前にサイトのファイル一覧を確認してください。</value></data>
+  <data name="MasaoSpace_PostUncertain" xml:space="preserve"><value>投稿要求の送信後にエラーが発生しました。再試行前にサイトの作品一覧で投稿済みか確認してください。</value></data>
+  <data name="MasaoSpace_UnexpectedResponse" xml:space="preserve"><value>サイトから予期しない応答が返されました。</value></data>
+  <data name="MasaoSpace_JsonError" xml:space="preserve"><value>投稿データを作成できません。</value></data>
+  <data name="MasaoSpace_BrowserError" xml:space="preserve"><value>投稿画面を開けません。</value></data>
+  <data name="MasaoSpace_UnknownRuntime" xml:space="preserve"><value>このランタイムはmasao.space用の形式に変換できません。Canvas正男の対応ランタイムを使用してください。</value></data>
   <data name="VirtualPad_Tab" xml:space="preserve"><value>仮想パッド</value></data>
   <data name="VirtualPad_Enabled" xml:space="preserve"><value>カスタムパッドを使用</value></data>
   <data name="VirtualPad_Reset" xml:space="preserve"><value>すべて初期化</value></data>
@@ -50,6 +129,18 @@
   <data name="StartupOpenProjectDescription" xml:space="preserve"><value>既存のプロジェクトを開いたり、&#xD;&#xA;正男HTML/JS/JSONから新しいプロジェクトを作成したりします。</value></data>
   <data name="StartupInheritProject" xml:space="preserve"><value>過去のプロジェクトを継承して新規作成</value></data>
   <data name="StartupInheritProjectDescription" xml:space="preserve"><value>既存のプロジェクトの設定を使って、新しいプロジェクトを作成します。</value></data>
+  <data name="StartupMasaoSpace" xml:space="preserve"><value>masao.spaceの自分の作品から新規作成</value></data>
+  <data name="StartupMasaoSpaceDescription" xml:space="preserve"><value>ログインして、自分が投稿した作品を一覧から選びます。</value></data>
+  <data name="MasaoSpace_ListTitle" xml:space="preserve"><value>masao.spaceの自分の作品</value></data>
+  <data name="MasaoSpace_ListVisibility" xml:space="preserve"><value>公開設定</value></data>
+  <data name="MasaoSpace_ListSelect" xml:space="preserve"><value>選択</value></data>
+  <data name="MasaoSpace_ListReload" xml:space="preserve"><value>再読み込み</value></data>
+  <data name="MasaoSpace_ListNext" xml:space="preserve"><value>次へ</value></data>
+  <data name="MasaoSpace_ListPrevious" xml:space="preserve"><value>前へ</value></data>
+  <data name="MasaoSpace_ListLoading" xml:space="preserve"><value>作品を読み込んでいます...</value></data>
+  <data name="MasaoSpace_ListEmpty" xml:space="preserve"><value>このページに作品はありません。</value></data>
+  <data name="MasaoSpace_ListPage" xml:space="preserve"><value>自分の作品（{0}ページ目）</value></data>
+  <data name="MasaoSpace_ListLoadFailed" xml:space="preserve"><value>作品を読み込めませんでした。再読み込みをお試しください。</value></data>
   <data name="LanguageLabel" xml:space="preserve"><value>表示言語:</value></data>
   <data name="LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
   <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
