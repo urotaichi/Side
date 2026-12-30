@@ -48,6 +48,42 @@ namespace MasaoPlus
             MainEditor.PatternChipLayer.Click += EditPatternChip_Click;
             MainEditor.BackgroundLayer.Click += EditBackground_Click;
             MainDesigner.MouseWheel += MainDesigner_MouseWheel;
+            AddClearCommands();
+        }
+
+        private void AddClearCommands()
+        {
+            ToolStripMenuItem menu = new(MainText.Get("ClearMenu"))
+            {
+                Image = new IconImageView(DeviceDpi, Resources.bomb).View()
+            };
+            ToolStripDropDownButton button = new(MainText.Get("ClearMenu"))
+            {
+                Image = new IconImageView(DeviceDpi, Resources.bomb).View(),
+                DisplayStyle = ToolStripItemDisplayStyle.Image
+            };
+            foreach (ToolStripDropDownItem parent in new ToolStripDropDownItem[] { menu, button })
+            {
+                ToolStripMenuItem current = new(MainText.Get("ClearCurrentLayer"));
+                ToolStripMenuItem all = new(MainText.Get("ClearAllLayers"));
+                current.Click += (_, _) => ConfirmClearStage(false);
+                all.Click += (_, _) => ConfirmClearStage(true);
+                parent.DropDownItems.AddRange(new ToolStripItem[] { current, all });
+            }
+            int menuIndex = GMEdit.DropDownItems.IndexOf(GMPaste) + 1;
+            GMEdit.DropDownItems.Insert(menuIndex, new ToolStripSeparator());
+            GMEdit.DropDownItems.Insert(menuIndex + 1, menu);
+            int buttonIndex = GuiEditorTool.Items.IndexOf(GuiPaste) + 1;
+            GuiEditorTool.Items.Insert(buttonIndex, new ToolStripSeparator());
+            GuiEditorTool.Items.Insert(buttonIndex + 1, button);
+        }
+
+        private void ConfirmClearStage(bool allLayers)
+        {
+            string message = MainText.Get(allLayers ? "ClearAllConfirm" : "ClearCurrentConfirm");
+            if (MessageBox.Show(this, message, MainText.Get("ClearMenu"), MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                MainDesigner.ClearStage(allLayers);
         }
 
         private void MainDesigner_MouseWheel(object sender, MouseEventArgs e)

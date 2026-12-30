@@ -72,6 +72,15 @@ namespace MasaoPlus.Properties
 			}
 		}
 
+		internal static Bitmap bomb
+		{
+			get
+			{
+				object @object = Resources.ResourceManager.GetObject("bomb", Resources.resourceCulture);
+				return (Bitmap)@object;
+			}
+		}
+
 		internal static Bitmap cog
 		{
 			get

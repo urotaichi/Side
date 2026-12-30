@@ -77,4 +77,56 @@ $null = $history.Add($stage, $true, 1)
 Assert-Rows ($history.Undo()) 'aa,b' 'undo 3rd map data'
 Assert-Rows ($history.Redo()) 'aa,long' 'redo 3rd map data'
 
+# レイヤーごとの空チップと幅を維持して消去し、他レイヤーを含む操作を一度に戻す。
+$fill = $layerType.GetMethod('Fill', [Reflection.BindingFlags]'Instance,NonPublic')
+function Fill-Layer($layer, [string]$empty, [bool]$third, [int]$width) {
+    return $fill.Invoke($layer, [object[]]@($empty, $third, $width))
+}
+$history.Clear()
+$stage = New-Layer 'aabb', 'ccdd'
+$background = New-Layer '1122', '3300'
+$secondBackground = New-Layer 'ZZYY'
+$stage.Configure($false, 2)
+$background.Configure($false, 2)
+$secondBackground.Configure($false, 2)
+$null = $history.Add($stage, $false, 2)
+$before = [Array]::CreateInstance($layerType, 2)
+$targets = [Array]::CreateInstance($layerType, 2)
+$targets[0] = $background; $targets[1] = $secondBackground
+$before[0] = $background.Clone(); $before[1] = $secondBackground.Clone()
+if (!(Fill-Layer $stage '..' $false 2) -or !(Fill-Layer $background '00' $false 2) -or !(Fill-Layer $secondBackground '00' $false 2)) {
+    throw 'Expected each layer to change.'
+}
+if (!$history.AddWithLayers($stage, $false, 2, $targets, $before)) { throw 'Clear all was not recorded.' }
+Assert-Rows $stage '..../....' 'cleared stage'
+Assert-Rows $background '0000/0000' 'cleared background'
+Assert-Rows $secondBackground '0000' 'cleared second background'
+$stage = $history.Undo()
+Assert-Rows $stage 'aabb/ccdd' 'undo clear stage'
+Assert-Rows $background '1122/3300' 'undo clear background'
+Assert-Rows $secondBackground 'ZZYY' 'undo clear second background'
+$stage = $history.Redo()
+Assert-Rows $stage '..../....' 'redo clear stage'
+Assert-Rows $background '0000/0000' 'redo clear background'
+if (Fill-Layer $stage '..' $false 2) { throw 'An already empty layer was reported as changed.' }
+
+# 編集中のレイヤーに変更がなくても、他レイヤーの消去は履歴に残す。
+$background.SetCell(0, 0, '77', $false, 2)
+$before[0] = $background.Clone()
+$targets = [Array]::CreateInstance($layerType, 1)
+$targets[0] = $background
+$oneBefore = [Array]::CreateInstance($layerType, 1)
+$oneBefore[0] = $before[0]
+$null = Fill-Layer $background '00' $false 2
+if (!$history.AddWithLayers($stage, $false, 2, $targets, $oneBefore)) { throw 'Other-layer-only clear was not recorded.' }
+$stage = $history.Undo()
+Assert-Rows $background '7700/0000' 'undo other-layer-only clear'
+$stage = $history.Redo()
+Assert-Rows $background '0000/0000' 'redo other-layer-only clear'
+
+$third = New-Layer '123,custom,0', 'other,99,1'
+$third.Configure($true, 1)
+if (!(Fill-Layer $third '0' $true 1)) { throw 'Third-format clear was not recorded.' }
+Assert-Rows $third '0,0,0/0,0,0' 'third-format clear'
+
 Write-Host 'Stage history tests passed.'

@@ -6,6 +6,11 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="ApplyingParameters" xml:space="preserve"><value>パラメータを反映しています...</value></data>
   <data name="Done" xml:space="preserve"><value>完了</value></data>
+  <data name="ClearMenu" xml:space="preserve"><value>すべて消す</value></data>
+  <data name="ClearCurrentLayer" xml:space="preserve"><value>現在のレイヤーをすべて消す</value></data>
+  <data name="ClearAllLayers" xml:space="preserve"><value>すべてのレイヤーを消す</value></data>
+  <data name="ClearCurrentConfirm" xml:space="preserve"><value>現在のレイヤーのチップをすべて消しますか？</value></data>
+  <data name="ClearAllConfirm" xml:space="preserve"><value>現在のステージのすべてのレイヤーのチップを消しますか？</value></data>
   <data name="DoneTime" xml:space="preserve"><value>完了({0}ms)</value></data>
   <data name="UpdateStore" xml:space="preserve"><value>最新版へアップデート(&amp;U) [Microsoft Store版では無効]</value></data>
   <data name="LoadError" xml:space="preserve"><value>ロードエラー</value></data>

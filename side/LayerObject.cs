@@ -72,6 +72,30 @@ namespace MasaoPlus
             cells[y] = (string[])value.Clone();
         }
 
+        internal bool Fill(string value, bool use3rdMapData, int bytesize)
+        {
+            Configure(use3rdMapData, bytesize);
+            bool changed = false;
+            for (int y = 0; y < cells.Length; y++)
+            {
+                string[] row = cells[y];
+                if (row.All(cell => cell == value)) continue;
+                string[] replacement = new string[row.Length];
+                Array.Fill(replacement, value);
+                cells[y] = replacement;
+                changed = true;
+            }
+            return changed;
+        }
+
+        internal void RestoreFrom(LayerObject snapshot)
+        {
+            cells = (string[][])snapshot.cells.Clone();
+            commaSeparated = snapshot.commaSeparated;
+            chipWidth = snapshot.chipWidth;
+            Source = snapshot.Source;
+        }
+
         public void Resize(int length)
         {
             Array.Resize(ref cells, length);

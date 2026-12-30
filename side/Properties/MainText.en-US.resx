@@ -6,6 +6,11 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="ApplyingParameters" xml:space="preserve"><value>Applying parameters...</value></data>
   <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="ClearMenu" xml:space="preserve"><value>Clear</value></data>
+  <data name="ClearCurrentLayer" xml:space="preserve"><value>Clear current layer</value></data>
+  <data name="ClearAllLayers" xml:space="preserve"><value>Clear all layers</value></data>
+  <data name="ClearCurrentConfirm" xml:space="preserve"><value>Clear every tile in the current layer?</value></data>
+  <data name="ClearAllConfirm" xml:space="preserve"><value>Clear every tile in all layers of the current stage?</value></data>
   <data name="DoneTime" xml:space="preserve"><value>Done ({0} ms)</value></data>
   <data name="UpdateStore" xml:space="preserve"><value>Update to Latest Version (&amp;U) [Disabled in Microsoft Store version]</value></data>
   <data name="LoadError" xml:space="preserve"><value>Load Error</value></data>
