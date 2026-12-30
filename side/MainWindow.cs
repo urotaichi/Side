@@ -22,6 +22,9 @@ namespace MasaoPlus
         private TabPage virtualPadPage;
         private TabPage virtualPadPropertiesPage;
         private bool textTabWasActive;
+        private ToolStripButton switchPreviewButton;
+        private Image switchOnImage;
+        private Image switchOffImage;
 
         public MainWindow()
         {
@@ -49,6 +52,37 @@ namespace MasaoPlus
             MainEditor.BackgroundLayer.Click += EditBackground_Click;
             MainDesigner.MouseWheel += MainDesigner_MouseWheel;
             AddClearCommands();
+            var switchPreview = new ToolStripMenuItem(MainText.Get("SwitchPreview"));
+            switchPreview.Click += (_, _) => MainDesigner.SetSwitchPreview(!MainDesigner.SwitchPreviewOn);
+            GMTool.DropDownOpening += (_, _) =>
+            {
+                switchPreview.Visible = MainDesigner.SupportsSwitchPreview && !Global.state.MapEditMode;
+                switchPreview.Checked = MainDesigner.SwitchPreviewOn;
+            };
+            GMTool.DropDownItems.Insert(GMTool.DropDownItems.IndexOf(GMRedraw) + 1, switchPreview);
+            switchOnImage = new IconImageView(DeviceDpi, Resources.lightbulb).View();
+            switchOffImage = new IconImageView(DeviceDpi, Resources.lightbulb_off).View();
+            switchPreviewButton = new ToolStripButton
+            {
+                Name = "SwitchPreviewButton",
+                DisplayStyle = ToolStripItemDisplayStyle.Image,
+                AutoToolTip = true
+            };
+            switchPreviewButton.Click += (_, _) => MainDesigner.SetSwitchPreview(!MainDesigner.SwitchPreviewOn);
+            MainDesigner.SwitchPreviewChanged += (_, _) => UpdateSwitchPreviewButton();
+            GuiEditorTool.Items.Insert(GuiEditorTool.Items.IndexOf(ShowGrid) + 1, switchPreviewButton);
+            UpdateSwitchPreviewButton();
+        }
+
+        private void UpdateSwitchPreviewButton()
+        {
+            if (switchPreviewButton == null) return;
+            bool on = MainDesigner.SwitchPreviewOn;
+            switchPreviewButton.Available = MainDesigner.SupportsSwitchPreview && !Global.state.MapEditMode;
+            switchPreviewButton.Checked = on;
+            switchPreviewButton.Image = on ? switchOnImage : switchOffImage;
+            switchPreviewButton.Text = on ? "SW ON" : "SW OFF";
+            switchPreviewButton.ToolTipText = MainText.Get(on ? "SwitchPreviewOn" : "SwitchPreviewOff");
         }
 
         private void AddClearCommands()
@@ -1970,6 +2004,7 @@ namespace MasaoPlus
 
         private void RestartUp(string su)
         {
+            MainDesigner.SetSwitchPreview(false);
             Restartupping = true;
             textTabWasActive = false;
             MEditStage1_Click(this, new EventArgs());
@@ -2306,6 +2341,7 @@ namespace MasaoPlus
                     break;
             }
             Global.state.EdittingStage = newValue;
+            UpdateSwitchPreviewButton();
             if (newValue < 4) LayerObjectConfigList.ConfigSelector.SelectedIndex = newValue;
             UpdateLayerVisibility();
             MainDesigner.ForceBufferResize();
@@ -2344,6 +2380,7 @@ namespace MasaoPlus
 
         private void UpdateStageSelector()
         {
+            UpdateSwitchPreviewButton();
             MEditStage2.Enabled = (Global.cpd.project.Config.StageNum >= 2) || Global.cpd.project.Config.UseWorldmap;
             MEditStage3.Enabled = (Global.cpd.project.Config.StageNum >= 3) || Global.cpd.project.Config.UseWorldmap;
             MEditStage4.Enabled = (Global.cpd.project.Config.StageNum >= 4) || Global.cpd.project.Config.UseWorldmap;

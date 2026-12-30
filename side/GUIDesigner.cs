@@ -21,6 +21,25 @@ namespace MasaoPlus
         private const string DEFAULT_PATTERN_IMAGE = "pattern.gif";
         private const string DEFAULT_LAYER_IMAGE = "mapchip.gif";
 
+        private bool switchPreviewOn;
+        public event EventHandler SwitchPreviewChanged;
+        public bool SwitchPreviewOn => switchPreviewOn;
+        public bool SupportsSwitchPreview =>
+            string.Equals(Path.GetFileName(Global.cpd?.runtime?.Definitions?.Package), "CanvasMasao.js", StringComparison.OrdinalIgnoreCase);
+
+        public void SetSwitchPreview(bool value)
+        {
+            if (switchPreviewOn == value) return;
+            switchPreviewOn = value;
+            SwitchPreviewChanged?.Invoke(this, EventArgs.Empty);
+            if (Global.cpd?.project == null) return;
+            ClearChipResolveCache();
+            UpdateForegroundBuffer();
+            if (CurrentProjectData.UseLayer && !Global.state.EditingForeground && Global.state.TransparentUnactiveLayer)
+                HalfTransparentBitmap2(ForeLayerBmp);
+            Refresh();
+        }
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public EditTool CurrentTool
         {
@@ -468,9 +487,9 @@ namespace MasaoPlus
                 {
                     transState = g.Save();
                     if (cschip.view_size != default)
-                        TranslateTransform(g, p.X * chipsize.Width - cschip.center.X + cschip.view_size.Width / 2, p.Y * chipsize.Height - cschip.center.Y + cschip.view_size.Height / 2);
+                        TranslateTransform(g, p.X * chipsize.Width - cschip.center.X + cschip.view_size.Width / 2 + cschip.previewOffset.X, p.Y * chipsize.Height - cschip.center.Y + cschip.view_size.Height / 2 + cschip.previewOffset.Y);
                     else
-                        TranslateTransform(g, p.X * chipsize.Width - cschip.center.X + cschip.size.Width / 2, p.Y * chipsize.Height - cschip.center.Y + cschip.size.Height / 2);
+                        TranslateTransform(g, p.X * chipsize.Width - cschip.center.X + cschip.size.Width / 2 + cschip.previewOffset.X, p.Y * chipsize.Height - cschip.center.Y + cschip.size.Height / 2 + cschip.previewOffset.Y);
                     g.RotateTransform(cschip.rotate);
                     if (cschip.scale != default) g.ScaleTransform(cschip.scale, cschip.scale);
                     g.DrawImage(DrawChipOrig,
@@ -504,7 +523,7 @@ namespace MasaoPlus
                 ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
             bool athletic = foreground && ChipRenderer.IsAthleticChip(cschip.name);
-            bool cacheable = !athletic && cschip.repeat == 0 && cschip.repeat_x == 0 && cschip.repeat_y == 0;
+            bool cacheable = !cschip.previewHidden && !athletic && cschip.repeat == 0 && cschip.repeat_x == 0 && cschip.repeat_y == 0;
             bool flipped = cacheable && foreground && chara == Global.cpd.Mapchip[1].character &&
                 !(Global.state.MapEditMode && x > Global.cpd.runtime.Definitions.MapSize.x / 2 ||
                   Global.state.ChipRegister.TryGetValue("view_move_type", out string moveType) && int.Parse(moveType) == 2);
@@ -514,7 +533,7 @@ namespace MasaoPlus
                 LogicalToDeviceUnits(chipsize.Height / 2) * 2 == rectangle.Height &&
                 chipBitmapCache.Draw(g, foreground ? DrawChipOrig : DrawLayerOrig[layerIndex],
                     new Rectangle(cschip.pattern, chipsize), rectangle, foreground ? cschip.rotate : 0, flipped, waterLevel);
-            if (!cached && foreground)
+            if (!cached && foreground && !cschip.previewHidden)
             { // 標準パターン画像
                 transState = g.Save();
                 TranslateTransform(g, p.X * chipsize.Width, p.Y * chipsize.Height);
@@ -571,7 +590,7 @@ namespace MasaoPlus
                 }
                 g.Restore(transState);
             }
-            else if (!cached)
+            else if (!cached && !foreground)
             { // 背景レイヤー画像
                 g.DrawImage(DrawLayerOrig[layerIndex], rectangle, new Rectangle(cschip.pattern, chipsize), GraphicsUnit.Pixel);
             }
@@ -695,7 +714,10 @@ namespace MasaoPlus
             {
                 if (!resolved.TryGetValue(text, out ChipData chip))
                 {
-                    resolved[text] = chip = ResolveChipData(data);
+                    chip = ResolveChipData(data);
+                    if (foreground && !Global.state.MapEditMode && SupportsSwitchPreview)
+                        chip = ChipRenderer.GetSwitchPreview(chip, data, switchPreviewOn);
+                    resolved[text] = chip;
                 }
                 return chip;
             }
@@ -2536,6 +2558,13 @@ namespace MasaoPlus
             toolStripMenuItem2 = new ToolStripSeparator();
             DoTestrun = new ToolStripMenuItem();
             ProjectConfig = new ToolStripMenuItem();
+            var switchPreview = new ToolStripMenuItem(MainText.Get("SwitchPreview"));
+            switchPreview.Click += (_, _) => SetSwitchPreview(!switchPreviewOn);
+            CursorContextMenu.Opening += (_, _) =>
+            {
+                switchPreview.Visible = SupportsSwitchPreview && !Global.state.MapEditMode;
+                switchPreview.Checked = switchPreviewOn;
+            };
             CursorContextMenu.SuspendLayout();
             SuspendLayout();
             CursorContextMenu.Items.AddRange(
@@ -2548,7 +2577,8 @@ namespace MasaoPlus
                 MenuPaste,
                 toolStripMenuItem2,
                 DoTestrun,
-                ProjectConfig
+                ProjectConfig,
+                switchPreview
             ]);
             CursorContextMenu.Name = "CursorContextMenu";
             CursorContextMenu.Size = LogicalToDeviceUnits(new Size(275, 170));
@@ -2844,7 +2874,11 @@ namespace MasaoPlus
                 {
                     continue;
                 }
-                if (HasUnknownDrawBounds(ResolveChipData(chipsData)))
+                ChipData chip = ResolveChipData(chipsData);
+                bool movedPreview = Global.state.EditingForeground && !Global.state.MapEditMode &&
+                    SupportsSwitchPreview && switchPreviewOn &&
+                    ChipRenderer.GetSwitchPreview(chip, chipsData, true).previewOffset != default;
+                if (movedPreview || HasUnknownDrawBounds(chip))
                 {
                     AddDirtyStageRect(new Rectangle(0, 0, Global.state.GetCSSize.x, Global.state.GetCSSize.y));
                     return;

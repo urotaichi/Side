@@ -11,6 +11,75 @@ namespace MasaoPlus
     /// </summary>
     public static class ChipRenderer
     {
+        public static ChipData GetSwitchPreview(ChipData chip, ChipsData chips, bool switchOn)
+        {
+            int number;
+            if (chips.relation is "Dossunsun" or "Fire1" or "Fire2" or "VMovFloor" or "HMovFloor" or "DMovFloor" or "dokan1" or "dokan2" or "dokan3" or "dokan4" or "coin1" or "coin3")
+            {
+                if (!int.TryParse(chip.value, out number)) return chip;
+            }
+            else if (int.TryParse(chips.code, out number) && number >= 1000 && number < 2000)
+            {
+                number -= 1000;
+            }
+            else return chip;
+
+            switch (number)
+            {
+                case 191 or 192 or 211 or 212 or 217 or 218:
+                    chip.pattern = new Point(switchOn ? 64 : 32, 32);
+                    break;
+                case 193 or 194:
+                    chip.previewHidden = switchOn == (number == 193);
+                    if (number == 194) chip.pattern = new Point(128, 672);
+                    break;
+                case 195 or 196:
+                    chip.pattern = switchOn == (number == 195) ? new Point(96, 64) : new Point(160, 0);
+                    break;
+                case 197 or 199 or 201 or 203 or 235 or 256:
+                    chip.previewHidden = switchOn;
+                    if (number is 201 or 203) chip.pattern = new Point(0, 384);
+                    break;
+                case 198 or 200 or 202 or 204 or 236 or 257:
+                    chip.previewHidden = !switchOn;
+                    if (number is 202 or 204) chip.pattern = new Point(0, 384);
+                    break;
+            }
+            if (switchOn)
+            {
+                chip.previewOffset = number switch
+                {
+                    205 => new Point(0, -128),
+                    206 => new Point(0, 128),
+                    207 => new Point(128, 0),
+                    208 => new Point(-128, 0),
+                    209 => new Point(0, -192),
+                    210 => new Point(192, 0),
+                    _ => default
+                };
+            }
+            if (switchOn && number is >= 219 and <= 234)
+            {
+                chip.description = number switch
+                {
+                    219 or 225 or 227 or 229 => "左から",
+                    220 or 226 or 228 or 230 => "右から",
+                    221 or 222 or 233 or 234 => "上から",
+                    _ => "下から"
+                };
+            }
+            else if (switchOn && number is >= 237 and <= 244)
+            {
+                chip.description = number switch
+                {
+                    237 or 239 or 242 => "ＯＮで右",
+                    238 or 240 or 244 => "ＯＮで左",
+                    _ => "ＯＮで上から"
+                };
+            }
+            return chip;
+        }
+
         /// <summary>
         /// 拡張画像を描画します
         /// </summary>
