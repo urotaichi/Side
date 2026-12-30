@@ -111,7 +111,15 @@ namespace MasaoPlus
         {
             if (Global.config.testRun.UseIntegratedBrowser)
             {
-                Subsystem.MakeTestrun(0);
+                try
+                {
+                    Subsystem.MakeTestrun(0);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, Localization.Get("VirtualPad_ExportError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 Browser.CoreWebView2.Navigate(Subsystem.GetTempFileWhere());
             }
         }

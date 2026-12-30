@@ -4,6 +4,39 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="VirtualPad_Tab" xml:space="preserve"><value>Virtual Pad</value></data>
+  <data name="VirtualPad_Enabled" xml:space="preserve"><value>Use custom pad</value></data>
+  <data name="VirtualPad_Reset" xml:space="preserve"><value>Reset all</value></data>
+  <data name="VirtualPad_ResetConfirm" xml:space="preserve"><value>Reset all button positions, assigned keys, colors, and other settings to their defaults? Your current settings will be lost.</value></data>
+  <data name="VirtualPad_Button" xml:space="preserve"><value>Button</value></data>
+  <data name="VirtualPad_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="VirtualPad_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="VirtualPad_NewButton" xml:space="preserve"><value>Button</value></data>
+  <data name="VirtualPad_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="VirtualPad_Key" xml:space="preserve"><value>Assigned key</value></data>
+  <data name="VirtualPad_UnassignedKey" xml:space="preserve"><value>Undefined</value></data>
+  <data name="VirtualPad_UnknownKey" xml:space="preserve"><value>Unknown key (code {0})</value></data>
+  <data name="VirtualPad_NumpadKey" xml:space="preserve"><value>Numpad {0}</value></data>
+  <data name="VirtualPad_X" xml:space="preserve"><value>X</value></data>
+  <data name="VirtualPad_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="VirtualPad_Width" xml:space="preserve"><value>Width</value></data>
+  <data name="VirtualPad_Height" xml:space="preserve"><value>Height</value></data>
+  <data name="VirtualPad_Vertex" xml:space="preserve"><value>Vertex</value></data>
+  <data name="VirtualPad_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="VirtualPad_ChooseColor" xml:space="preserve"><value>Choose color</value></data>
+  <data name="VirtualPad_Alpha" xml:space="preserve"><value>Opacity (0–255)</value></data>
+  <data name="VirtualPad_PreviewActive" xml:space="preserve"><value>Preview selected button pressed</value></data>
+  <data name="VirtualPad_Rate" xml:space="preserve"><value>Height ratio</value></data>
+  <data name="VirtualPad_AvoidAd" xml:space="preserve"><value>Avoid ads</value></data>
+  <data name="VirtualPad_Background" xml:space="preserve"><value>Background</value></data>
+  <data name="VirtualPad_ButtonColor" xml:space="preserve"><value>Button</value></data>
+  <data name="VirtualPad_ActiveColor" xml:space="preserve"><value>Pressed</value></data>
+  <data name="VirtualPad_TextColor" xml:space="preserve"><value>Label</value></data>
+  <data name="VirtualPad_BorderColor" xml:space="preserve"><value>Border</value></data>
+  <data name="VirtualPad_ExportError" xml:space="preserve"><value>Could not export the virtual pad.</value></data>
+  <data name="VirtualPad_TemplateError" xml:space="preserve"><value>The runtime HTML template does not contain a supported Canvas Masao initialization.</value></data>
+  <data name="VirtualPad_Invalid" xml:space="preserve"><value>The virtual pad configuration is invalid.</value></data>
+  <data name="VirtualPad_JsonWarning" xml:space="preserve"><value>JSON cannot contain the virtual pad settings. Continue?</value></data>
   <data name="StartupTitle" xml:space="preserve"><value>Start Side</value></data>
   <data name="StartupExit" xml:space="preserve"><value>Exit (&amp;X)</value></data>
   <data name="StartupSettings" xml:space="preserve"><value>Side Settings (&amp;C)</value></data>

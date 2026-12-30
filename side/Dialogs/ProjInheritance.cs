@@ -53,6 +53,7 @@ namespace MasaoPlus.Dialogs
                 Runtime = PrevProject.Runtime,
                 Config = PrevProject.Config,
                 CustomPartsDefinition = PrevProject.CustomPartsDefinition,
+                VirtualPad = PrevProject.VirtualPad,
                 Use3rdMapData = PrevProject.Use3rdMapData
             };
             Project.SetAllStageData(project, Path.GetDirectoryName(PrevProjPath), PrevProject);
