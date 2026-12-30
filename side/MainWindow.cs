@@ -18,6 +18,10 @@ namespace MasaoPlus
     public partial class MainWindow : Form
     {
         public event MainDesignerScrollInvoke MainDesignerScroll;
+        private VirtualPadEditor virtualPadEditor;
+        private TabPage virtualPadPage;
+        private TabPage virtualPadPropertiesPage;
+        private bool textTabWasActive;
 
         public MainWindow()
         {
@@ -25,6 +29,20 @@ namespace MasaoPlus
             Global.state.UpdateCurrentChipInvoke += state_UpdateCurrentChipInvoke;
             Global.state.UpdateCurrentCustomPartsChipInvoke += state_UpdateCurrentCustomPartsChipInvoke;
             InitializeComponent();
+            virtualPadEditor = new VirtualPadEditor { Dock = DockStyle.Fill };
+            virtualPadPage = new TabPage(Localization.Get("VirtualPad_Tab"));
+            virtualPadPropertiesPage = new TabPage(Localization.Get("VirtualPad_Tab"));
+            virtualPadPage.Controls.Add(virtualPadEditor);
+            virtualPadPropertiesPage.Controls.Add(virtualPadEditor.PropertiesPanel);
+            EditTab.TabPages.Insert(2, virtualPadPage);
+            SideTab.TabPages.Add(virtualPadPropertiesPage);
+            virtualPadEditor.Changed += (_, _) =>
+            {
+                bool updateTitle = !Global.state.EditFlag ||
+                    !Text.StartsWith(Global.cpd.project.Name + "*", StringComparison.Ordinal);
+                Global.state.EditFlag = true;
+                if (updateTitle) UpdateTitle();
+            };
             MainDesigner.MouseMove += MainDesigner_MouseMove;
             MainDesigner.ChangeBufferInvoke += MainDesigner_ChangeBufferInvoke;
             MainEditor.PatternChipLayer.Click += EditPatternChip_Click;
@@ -71,7 +89,7 @@ namespace MasaoPlus
 
         public void Testrun()
         {
-            EditTab.SelectedIndex = 2;
+            EditTab.SelectedTab = IntegrateTestrun;
         }
 
         private void MainDesigner_ChangeBufferInvoke()
@@ -236,6 +254,14 @@ namespace MasaoPlus
                     BMView.Visible = false;
                     break;
                 case 2:
+                    Text += " [" + Localization.Get("VirtualPad_Tab") + "] - ";
+                    GMTool.Visible = false;
+                    GMEdit.Visible = false;
+                    GMStage.Visible = false;
+                    TMEdit.Visible = false;
+                    BMView.Visible = false;
+                    break;
+                case 3:
                     Text += MainText.Get("TestTitle");
                     BMView.Visible = true;
                     GMTool.Visible = false;
@@ -631,7 +657,7 @@ namespace MasaoPlus
                 e.Cancel = true;
             }
 
-            if (e.TabPageIndex == 2)
+            if (e.TabPage == IntegrateTestrun)
             {
                 IntegrateBrowser.TrySuspendAsync();
             }
@@ -639,21 +665,30 @@ namespace MasaoPlus
 
         private void EditTab_Selecting(object sender, TabControlCancelEventArgs e)
         {
-            if (e.TabPageIndex == 2)
+            if (e.TabPage == IntegrateTestrun)
             {
-                if (Global.state.QuickTestrunSource != null)
+                try
                 {
-                    Subsystem.MakeTestrun(Global.state.EdittingStage, Global.state.EdittingStage, Global.state.QuickTestrunSource);
-                    Global.state.QuickTestrunSource = null;
+                    if (Global.state.QuickTestrunSource != null)
+                    {
+                        Subsystem.MakeTestrun(Global.state.EdittingStage, Global.state.EdittingStage, Global.state.QuickTestrunSource);
+                        Global.state.QuickTestrunSource = null;
+                    }
+                    else if (Global.state.TestrunAll)
+                    {
+                        Subsystem.MakeTestrun(-1);
+                        Global.state.TestrunAll = false;
+                    }
+                    else
+                    {
+                        Subsystem.MakeTestrun(Global.state.EdittingStage);
+                    }
                 }
-                else if (Global.state.TestrunAll)
+                catch (InvalidOperationException ex)
                 {
-                    Subsystem.MakeTestrun(-1);
-                    Global.state.TestrunAll = false;
-                }
-                else
-                {
-                    Subsystem.MakeTestrun(Global.state.EdittingStage);
+                    MessageBox.Show(ex.Message, Localization.Get("VirtualPad_ExportError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    e.Cancel = true;
+                    return;
                 }
                 if (!IntegrateBrowser.Navigate(Subsystem.GetTempFileWhere()))
                 {
@@ -718,7 +753,7 @@ namespace MasaoPlus
             }
             else
             {
-                if (MainEditor.CanConvertTextSource())
+                if (textTabWasActive && MainEditor.CanConvertTextSource())
                 {
                     LayerObject clonedText = [.. MainEditor.StageTextEditor.Lines];
                     clonedText.Configure(Global.state.Use3rdMapDataCurrently, Global.state.GetCByte);
@@ -802,6 +837,12 @@ namespace MasaoPlus
                     item.Enabled = useMultiLayers;
                 }
                 UpdateStatus(MainText.Get("Done"));
+            }
+            textTabWasActive = EditTab.SelectedTab == TextEditor;
+            if (EditTab.SelectedTab == virtualPadPage)
+            {
+                virtualPadEditor.Bind();
+                SideTab.SelectedTab = virtualPadPropertiesPage;
             }
             UpdateTitle();
         }
@@ -1853,7 +1894,7 @@ namespace MasaoPlus
 
         private void ProjTestRun(object sender, EventArgs e)
         {
-            EditTab.SelectedIndex = 2;
+            EditTab.SelectedTab = IntegrateTestrun;
         }
 
         private void MainWindow_Activated(object sender, EventArgs e)
@@ -1894,6 +1935,7 @@ namespace MasaoPlus
         private void RestartUp(string su)
         {
             Restartupping = true;
+            textTabWasActive = false;
             MEditStage1_Click(this, new EventArgs());
             EditPatternChip_Click(this, new EventArgs());
             Global.state.EditingForeground = true;
@@ -2009,6 +2051,16 @@ namespace MasaoPlus
             saveFileDialog.Filter = MainText.Format("OutputFilter", Global.cpd.runtime.DefaultConfigurations.FileExt);
             if (saveFileDialog.ShowDialog() != DialogResult.Cancel)
             {
+                string value;
+                try
+                {
+                    value = Subsystem.MakeHTMLCode(0);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, Localization.Get("VirtualPad_ExportError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 if (Path.GetDirectoryName(saveFileDialog.FileName) != Global.cpd.where)
                 {
                     using OutputControl outputControl = new(Path.GetDirectoryName(saveFileDialog.FileName));
@@ -2019,7 +2071,6 @@ namespace MasaoPlus
                 }
                 using (StreamWriter streamWriter = new(saveFileDialog.FileName, false, Global.config.localSystem.FileEncoding))
                 {
-                    string value = Subsystem.MakeHTMLCode(0);
                     streamWriter.Write(value);
                     streamWriter.Close();
                 }
@@ -2029,6 +2080,9 @@ namespace MasaoPlus
 
         private void MWriteJSON_Click(object sender, EventArgs e)
         {
+            if (Global.cpd.project.VirtualPad?.Enabled == true &&
+                MessageBox.Show(Localization.Get("VirtualPad_JsonWarning"), Localization.Get("VirtualPad_Tab"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
             using SaveFileDialog saveFileDialog = new();
             saveFileDialog.DefaultExt = ".json";
             saveFileDialog.AddExtension = true;
@@ -2339,6 +2393,19 @@ namespace MasaoPlus
 
         private void SideTab_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (SideTab.SelectedTab == virtualPadPropertiesPage && virtualPadEditor != null)
+            {
+                virtualPadEditor.BindIfProjectChanged();
+                int extraWidth = virtualPadEditor.PreferredPropertiesWidth - SideTab.ClientSize.Width;
+                int maximum = MainSplit.ClientSize.Width - MainSplit.SplitterWidth - MainSplit.Panel2MinSize;
+                if (extraWidth > 0 && maximum >= MainSplit.Panel1MinSize)
+                {
+                    if (SideTab.Parent == MainSplit.Panel1)
+                        MainSplit.SplitterDistance = Math.Min(MainSplit.SplitterDistance + extraWidth, maximum);
+                    else if (SideTab.Parent == MainSplit.Panel2)
+                        MainSplit.SplitterDistance = Math.Max(MainSplit.SplitterDistance - extraWidth, MainSplit.Panel1MinSize);
+                }
+            }
             if (SideTab.SelectedIndex == 1)
             {
                 //MasaoConfigList.Prepare();
@@ -2421,7 +2488,7 @@ namespace MasaoPlus
                         }
                         e.Handled = true;
                     }
-                    else if (EditTab.SelectedIndex == 2 && Global.cpd.project.Use3rdMapData)
+                    else if (EditTab.SelectedTab == IntegrateTestrun && Global.cpd.project.Use3rdMapData)
                     {
                         if (SideTab.SelectedIndex != 0)
                         {
@@ -2689,7 +2756,7 @@ namespace MasaoPlus
         private void AllTestrun(object sender, EventArgs e)
         {
             Global.state.TestrunAll = true;
-            EditTab.SelectedIndex = 2;
+            EditTab.SelectedTab = IntegrateTestrun;
         }
 
         private void MReloadImage_Click(object sender, EventArgs e)

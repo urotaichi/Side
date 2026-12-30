@@ -16,16 +16,16 @@ namespace MasaoPlus
     {
         public static void MakeTestrun(int startup)
         {
-            using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             string value = MakeHTMLCode(startup);
+            using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             streamWriter.Write(value);
             streamWriter.Close();
         }
 
         public static void MakeTestrun(int startup, int replace, LayerObject sts)
         {
-            using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             string value = MakeHTMLCode(startup, replace, sts);
+            using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             streamWriter.Write(value);
             streamWriter.Close();
         }
@@ -1075,6 +1075,13 @@ namespace MasaoPlus
             //3連続以上の改行を2連続改行に
             result = reg_return().Replace(result, "\r\n\r\n");
 
+            if (!isJSON && Global.cpd.project.VirtualPad?.Enabled == true)
+            {
+                var match = Regex.Match(result, @"(?m)^[ \t]*new[ \t]+(?:JSMasao|CanvasMasao\.Game)[ \t]*\(");
+                if (!match.Success)
+                    throw new InvalidOperationException(Localization.Get("VirtualPad_TemplateError"));
+                result = result.Insert(match.Index, Global.cpd.project.VirtualPad.ToJavaScript() + Environment.NewLine);
+            }
             return result;
         }
 

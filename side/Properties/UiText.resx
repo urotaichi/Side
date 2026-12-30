@@ -4,6 +4,39 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="VirtualPad_Tab" xml:space="preserve"><value>仮想パッド</value></data>
+  <data name="VirtualPad_Enabled" xml:space="preserve"><value>カスタムパッドを使用</value></data>
+  <data name="VirtualPad_Reset" xml:space="preserve"><value>すべて初期化</value></data>
+  <data name="VirtualPad_ResetConfirm" xml:space="preserve"><value>ボタンの配置、対応キー、色などをすべて初期状態に戻します。現在の設定は失われます。続行しますか？</value></data>
+  <data name="VirtualPad_Button" xml:space="preserve"><value>ボタン</value></data>
+  <data name="VirtualPad_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="VirtualPad_Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="VirtualPad_NewButton" xml:space="preserve"><value>ボタン</value></data>
+  <data name="VirtualPad_Label" xml:space="preserve"><value>ラベル</value></data>
+  <data name="VirtualPad_Key" xml:space="preserve"><value>対応するキー</value></data>
+  <data name="VirtualPad_UnassignedKey" xml:space="preserve"><value>未定義</value></data>
+  <data name="VirtualPad_UnknownKey" xml:space="preserve"><value>対応キー不明（コード {0}）</value></data>
+  <data name="VirtualPad_NumpadKey" xml:space="preserve"><value>テンキー {0}</value></data>
+  <data name="VirtualPad_X" xml:space="preserve"><value>X座標</value></data>
+  <data name="VirtualPad_Y" xml:space="preserve"><value>Y座標</value></data>
+  <data name="VirtualPad_Width" xml:space="preserve"><value>幅</value></data>
+  <data name="VirtualPad_Height" xml:space="preserve"><value>高さ</value></data>
+  <data name="VirtualPad_Vertex" xml:space="preserve"><value>頂点</value></data>
+  <data name="VirtualPad_Color" xml:space="preserve"><value>色の種類</value></data>
+  <data name="VirtualPad_ChooseColor" xml:space="preserve"><value>色を選択</value></data>
+  <data name="VirtualPad_Alpha" xml:space="preserve"><value>不透明度 (0～255)</value></data>
+  <data name="VirtualPad_PreviewActive" xml:space="preserve"><value>選択ボタンの押下をプレビュー</value></data>
+  <data name="VirtualPad_Rate" xml:space="preserve"><value>高さの比率</value></data>
+  <data name="VirtualPad_AvoidAd" xml:space="preserve"><value>広告を避ける</value></data>
+  <data name="VirtualPad_Background" xml:space="preserve"><value>背景</value></data>
+  <data name="VirtualPad_ButtonColor" xml:space="preserve"><value>ボタン</value></data>
+  <data name="VirtualPad_ActiveColor" xml:space="preserve"><value>押下中</value></data>
+  <data name="VirtualPad_TextColor" xml:space="preserve"><value>ラベル</value></data>
+  <data name="VirtualPad_BorderColor" xml:space="preserve"><value>境界線</value></data>
+  <data name="VirtualPad_ExportError" xml:space="preserve"><value>仮想パッドを出力できません。</value></data>
+  <data name="VirtualPad_TemplateError" xml:space="preserve"><value>ランタイムのHTMLテンプレートに対応する正男の初期化処理がありません。</value></data>
+  <data name="VirtualPad_Invalid" xml:space="preserve"><value>仮想パッドの設定が不正です。</value></data>
+  <data name="VirtualPad_JsonWarning" xml:space="preserve"><value>JSONには仮想パッドの設定を含められません。続行しますか？</value></data>
   <data name="StartupTitle" xml:space="preserve"><value>Sideの開始</value></data>
   <data name="StartupExit" xml:space="preserve"><value>終了(&amp;X)</value></data>
   <data name="StartupSettings" xml:space="preserve"><value>Sideの設定(&amp;C)</value></data>

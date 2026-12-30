@@ -325,6 +325,8 @@ namespace MasaoPlus
 
         public bool Use3rdMapData = false;
 
+        public VirtualPad VirtualPad;
+
         public ChipsData[] CustomPartsDefinition;
 
         public LayerObject StageData = [];

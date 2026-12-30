@@ -283,6 +283,7 @@ namespace MasaoPlus.Dialogs
                 project.Config.LayerImage = Global.cpd.project.Config.LayerImage;
             }
             project.Name = Global.cpd.project.Name;
+            project.VirtualPad = Global.cpd.project.VirtualPad;
             project.Config.TitleImage = Global.cpd.project.Config.TitleImage;
             StateLabel.Text = DialogText.Get("CopyingRuntimeFiles");
             StateLabel.Refresh();
