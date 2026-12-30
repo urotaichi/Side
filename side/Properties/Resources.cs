@@ -83,6 +83,8 @@ namespace MasaoPlus.Properties
 
 		internal static Bitmap lightbulb => (Bitmap)ResourceManager.GetObject("lightbulb", resourceCulture);
 
+		internal static Bitmap world_go => (Bitmap)ResourceManager.GetObject("world_go", resourceCulture);
+
 		internal static Bitmap lightbulb_off => (Bitmap)ResourceManager.GetObject("lightbulb_off", resourceCulture);
 
 		internal static Bitmap cog
