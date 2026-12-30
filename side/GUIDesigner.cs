@@ -129,6 +129,72 @@ namespace MasaoPlus
             ChangeBufferInvoke?.Invoke();
         }
 
+        public void ClearStage(bool allLayers)
+        {
+            if (MousePressed) return;
+            if (!ClearStageData(history, allLayers)) return;
+
+            Global.state.EditFlag = true;
+            Global.MainWnd.CopyPasteInit();
+            Global.MainWnd.UpdateTitle();
+            ChangeBufferInvoke?.Invoke();
+            RedrawAllLayers();
+        }
+
+        private static bool ClearStageData(StageHistory history, bool allLayers)
+        {
+            bool use3rd = Global.state.Use3rdMapDataCurrently;
+            int foregroundWidth = Global.state.MapEditMode
+                ? Global.cpd.runtime.Definitions.MapSize.bytesize
+                : Global.cpd.runtime.Definitions.StageSize.bytesize;
+            int backgroundWidth = Global.cpd.runtime.Definitions.LayerSize.bytesize;
+            List<(LayerObject Layer, string Empty, int Width)> targets = [];
+
+            if (allLayers || Global.state.EditingForeground)
+            {
+                ChipsData empty = Global.state.MapEditMode ? Global.cpd.Worldchip[0] : Global.cpd.Mapchip[0];
+                targets.Add((Global.cpd.EditingMap, use3rd ? empty.code : empty.character.Substring(0, foregroundWidth), foregroundWidth));
+            }
+            if (CurrentProjectData.UseLayer && (allLayers || !Global.state.EditingForeground))
+            {
+                ChipsData empty = Global.cpd.Layerchip[0];
+                string value = use3rd ? empty.code : empty.character.Substring(0, backgroundWidth);
+                if (allLayers)
+                {
+                    foreach (LayerObject layer in Global.cpd.EditingLayers)
+                        targets.Add((layer, value, backgroundWidth));
+                }
+                else
+                    targets.Add((Global.cpd.EditingLayer, value, backgroundWidth));
+            }
+
+            List<LayerObject> otherTargets = [];
+            List<LayerObject> otherBefore = [];
+            foreach ((LayerObject layer, string empty, int width) in targets)
+            {
+                layer.Configure(use3rd, width);
+                LayerObject before = (LayerObject)layer.Clone();
+                if (layer.Fill(empty, use3rd, width) && !ReferenceEquals(layer, EditingSource))
+                {
+                    otherTargets.Add(layer);
+                    otherBefore.Add(before);
+                }
+            }
+
+            return history.AddWithLayers(EditingSource, use3rd, Global.state.GetCByte,
+                otherTargets.ToArray(), otherBefore.ToArray());
+        }
+
+        private void RedrawAllLayers()
+        {
+            BeginDirtyRegion();
+            UpdateForegroundBuffer();
+            UpdateBackgroundBuffer();
+            InitTransparent();
+            bufpos = -1;
+            Refresh();
+        }
+
         private void ApplyBuffer(LayerObject clonedBuffer)
         {
             Global.state.EditFlag = true;
@@ -184,8 +250,14 @@ namespace MasaoPlus
                 }
             }
             ChangeBufferInvoke?.Invoke();
-            RedrawEditedCells(before);
-            Refresh();
+            if (history.RestoredOtherLayers)
+                RedrawAllLayers();
+            else
+            {
+                RedrawEditedCells(before);
+                Refresh();
+            }
+            Global.MainWnd.UpdateTitle();
             Global.MainWnd.UpdateStatus(CoreText.Get("Core052"));
         }
 
