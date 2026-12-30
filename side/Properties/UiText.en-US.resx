@@ -4,6 +4,85 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MasaoSpace_Tab" xml:space="preserve"><value>Post to masao.space</value></data>
+  <data name="MasaoSpace_Connecting" xml:space="preserve"><value>Connecting to masao.space…</value></data>
+  <data name="MasaoSpace_ConnectionTimeout" xml:space="preserve"><value>Connecting to masao.space timed out.</value></data>
+  <data name="MasaoSpace_Import" xml:space="preserve"><value>New project from masao.space</value></data>
+  <data name="MasaoSpace_ImportError" xml:space="preserve"><value>Could not retrieve the game.</value></data>
+  <data name="MasaoSpace_ImportPrivate" xml:space="preserve"><value>This game is private. Sign in with its owner's account.</value></data>
+  <data name="MasaoSpace_ImportNotOwned" xml:space="preserve"><value>You can import only games posted by the signed-in account.</value></data>
+  <data name="MasaoSpace_ImportUnsupportedVersion" xml:space="preserve"><value>This game's runtime is not supported.</value></data>
+  <data name="MasaoSpace_ImportResourcesError" xml:space="preserve"><value>The game contains unsupported or invalid resource information.</value></data>
+  <data name="MasaoSpace_ImportFileTooLarge" xml:space="preserve"><value>A resource file is too large.</value></data>
+  <data name="MasaoSpace_ImportNeedsLayers" xml:space="preserve"><value>This game requires a runtime that supports layers.</value></data>
+  <data name="MasaoSpace_ImportUnsupportedPart" xml:space="preserve"><value>The selected runtime does not support custom-part base "{0}".</value></data>
+  <data name="MasaoSpace_ImportUnsupportedPartProperty" xml:space="preserve"><value>Custom-part property "{0}" is not supported.</value></data>
+  <data name="MasaoSpace_ImportUnsupportedResource" xml:space="preserve"><value>The selected runtime does not support resource "{0}".</value></data>
+  <data name="MasaoSpace_ImportDirectoryExists" xml:space="preserve"><value>A folder with this name already exists. Choose a different project name.</value></data>
+  <data name="MasaoSpace_ImportMissingResource" xml:space="preserve"><value>Downloaded resource "{0}" is missing.</value></data>
+  <data name="MasaoSpace_ImportScriptWarning" xml:space="preserve"><value>This game contains a script. Only import games you trust.&#xD;&#xA;Continue?</value></data>
+  <data name="MasaoSpace_Login" xml:space="preserve"><value>Sign in</value></data>
+  <data name="MasaoSpace_ChangeAccount" xml:space="preserve"><value>Sign in with another account</value></data>
+  <data name="MasaoSpace_User" xml:space="preserve"><value>User ID</value></data>
+  <data name="MasaoSpace_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="MasaoSpace_Remember" xml:space="preserve"><value>Save for this Windows user and sign in automatically&#xD;&#xA;(unchecked: sign out after use;&#xD;&#xA;remove previously saved credentials)</value></data>
+  <data name="MasaoSpace_LoginRequired" xml:space="preserve"><value>Enter your user ID and password.</value></data>
+  <data name="MasaoSpace_LoginError" xml:space="preserve"><value>Sign-in failed.</value></data>
+  <data name="MasaoSpace_InvalidCredentials" xml:space="preserve"><value>The user ID or password is incorrect.</value></data>
+  <data name="MasaoSpace_AutoLoginError" xml:space="preserve"><value>Automatic sign-in failed. Check your credentials.</value></data>
+  <data name="MasaoSpace_CredentialError" xml:space="preserve"><value>Could not save or remove Windows credentials. Previous saved credentials may still exist.</value></data>
+  <data name="MasaoSpace_CredentialInvalid" xml:space="preserve"><value>The saved credentials are invalid.</value></data>
+  <data name="MasaoSpace_SettingsPasswordHint" xml:space="preserve"><value>Enter to add or change credentials</value></data>
+  <data name="MasaoSpace_SettingsRemove" xml:space="preserve"><value>Remove saved credentials and sign out</value></data>
+  <data name="MasaoSpace_SettingsHint" xml:space="preserve"><value>Choose OK to verify the credentials and save them in Windows Credential Manager if successful. Leave the password empty to keep saved credentials without rechecking them.</value></data>
+  <data name="MasaoSpace_SettingsCredentialsRequired" xml:space="preserve"><value>Enter both the user ID and password to add or change credentials.</value></data>
+  <data name="MasaoSpace_SettingsReadError" xml:space="preserve"><value>Could not read the saved credentials.</value></data>
+  <data name="MasaoSpace_SettingsVerifying" xml:space="preserve"><value>Checking sign-in with masao.space…</value></data>
+  <data name="MasaoSpace_SettingsSigningOut" xml:space="preserve"><value>Signing out of masao.space…</value></data>
+  <data name="MasaoSpace_SettingsLogoutError" xml:space="preserve"><value>Could not sign out or remove saved credentials. Please try again.</value></data>
+  <data name="MasaoSpace_TemporaryLogoutError" xml:space="preserve"><value>Automatic sign-out</value></data>
+  <data name="MasaoSpace_TemporaryLogoutLocal" xml:space="preserve"><value>Could not confirm sign-out on the site, so masao.space cookies were removed from Side.</value></data>
+  <data name="MasaoSpace_TemporaryLogoutFailed" xml:space="preserve"><value>Automatic sign-out and cookie removal failed. You may still be signed in.</value></data>
+  <data name="MasaoSpace_SettingsVerificationError" xml:space="preserve"><value>Could not verify sign-in. The entered credentials were not saved.</value></data>
+  <data name="MasaoSpace_SettingsVerificationSuccess" xml:space="preserve"><value>Sign-in was verified and the credentials were saved.</value></data>
+  <data name="MasaoSpace_SettingsTokenError" xml:space="preserve"><value>Could not obtain the information needed to verify sign-in with masao.space.</value></data>
+  <data name="MasaoSpace_DialogTitle" xml:space="preserve"><value>Post details</value></data>
+  <data name="MasaoSpace_Title" xml:space="preserve"><value>Title</value></data>
+  <data name="MasaoSpace_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="MasaoSpace_Tags" xml:space="preserve"><value>Tags (comma-separated)</value></data>
+  <data name="MasaoSpace_Hidden" xml:space="preserve"><value>Make private</value></data>
+  <data name="MasaoSpace_FilesHint" xml:space="preserve"><value>Check files to upload. Unselected items use the site's defaults. Unsupported assets are not uploaded.</value></data>
+  <data name="MasaoSpace_Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="MasaoSpace_Resource" xml:space="preserve"><value>Usage</value></data>
+  <data name="MasaoSpace_File" xml:space="preserve"><value>Project file</value></data>
+  <data name="MasaoSpace_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="MasaoSpace_Confirm" xml:space="preserve"><value>Review</value></data>
+  <data name="MasaoSpace_InvalidMetadata" xml:space="preserve"><value>Title must be 1–30 characters; description up to 500; up to 10 tags of 50 characters each.</value></data>
+  <data name="MasaoSpace_InvalidFile" xml:space="preserve"><value>File not found or unsupported image/audio format: {0}</value></data>
+  <data name="MasaoSpace_NavigateToSite" xml:space="preserve"><value>Open https://masao.space/ in the browser below and sign in before retrying.</value></data>
+  <data name="MasaoSpace_NotLoggedIn" xml:space="preserve"><value>Could not verify sign-in. Please sign in using the browser below.</value></data>
+  <data name="MasaoSpace_Private" xml:space="preserve"><value>private</value></data>
+  <data name="MasaoSpace_Public" xml:space="preserve"><value>public</value></data>
+  <data name="MasaoSpace_PostWarning" xml:space="preserve"><value>Post "{0}" as {1}? {2} selected images/audio will also be uploaded.&#xD;&#xA;&#xD;&#xA;The custom pad, HTML scripts and options, and unselected or unsupported assets will not be included. Check the game on the site after posting.</value></data>
+  <data name="MasaoSpace_CompatibilityTitle" xml:space="preserve"><value>Features unavailable on masao.space</value></data>
+  <data name="MasaoSpace_CompatibilityIntro" xml:space="preserve"><value>The following settings and layers will not be reproduced on masao.space.</value></data>
+  <data name="MasaoSpace_CompatibilityContinue" xml:space="preserve"><value>If you continue, some unsupported parameters will be removed from the posted data. Your Side project will not be changed. Cancel to review it before posting.</value></data>
+  <data name="MasaoSpace_CompatibilityProceed" xml:space="preserve"><value>Continue anyway</value></data>
+  <data name="MasaoSpace_CompatibilitySetting" xml:space="preserve"><value>Setting "{0} / {1}": {2} = {3}</value></data>
+  <data name="MasaoSpace_CompatibilityLayers" xml:space="preserve"><value>Stage {0}: {1} background layers are present. The site uses only the last one.</value></data>
+  <data name="MasaoSpace_CompatibilityMainLayer" xml:space="preserve"><value>Main layer</value></data>
+  <data name="MasaoSpace_CompatibilityBackgroundLayer" xml:space="preserve"><value>Background layer {0}</value></data>
+  <data name="MasaoSpace_CompatibilityLayerOrder" xml:space="preserve"><value>Stage {0} / {1}: placing this layer in front of the main layer is not supported.</value></data>
+  <data name="MasaoSpace_CompatibilityLayerSource" xml:space="preserve"><value>Stage {0} / {1}: the separate image "{2}" will not be used.</value></data>
+  <data name="MasaoSpace_PostSuccessOpen" xml:space="preserve"><value>Posted. Game ID: {0}&#xD;&#xA;Open the game in your browser?</value></data>
+  <data name="MasaoSpace_ProjectRequired" xml:space="preserve"><value>Open a project to post.</value></data>
+  <data name="MasaoSpace_PostError" xml:space="preserve"><value>Posting failed.</value></data>
+  <data name="MasaoSpace_PartialUpload" xml:space="preserve"><value>{0} uploads were confirmed. After a network error, other files may also have been uploaded. Check your files on the site before retrying.</value></data>
+  <data name="MasaoSpace_PostUncertain" xml:space="preserve"><value>An error occurred after sending the post request. Check your games on the site before retrying.</value></data>
+  <data name="MasaoSpace_UnexpectedResponse" xml:space="preserve"><value>The site returned an unexpected response.</value></data>
+  <data name="MasaoSpace_JsonError" xml:space="preserve"><value>Could not prepare game data.</value></data>
+  <data name="MasaoSpace_BrowserError" xml:space="preserve"><value>Could not open the posting page.</value></data>
+  <data name="MasaoSpace_UnknownRuntime" xml:space="preserve"><value>This runtime cannot be converted to the masao.space format. Use a supported Canvas Masao runtime.</value></data>
   <data name="VirtualPad_Tab" xml:space="preserve"><value>Virtual Pad</value></data>
   <data name="VirtualPad_Enabled" xml:space="preserve"><value>Use custom pad</value></data>
   <data name="VirtualPad_Reset" xml:space="preserve"><value>Reset all</value></data>
@@ -50,6 +129,18 @@
   <data name="StartupOpenProjectDescription" xml:space="preserve"><value>Open an existing project,&#xD;&#xA;or create one from a Masao HTML, JS, or JSON file.</value></data>
   <data name="StartupInheritProject" xml:space="preserve"><value>Create a project from an existing project</value></data>
   <data name="StartupInheritProjectDescription" xml:space="preserve"><value>Create a new project using the settings from an existing project.</value></data>
+  <data name="StartupMasaoSpace" xml:space="preserve"><value>New project from your masao.space games</value></data>
+  <data name="StartupMasaoSpaceDescription" xml:space="preserve"><value>Sign in and select one of your posted games.</value></data>
+  <data name="MasaoSpace_ListTitle" xml:space="preserve"><value>Your masao.space games</value></data>
+  <data name="MasaoSpace_ListVisibility" xml:space="preserve"><value>Visibility</value></data>
+  <data name="MasaoSpace_ListSelect" xml:space="preserve"><value>Select</value></data>
+  <data name="MasaoSpace_ListReload" xml:space="preserve"><value>Reload</value></data>
+  <data name="MasaoSpace_ListNext" xml:space="preserve"><value>Next</value></data>
+  <data name="MasaoSpace_ListPrevious" xml:space="preserve"><value>Previous</value></data>
+  <data name="MasaoSpace_ListLoading" xml:space="preserve"><value>Loading games...</value></data>
+  <data name="MasaoSpace_ListEmpty" xml:space="preserve"><value>There are no games on this page.</value></data>
+  <data name="MasaoSpace_ListPage" xml:space="preserve"><value>Your games (page {0})</value></data>
+  <data name="MasaoSpace_ListLoadFailed" xml:space="preserve"><value>Could not load games. Try reloading.</value></data>
   <data name="LanguageLabel" xml:space="preserve"><value>Language:</value></data>
   <data name="LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
   <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>

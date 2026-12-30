@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -11,13 +12,158 @@ namespace MasaoPlus
 {
     public partial class SideConfig : Form
     {
-        public SideConfig()
+        private readonly string masaoSpaceCredentialTarget;
+        private readonly Func<string, string, Task> verifyMasaoSpaceCredentials;
+        private readonly Func<Task> logoutMasaoSpace;
+        private TabPage masaoSpaceSettingsPage;
+        private TextBox masaoSpaceUser;
+        private TextBox masaoSpacePassword;
+        private CheckBox masaoSpaceRemove;
+        private Label masaoSpaceStatus;
+        private string savedMasaoSpaceUser;
+        private bool masaoSpaceCredentialsAvailable;
+        private bool savingSettings;
+
+        internal bool MasaoSpaceCredentialsVerified { get; private set; }
+
+        public SideConfig() : this(MasaoSpaceCredentials.Target)
         {
+        }
+
+        internal SideConfig(string credentialTarget) : this(credentialTarget, MasaoSpaceApi.VerifyCredentialsAsync)
+        {
+        }
+
+        internal SideConfig(string credentialTarget, Func<string, string, Task> verifyCredentials)
+            : this(credentialTarget, verifyCredentials, null)
+        {
+        }
+
+        internal SideConfig(string credentialTarget, Func<string, string, Task> verifyCredentials, Func<Task> logout)
+        {
+            masaoSpaceCredentialTarget = credentialTarget;
+            verifyMasaoSpaceCredentials = verifyCredentials ?? throw new ArgumentNullException(nameof(verifyCredentials));
+            logoutMasaoSpace = logout ?? LogoutMasaoSpaceAsync;
             InitializeComponent();
+            InitializeMasaoSpaceSettings();
+        }
+
+        private void InitializeMasaoSpaceSettings()
+        {
+            masaoSpaceSettingsPage = new TabPage("masao.space")
+            {
+                Name = "masaoSpaceSettingsPage",
+                AutoScroll = true,
+                Padding = new Padding(LogicalToDeviceUnits(6)),
+                UseVisualStyleBackColor = Global.state.DarkMode == SystemColorMode.Classic
+            };
+            tabControl1.TabPages.Insert(tabControl1.TabPages.IndexOf(Regist) + 1, masaoSpaceSettingsPage);
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                ColumnCount = 2,
+                RowCount = 5
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            for (int i = 0; i < 5; i++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            masaoSpaceUser = new TextBox { Name = "masaoSpaceUser", Dock = DockStyle.Fill };
+            masaoSpacePassword = new TextBox
+            {
+                Name = "masaoSpacePassword",
+                Dock = DockStyle.Fill,
+                UseSystemPasswordChar = true,
+                PlaceholderText = Localization.Get("MasaoSpace_SettingsPasswordHint")
+            };
+            masaoSpaceRemove = new CheckBox
+            {
+                Name = "masaoSpaceRemove",
+                AutoSize = true,
+                Text = Localization.Get("MasaoSpace_SettingsRemove")
+            };
+            masaoSpaceRemove.CheckedChanged += (_, _) =>
+            {
+                masaoSpaceUser.Enabled = !masaoSpaceRemove.Checked;
+                masaoSpacePassword.Enabled = !masaoSpaceRemove.Checked;
+            };
+            layout.Controls.Add(new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = Localization.Get("MasaoSpace_User") }, 0, 0);
+            layout.Controls.Add(masaoSpaceUser, 1, 0);
+            layout.Controls.Add(new Label { AutoSize = true, Anchor = AnchorStyles.Left, Text = Localization.Get("MasaoSpace_Password") }, 0, 1);
+            layout.Controls.Add(masaoSpacePassword, 1, 1);
+            layout.Controls.Add(masaoSpaceRemove, 0, 2);
+            layout.SetColumnSpan(masaoSpaceRemove, 2);
+            masaoSpaceStatus = new Label { AutoSize = true };
+            layout.Controls.Add(masaoSpaceStatus, 0, 3);
+            layout.SetColumnSpan(masaoSpaceStatus, 2);
+            var hint = new Label
+            {
+                AutoSize = true,
+                MaximumSize = new Size(LogicalToDeviceUnits(510), 0),
+                Text = Localization.Get("MasaoSpace_SettingsHint")
+            };
+            layout.Controls.Add(hint, 0, 4);
+            layout.SetColumnSpan(hint, 2);
+            masaoSpaceSettingsPage.Controls.Add(layout);
+        }
+
+        private void LoadMasaoSpaceCredentials()
+        {
+            var saved = MasaoSpaceCredentials.Read(masaoSpaceCredentialTarget);
+            savedMasaoSpaceUser = saved?.User;
+            masaoSpaceUser.Text = savedMasaoSpaceUser ?? "";
+            masaoSpacePassword.Clear();
+            masaoSpaceRemove.Checked = false;
+            masaoSpaceRemove.Enabled = true;
+            masaoSpaceCredentialsAvailable = true;
+        }
+
+        private async Task LogoutMasaoSpaceAsync()
+        {
+            using var control = new MasaoSpacePostControl { Visible = false };
+            Controls.Add(control);
+            try { await control.LogoutAsync(); }
+            finally { Controls.Remove(control); }
+        }
+
+        private async Task<bool> SaveMasaoSpaceCredentialsAsync()
+        {
+            if (!masaoSpaceCredentialsAvailable) return false;
+            if (masaoSpaceRemove.Checked)
+            {
+                await logoutMasaoSpace();
+                MasaoSpaceCredentials.Delete(masaoSpaceCredentialTarget);
+                return false;
+            }
+            string user = masaoSpaceUser.Text.Trim();
+            string password = masaoSpacePassword.Text;
+            if (password.Length == 0 && user == (savedMasaoSpaceUser ?? "")) return false;
+            if (user.Length == 0 || password.Length == 0)
+                throw new InvalidOperationException(Localization.Get("MasaoSpace_SettingsCredentialsRequired"));
+            MasaoSpaceCredentials.Validate(user, password);
+            await verifyMasaoSpaceCredentials(user, password);
+            MasaoSpaceCredentials.Save(user, password, masaoSpaceCredentialTarget);
+            return true;
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (savingSettings && e.CloseReason == CloseReason.UserClosing) e.Cancel = true;
+            base.OnFormClosing(e);
         }
 
         private void SideConfig_Load(object sender, EventArgs e)
         {
+            try
+            {
+                LoadMasaoSpaceCredentials();
+            }
+            catch (Exception ex) when (ex is Win32Exception || ex is InvalidOperationException)
+            {
+                masaoSpaceSettingsPage.Enabled = false;
+                MessageBox.Show(this, ex.Message, Localization.Get("MasaoSpace_SettingsReadError"),
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             OutputFileEncode.Text = Global.config.localSystem.FileEncoding.WebName;
             UseZoomInterp.Checked = Global.config.draw.StageInterpolation;
             UseClassicCLInterp.Checked = Global.config.draw.ClassicChipListInterpolation;
@@ -85,8 +231,46 @@ namespace MasaoPlus
             FormShown = true;
         }
 
-        private void Accept_Click(object sender, EventArgs e)
+        private async void Accept_Click(object sender, EventArgs e)
         {
+            if (savingSettings) return;
+            if (masaoSpaceCredentialsAvailable && !masaoSpaceRemove.Checked && masaoSpacePassword.Text.Length > 0)
+                tabControl1.SelectedTab = masaoSpaceSettingsPage;
+            savingSettings = true;
+            Accept.Enabled = false;
+            Cancel.Enabled = false;
+            tabControl1.Enabled = false;
+            UseWaitCursor = true;
+            masaoSpaceStatus.Text = Localization.Get(masaoSpaceRemove.Checked ? "MasaoSpace_SettingsSigningOut" : "MasaoSpace_SettingsVerifying");
+            try
+            {
+                MasaoSpaceCredentialsVerified = await SaveMasaoSpaceCredentialsAsync();
+            }
+            catch (Exception ex) when (MasaoSpacePostControl.IsSessionError(ex))
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    string title = masaoSpaceRemove.Checked ? Localization.Get("MasaoSpace_SettingsLogoutError")
+                        : ex is Win32Exception ? Localization.Get("MasaoSpace_CredentialError")
+                        : Localization.Get("MasaoSpace_SettingsVerificationError");
+                    MessageBox.Show(this, ex.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    tabControl1.SelectedTab = masaoSpaceSettingsPage;
+                }
+                return;
+            }
+            finally
+            {
+                savingSettings = false;
+                if (!IsDisposed && !Disposing)
+                {
+                    Accept.Enabled = true;
+                    Cancel.Enabled = true;
+                    tabControl1.Enabled = true;
+                    UseWaitCursor = false;
+                    masaoSpaceStatus.Text = "";
+                }
+            }
+            if (IsDisposed || Disposing) return;
             Global.config.localSystem.FileEncoding = Encoding.GetEncoding(OutputFileEncode.Items[OutputFileEncode.SelectedIndex].ToString());
             Global.config.draw.StageInterpolation = UseZoomInterp.Checked;
             Global.config.draw.ClassicChipListInterpolation = UseClassicCLInterp.Checked;
@@ -118,6 +302,7 @@ namespace MasaoPlus
             Global.config.localSystem.UiLanguage = LanguageComboBox.SelectedIndex == 1 ? "en-US" : "ja-JP";
             Global.config.draw.StartUpWithClassicCL = StartWithCL.Checked;
             Global.config.draw.HScrollDefault = WheelHorz.Checked;
+            DialogResult = DialogResult.OK;
             Close();
         }
 
