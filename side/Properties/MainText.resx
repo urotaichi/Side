@@ -7,6 +7,9 @@
   <data name="ApplyingParameters" xml:space="preserve"><value>パラメータを反映しています...</value></data>
   <data name="Done" xml:space="preserve"><value>完了</value></data>
   <data name="ClearMenu" xml:space="preserve"><value>すべて消す</value></data>
+  <data name="SwitchPreview" xml:space="preserve"><value>仕掛けのスイッチをONで表示</value></data>
+  <data name="SwitchPreviewOn" xml:space="preserve"><value>仕掛けのスイッチ表示: ON（クリックでOFF）</value></data>
+  <data name="SwitchPreviewOff" xml:space="preserve"><value>仕掛けのスイッチ表示: OFF（クリックでON）</value></data>
   <data name="ClearCurrentLayer" xml:space="preserve"><value>現在のレイヤーをすべて消す</value></data>
   <data name="ClearAllLayers" xml:space="preserve"><value>すべてのレイヤーを消す</value></data>
   <data name="ClearCurrentConfirm" xml:space="preserve"><value>現在のレイヤーのチップをすべて消しますか？</value></data>

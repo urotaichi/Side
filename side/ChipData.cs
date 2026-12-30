@@ -31,6 +31,12 @@ namespace MasaoPlus
 
         public bool xdbackgrnd;
 
+        [XmlIgnore]
+        public bool previewHidden;
+
+        [XmlIgnore]
+        public Point previewOffset;
+
         public string name;
 
         public string description;

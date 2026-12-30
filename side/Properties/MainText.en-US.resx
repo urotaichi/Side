@@ -7,6 +7,9 @@
   <data name="ApplyingParameters" xml:space="preserve"><value>Applying parameters...</value></data>
   <data name="Done" xml:space="preserve"><value>Done</value></data>
   <data name="ClearMenu" xml:space="preserve"><value>Clear</value></data>
+  <data name="SwitchPreview" xml:space="preserve"><value>Preview switches ON</value></data>
+  <data name="SwitchPreviewOn" xml:space="preserve"><value>Switch preview: ON (click to turn OFF)</value></data>
+  <data name="SwitchPreviewOff" xml:space="preserve"><value>Switch preview: OFF (click to turn ON)</value></data>
   <data name="ClearCurrentLayer" xml:space="preserve"><value>Clear current layer</value></data>
   <data name="ClearAllLayers" xml:space="preserve"><value>Clear all layers</value></data>
   <data name="ClearCurrentConfirm" xml:space="preserve"><value>Clear every tile in the current layer?</value></data>
