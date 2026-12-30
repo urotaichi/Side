@@ -390,36 +390,6 @@ jobs:
         asset_name: Side.zip
         asset_content_type: application/zip
 
-    - name: Upload SuInstall release asset
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: side/temp/SuInstall.exe
-        asset_name: SuInstall.exe
-        asset_content_type: application/octet-stream
-
-    - name: Upload signed update manifest
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: side/temp/side.xml
-        asset_name: side.xml
-        asset_content_type: application/xml
-
-    - name: Upload update manifest signature
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: side/temp/side.xml.sig
-        asset_name: side.xml.sig
-        asset_content_type: application/octet-stream
-
     - name: Upload to FTP
       uses: SamKirkland/FTP-Deploy-Action@v4.4.0
       with:
