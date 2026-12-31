@@ -1390,7 +1390,10 @@ namespace MasaoPlus
             if (!ShowPlaytestTrace || Global.state.MapEditMode) return;
             float scaleX = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * (float)Global.config.draw.ZoomIndex / 32f;
             float scaleY = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * (float)Global.config.draw.ZoomIndex / 32f;
-            using Pen line = new(Color.FromArgb(220, Color.DeepSkyBlue), Math.Max(2, LogicalToDeviceUnits(2)));
+            float lineWidth = Math.Max(2, LogicalToDeviceUnits(2));
+            using Pen outerLine = new(Color.White, lineWidth + LogicalToDeviceUnits(2));
+            using Pen line = new(Color.DeepSkyBlue, lineWidth);
+            using GraphicsPath path = new();
             using Brush death = new SolidBrush(Color.Red);
             using Brush stuck = new SolidBrush(Color.Orange);
             PointF? previous = null;
@@ -1398,18 +1401,35 @@ namespace MasaoPlus
             {
                 if (entry.Stage != Global.state.EdittingStage + 1) continue;
                 PointF point = new(entry.Point.X * scaleX - Global.state.MapPoint.X, entry.Point.Y * scaleY - Global.state.MapPoint.Y);
-                if (entry.Kind == "start") previous = point;
-                else if (entry.Kind == "point")
+                if (entry.Kind == "start")
                 {
-                    if (previous.HasValue) graphics.DrawLine(line, previous.Value, point);
+                    path.StartFigure();
                     previous = point;
                 }
-                else
+                else if (entry.Kind == "point")
                 {
-                    float radius = LogicalToDeviceUnits(5);
-                    graphics.FillEllipse(entry.Kind == "death" ? death : stuck, point.X - radius, point.Y - radius, radius * 2, radius * 2);
-                    if (entry.Kind == "death") previous = null;
+                    if (previous.HasValue) path.AddLine(previous.Value, point);
+                    previous = point;
                 }
+                else if (entry.Kind == "death")
+                {
+                    previous = null;
+                    path.StartFigure();
+                }
+            }
+            if (path.PointCount > 0)
+            {
+                graphics.DrawPath(outerLine, path);
+                graphics.DrawPath(line, path);
+            }
+            foreach (var entry in PlaytestTrace.Entries)
+            {
+                if (entry.Stage != Global.state.EdittingStage + 1 || entry.Kind is not ("death" or "stuck")) continue;
+                PointF point = new(entry.Point.X * scaleX - Global.state.MapPoint.X, entry.Point.Y * scaleY - Global.state.MapPoint.Y);
+                float radius = LogicalToDeviceUnits(5);
+                float border = LogicalToDeviceUnits(1);
+                graphics.FillEllipse(Brushes.White, point.X - radius - border, point.Y - radius - border, 2 * (radius + border), 2 * (radius + border));
+                graphics.FillEllipse(entry.Kind == "death" ? death : stuck, point.X - radius, point.Y - radius, radius * 2, radius * 2);
             }
         }
 

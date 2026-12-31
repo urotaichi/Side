@@ -244,7 +244,7 @@ try {
             try { $traceAdd.Invoke($null, @($document.RootElement)) }
             finally { $document.Dispose() }
         }
-        $traceImage = [Drawing.Bitmap]::new(200, 200)
+        $traceImage = [Drawing.Bitmap]::new(1024, 1024)
         $traceGraphics = [Drawing.Graphics]::FromImage($traceImage)
         try {
             $drawTrace = $mainDesigner.GetType().GetMethod('DrawPlaytestTrace', $flags)
@@ -258,6 +258,43 @@ try {
                 if (($first.ToArgb() -eq [Drawing.Color]::White.ToArgb()) -ne ($stageIndex -eq 1) -or
                     ($second.ToArgb() -eq [Drawing.Color]::White.ToArgb()) -ne ($stageIndex -eq 0)) {
                     throw "Trace rendering did not isolate stage $($stageIndex + 1)."
+                }
+            }
+            $traceClear.Invoke($null, @())
+            foreach ($json in @(
+                '{"type":"side-playtest-trace","kind":"start","stage":1,"x":10,"y":30}',
+                '{"type":"side-playtest-trace","kind":"point","stage":1,"x":60,"y":30}',
+                '{"type":"side-playtest-trace","kind":"death","stage":1,"x":90,"y":70}',
+                '{"type":"side-playtest-trace","kind":"stuck","stage":1,"x":130,"y":70}'
+            )) {
+                $document = [System.Text.Json.JsonDocument]::Parse($json)
+                try { $traceAdd.Invoke($null, @($document.RootElement)) }
+                finally { $document.Dispose() }
+            }
+            Set-Value $state 'EdittingStage' 0
+            foreach ($background in @([Drawing.Color]::White, [Drawing.Color]::Black, [Drawing.Color]::DeepSkyBlue, [Drawing.Color]::Red, [Drawing.Color]::Orange)) {
+                $traceGraphics.Clear($background)
+                $drawTrace.Invoke($mainDesigner, @($traceGraphics))
+                foreach ($area in @(
+                    @{ X = 35; Y = 30; Radius = 9; Color = [Drawing.Color]::DeepSkyBlue },
+                    @{ X = 90; Y = 70; Radius = 9; Color = [Drawing.Color]::Red },
+                    @{ X = 130; Y = 70; Radius = 9; Color = [Drawing.Color]::Orange }
+                )) {
+                    $colors = [Collections.Generic.HashSet[int]]::new()
+                    $cx = [int]($area.X * $scale)
+                    $cy = [int]($area.Y * $scale)
+                    $r = [int][Math]::Ceiling($area.Radius * $scale)
+                    for ($y = $cy - $r; $y -le $cy + $r; $y++) {
+                        for ($x = $cx - $r; $x -le $cx + $r; $x++) {
+                            [void]$colors.Add($traceImage.GetPixel($x, $y).ToArgb())
+                        }
+                    }
+                    if (-not $colors.Contains([Drawing.Color]::White.ToArgb()) -or
+                        -not $colors.Contains($area.Color.ToArgb()) -or
+                        ($background.ToArgb() -ne [Drawing.Color]::Black.ToArgb() -and
+                         $colors.Contains([Drawing.Color]::Black.ToArgb()))) {
+                        throw "Trace element at $($area.X),$($area.Y) has an incorrect color or border on $background."
+                    }
                 }
             }
         }
