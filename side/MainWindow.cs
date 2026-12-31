@@ -2498,6 +2498,7 @@ namespace MasaoPlus
                     Localization.Get("MasaoSpace_Login"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             if (accepted)
             {
+                MainDesigner.ApplyPreviewSetting();
                 // 設定変更後は差分更新せず全体を再生成する
                 MainDesigner.InvalidateDrawnSources();
             }
