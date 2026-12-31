@@ -355,6 +355,8 @@ try {
     $hoverMove = $designer.GetType().GetMethod('GUIDesigner_MouseMove', $flags)
     $hoverTick = $designer.GetType().GetMethod('HoverPreviewTimer_Tick', $flags)
     $hoverStop = $designer.GetType().GetMethod('StopHoverPreview', $flags)
+    $updateHover = $designer.GetType().GetMethod('UpdateHoverPreview', $flags)
+    $mouseLeave = $designer.GetType().GetMethod('OnMouseLeave', $flags)
     function Start-Hover([int]$x, [int]$y) {
         $move = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::None, 0, $x, $y, 0)
         [void]$hoverMove.Invoke($designer, @($designer, $move))
@@ -363,7 +365,21 @@ try {
             (Get-Value $designer 'objectPreviewKind').ToString() -eq 'None') {
             throw 'Hover preview did not start immediately.'
         }
+        if ($designer.Cursor -ne [Windows.Forms.Cursors]::Hand) {
+            throw 'Preview target did not show the hand cursor.'
+        }
     }
+    $designer.Cursor = [Windows.Forms.Cursors]::Cross
+    Start-Hover 80 48
+    [void]$hoverMove.Invoke($designer, @($designer, [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::None, 0, 5, 5, 0)))
+    if ($designer.Cursor -ne [Windows.Forms.Cursors]::Cross) { throw 'Cursor was not restored after leaving a preview target.' }
+    Start-Hover 80 48
+    [void]$updateHover.Invoke($designer, @([Drawing.Point]::new(80, 48), [Windows.Forms.MouseButtons]::Left))
+    if ($designer.Cursor -ne [Windows.Forms.Cursors]::Cross) { throw 'Cursor was not restored while dragging.' }
+    Start-Hover 80 48
+    [void]$mouseLeave.Invoke($designer, @([EventArgs]::Empty))
+    if ($designer.Cursor -ne [Windows.Forms.Cursors]::Cross) { throw 'Cursor was not restored after leaving the designer.' }
+    $designer.ResetCursor()
     $rightClick = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::Right, 1, 80, 48, 0)
     $menu = Get-Value $designer 'CursorContextMenu'
     foreach ($package in 'CanvasMasao.js', 'CanvasMasao_v28.js') {
@@ -399,13 +415,15 @@ try {
     $drawSettings.ObjectPreview = $false
     [void]$applyPreviewSetting.Invoke($designer, @())
     if ((Get-Value $designer 'objectPreviewKind').ToString() -ne 'None' -or
-        $buffer.GetPixel(48, 16).ToArgb() -ne [Drawing.Color]::Red.ToArgb()) {
+        $buffer.GetPixel(48, 16).ToArgb() -ne [Drawing.Color]::Red.ToArgb() -or
+        $designer.Cursor -eq [Windows.Forms.Cursors]::Hand) {
         throw 'Disabling preview did not stop and restore the active animation.'
     }
     $inside = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::None, 0, 80, 48, 0)
     [void]$hoverMove.Invoke($designer, @($designer, $inside))
     [void]$startAt.Invoke($designer, @([Drawing.Point]::new(1, 0)))
-    if ((Get-Value $designer 'hoverProject') -or (Get-Value $designer 'objectPreviewKind').ToString() -ne 'None') {
+    if ((Get-Value $designer 'hoverProject') -or (Get-Value $designer 'objectPreviewKind').ToString() -ne 'None' -or
+        $designer.Cursor -eq [Windows.Forms.Cursors]::Hand) {
         throw 'Disabled object preview still starts.'
     }
     $drawSettings.ObjectPreview = $true

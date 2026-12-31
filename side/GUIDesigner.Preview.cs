@@ -16,6 +16,7 @@ namespace MasaoPlus
         private double objectPreviewElapsedMilliseconds;
         private bool objectPreviewBatch;
         private readonly System.Windows.Forms.Timer hoverPreviewTimer;
+        private Cursor hoverPreviousCursor;
         private Point hoverClientPoint;
         private Point hoverAnchor;
         private string hoverCell;
@@ -282,6 +283,8 @@ namespace MasaoPlus
             hoverMessageKind = messageKind;
             hoverAnimationKind = animationKind;
             hoverFireBarVariant = fireBarVariant;
+            hoverPreviousCursor = Cursor;
+            Cursor = Cursors.Hand;
             hoverActivated = Environment.TickCount64;
             if (ObjectMessagePreview.CanPreview(hoverProject.Config.Configurations, hoverMessageKind))
                 messageOverlay = new ObjectMessageOverlay(hoverProject.Config.Configurations,
@@ -324,6 +327,11 @@ namespace MasaoPlus
         {
             hoverPreviewTimer?.Stop();
             if (hoverPreviewTimer != null) hoverPreviewTimer.Interval = 100;
+            if (hoverPreviousCursor != null)
+            {
+                Cursor = hoverPreviousCursor;
+                hoverPreviousCursor = null;
+            }
             if (objectPreviewKind != ObjectAnimationPreview.Kind.None)
                 StopObjectPreview();
             bool redrawMessage = messageOverlay != null;
