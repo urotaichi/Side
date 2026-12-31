@@ -571,7 +571,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -1485,7 +1485,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -2399,7 +2399,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -3313,7 +3313,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -4227,7 +4227,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -5141,7 +5141,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -6197,7 +6197,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -7111,7 +7111,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -8080,7 +8080,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -8993,7 +8993,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -9906,7 +9906,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -10819,7 +10819,7 @@
         <description>周囲１０ブロック以内に影響</description><translations><text lang="en-US"><name>Switch: Toggle with Up Key</name><description>Affects an area within 10 blocks</description></text></translations></chip>
       <chip value="193"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>128</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
-      <chip value="194"><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip value="194"><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
       <chip value="195"><pattern><X>160</X><Y>0</Y></pattern><xdraw><X>192</X><Y>352</Y></xdraw><repeat_x>4</repeat_x><name>スイッチ式トゲ</name><view_size><Width>128</Width><Height>32</Height></view_size>
         <description>ＯＮでブロック４</description><translations><text lang="en-US"><name>Switch-controlled Spikes</name><description>Block 4 when ON</description></text></translations></chip>
@@ -12479,7 +12479,7 @@
         <description>ＯＮで開く</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Opens when ON</description></text></translations></chip>
     </chips>
     <chips code="1194" color="yellow">
-      <chip><pattern><X>96</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
+      <chip><pattern><X>128</X><Y>672</Y></pattern><xdraw><X>160</X><Y>352</Y></xdraw><name>スイッチ式の扉</name>
         <description>ＯＮで閉まる</description><translations><text lang="en-US"><name>Switch-controlled Door</name><description>Closes when ON</description></text></translations></chip>
     </chips>
     <chips code="1195" color="yellow">
