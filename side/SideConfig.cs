@@ -183,6 +183,7 @@ namespace MasaoPlus
             EnableAutoUpdate.Checked = false;
 #endif
             RCContextMenu.Checked = Global.config.draw.RightClickMenu;
+            ObjectPreview.Checked = Global.config.draw.ObjectPreview;
             ExDraw.Checked = Global.config.draw.ExtendDraw;
             EnableAlpha.Checked = Global.config.draw.AlphaBlending;
             ClassicSelectionMode.SelectedIndex = (int)Global.config.draw.SelDrawMode;
@@ -288,6 +289,7 @@ namespace MasaoPlus
             Global.config.localSystem.CheckAutoUpdate = EnableAutoUpdate.Checked;
 #endif
             Global.config.draw.RightClickMenu = RCContextMenu.Checked;
+            Global.config.draw.ObjectPreview = ObjectPreview.Checked;
             Global.config.draw.ExtendDraw = ExDraw.Checked;
             Global.config.draw.AlphaBlending = EnableAlpha.Checked;
             Global.config.draw.SelDrawMode = (Config.Draw.SelectionDrawMode)ClassicSelectionMode.SelectedIndex;

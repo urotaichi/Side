@@ -459,6 +459,9 @@
   <data name="DesignerText_side_SideConfig_RCContextMenu_Text" xml:space="preserve">
     <value>Show a Menu on Right-Click (&amp;M)</value>
   </data>
+  <data name="DesignerText_side_SideConfig_ObjectPreview_Text" xml:space="preserve">
+    <value>Preview objects and messages</value>
+  </data>
   <data name="DesignerText_side_SideConfig_CursorPageScroll_Text" xml:space="preserve">
     <value>Scroll the Cursor by Page (&amp;P)</value>
   </data>

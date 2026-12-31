@@ -172,6 +172,10 @@
   <ItemGroup>
     <EmbeddedResource Include="Dialogs\VersionInfo.resx" />
     <EmbeddedResource Include="PlaytestTrace.js" />
+    <EmbeddedResource Include="OriginalBossSimulation.js" />
+    <EmbeddedResource Include="..\runtime\01普通の正男\MasaoKani2.js">
+      <LogicalName>MasaoPlus.PreviewMasaoKani2.js</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="MainWindow.resx" />
     <EmbeddedResource Include="Properties\UiText.resx" />
     <EmbeddedResource Include="Properties\UiText.en-US.resx" />
@@ -194,6 +198,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="famfamfam-silk" Version="1.0.0" />
+    <PackageReference Include="Jint" Version="4.19.0" />
     <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2">
       <Version>1.0.4443.33</Version>
