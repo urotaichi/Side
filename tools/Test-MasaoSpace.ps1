@@ -529,12 +529,20 @@ try {
             $importJson.params.time_max -cne '321' -or $importJson.params.filename_pattern -cne 'fixture.png' -or
             $importJson.metadata.title -cne 'fixture' -or $importJson.script -cne 'testScript();' -or
             $null -eq $importJson.'advanced-map' -or
+            $importType.GetProperty('Title', [Reflection.BindingFlags]'Instance,NonPublic').GetValue($imported) -cne 'fixture' -or
             !$importType.GetProperty('HasScript', [Reflection.BindingFlags]'Instance,NonPublic').GetValue($imported) -or
             !(Test-Path -LiteralPath (Join-Path $assetDirectory 'fixture.png'))) {
             throw 'Fetched game data and assets must be prepared for project conversion.'
         }
     }
     finally { $imported.Dispose() }
+    $getProjectName = $assembly.GetType('MasaoPlus.MasaoSpaceImportWorkflow').GetMethod(
+        'GetProjectName', [Reflection.BindingFlags]'Static,NonPublic')
+    if ($getProjectName.Invoke($null, @('ステージ名', 42)) -cne 'ステージ名' -or
+        $getProjectName.Invoke($null, @('ステージ:名. ', 42)) -cne 'ステージ_名' -or
+        $getProjectName.Invoke($null, @(' . ', 42)) -cne 'masao-42') {
+        throw 'Imported project names must use the game title and fall back safely when it cannot be used as a file name.'
+    }
     if (Test-Path -LiteralPath $assetDirectory) { throw 'Downloaded temporary assets must be cleaned up.' }
     $gameResponse['game']['resources'][0]['id'] = [System.Text.Json.Nodes.JsonValue]::Create('../fixture.png')
     try {

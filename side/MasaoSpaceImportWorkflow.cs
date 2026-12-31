@@ -24,7 +24,7 @@ namespace MasaoPlus
                     MessageBoxDefaultButton.Button2) != DialogResult.OK) return null;
                 string source = $"https://masao.space/play/{id}";
                 using var conversion = new HTMLInheritance(source, imported.Json, imported.Version,
-                    imported.AssetDirectory, $"masao-{id}");
+                    imported.AssetDirectory, GetProjectName(imported.Title, id));
                 return conversion.ShowDialog(owner) == DialogResult.OK ? conversion.ProjectFile : null;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
@@ -33,6 +33,18 @@ namespace MasaoPlus
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
+        }
+
+        internal static string GetProjectName(string title, int id)
+        {
+            string value = title ?? "";
+            char[] invalid = Path.GetInvalidFileNameChars();
+            var safe = new char[value.Length];
+            for (int i = 0; i < value.Length; i++)
+                safe[i] = Array.IndexOf(invalid, value[i]) >= 0 ? '_' : value[i];
+
+            string name = new string(safe).Trim().TrimEnd(' ', '.');
+            return string.IsNullOrWhiteSpace(name) ? $"masao-{id}" : name;
         }
     }
 }

@@ -630,7 +630,7 @@ namespace MasaoPlus
                     },
                     (control, cschip, g, chipsize, gd, base_y) => {
                         g.SmoothingMode = SmoothingMode.AntiAlias;
-                        TranslateTransform(control, g, 16, 48);
+                        TranslateTransform(control, g, 16, cschip.name.Contains("スイッチ式") ? 16 : 48);
                         int a = default, b = default, c = default, d = default;
                         if (cschip.name == "動くＴ字型"){
                             a = 6;
@@ -2597,8 +2597,10 @@ namespace MasaoPlus
                         const double d = 0.017453292519943295;
                         vo_pa = new PointF[4];
 
-                        if (cschip.name == "ファイヤーバー" || cschip.name == "スイッチ式ファイヤーバー") width = 140;
-                        else width = 172;
+                        bool longBar = cschip.name == "スイッチ式ファイヤーバー"
+                            ? cschip.view_size.Width == 160 || cschip.view_size.Height == 160
+                            : cschip.name != "ファイヤーバー";
+                        width = longBar ? 172 : 140;
                         vo_pa[0].X = (float)(Math.Floor(Math.Cos(v * d) * 25) + Math.Cos(rad) * 16);
                         vo_pa[0].Y = (float)(Math.Floor(Math.Sin(v * d) * 25) + Math.Sin(rad) * 16);
                         vo_pa[1].X = (float)(Math.Floor(Math.Cos(v * d) * 25) - Math.Cos(rad) * 16);
@@ -2612,8 +2614,7 @@ namespace MasaoPlus
                         }
 
 						// 内側の色を描画
-                        if (cschip.name == "ファイヤーバー" || cschip.name == "スイッチ式ファイヤーバー") width = 134;
-                        else width = 166;
+                        width = longBar ? 166 : 134;
                         vo_pa[0].X = (float)(Math.Cos(v * d) * 31 + Math.Cos(rad) * 10);
                         vo_pa[0].Y = (float)(Math.Sin(v * d) * 31 + Math.Sin(rad) * 10);
                         vo_pa[1].X = (float)(Math.Cos(v * d) * 31 - Math.Cos(rad) * 10);

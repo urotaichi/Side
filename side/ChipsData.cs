@@ -39,11 +39,20 @@ namespace MasaoPlus
 
         private readonly ChipData GetModeItemChip(ChipData chip)
         {
-            if (!modeItem || !Global.state.ChipRegister.TryGetValue("tokugi", out string mode) ||
+            if (!Global.state.ChipRegister.TryGetValue("tokugi", out string mode) ||
                 (mode != "14" && mode != "15"))
             {
                 return chip;
             }
+
+            if (character is "W" or "X" && chip.value == "1" &&
+                chip.xdraw == new Point(224, 0) && chip.xdbackgrnd)
+            {
+                chip.xdraw = default;
+                chip.xdbackgrnd = false;
+            }
+
+            if (!modeItem) return chip;
 
             if (relation == "coin1" || relation == "coin3")
             {

@@ -134,6 +134,30 @@ namespace MasaoPlus.Dialogs
                 header.Contains("MasaoKani2.js", StringComparison.OrdinalIgnoreCase);
         }
 
+        internal static string ReadImportedText(string name, int rows, Dictionary<string, string> dictionary)
+        {
+            int number = 1;
+            Regex textNameRegex = HtmlParserHelper.reg_text_name();
+            Match textNameMatch = textNameRegex.Match(name);
+            if (textNameMatch.Success)
+            {
+                number = int.Parse(textNameMatch.Groups[1].Value);
+                name = textNameRegex.Replace(name, string.Empty);
+            }
+
+            List<string> lines = [];
+            while (dictionary.TryGetValue($"{name}-{number}", out string line))
+            {
+                lines.Add(line);
+                number++;
+            }
+            if (lines.Count == 0) return null;
+
+            while (rows > lines.Count) lines.Add("0");
+            if (rows < lines.Count) lines.RemoveRange(rows, lines.Count - rows);
+            return string.Join(Environment.NewLine, lines).Replace(@"\""", @"""").Replace(@"\\", @"\");
+        }
+
         private void RootDirBrowse_Click(object sender, EventArgs e)
         {
             using FolderBrowserDialog folderBrowserDialog = new();
@@ -997,41 +1021,9 @@ namespace MasaoPlus.Dialogs
                                     _ => ""
                                 };
 
-                                List<string> list2 = [];
-
-                                int num2 = 1;
-
-                                Regex text_name_regex = HtmlParserHelper.reg_text_name();
-                                Match text_name_match = text_name_regex.Match(name);
-                                if (text_name_match.Success)
-                                {
-                                    num2 = int.Parse(text_name_match.Groups[0].Value);
-                                    name = text_name_regex.Replace(name, string.Empty);
-                                }
-
-                                while (dictionary.ContainsKey($"{name}-{num2}"))
-                                {
-                                    list2.Add(dictionary[$"{name}-{num2}"]);
-                                    num2++;
-                                }
-                                if (list2.Count > 0)
-                                {
-                                    if (project.Config.Configurations[num].Rows > list2.Count)
-                                    {
-                                        while (project.Config.Configurations[num].Rows > list2.Count)
-                                        {
-                                            list2.Add("0");
-                                        }
-                                    }
-                                    else if (project.Config.Configurations[num].Rows < list2.Count)
-                                    {
-                                        list2.RemoveRange(project.Config.Configurations[num].Rows, list2.Count - project.Config.Configurations[num].Rows);
-                                    }
-                                    project.Config.Configurations[num].Value = string.Join(Environment.NewLine, list2);
-                                    // 文字列に\"が含まれていた場合エスケープを戻す
-                                    project.Config.Configurations[num].Value = project.Config.Configurations[num].Value.Replace(@"\""", @"""");
-                                    project.Config.Configurations[num].Value = project.Config.Configurations[num].Value.Replace(@"\\", @"\");
-                                }
+                                string importedText = ReadImportedText(name, project.Config.Configurations[num].Rows, dictionary);
+                                if (importedText != null)
+                                    project.Config.Configurations[num].Value = importedText;
                                 break;
                             }
                         case ConfigParam.Types.f:
