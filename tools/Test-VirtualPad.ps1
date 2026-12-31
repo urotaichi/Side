@@ -74,6 +74,36 @@ if ($outputPad.chars[0] -cne $project.VirtualPad.Buttons[0].Label -or
     throw 'Generated JavaScript did not preserve the pad settings.'
 }
 if ($match.Value.Contains('</script>')) { throw 'A label escaped its script element.' }
+$parseArgs = [object[]]@($html, $null)
+$parseMethod = $padType.GetMethod('TryParseJavaScript', [Reflection.BindingFlags]'Static,Public')
+if (!$parseMethod.Invoke($null, $parseArgs)) { throw 'Generated HTML did not yield a virtual pad.' }
+$parsedPad = $parseArgs[1]
+if ($parsedPad.Buttons[0].Label -cne $project.VirtualPad.Buttons[0].Label -or
+    $parsedPad.Buttons[0].KeyCode -ne 65 -or $parsedPad.Buttons[0].Points[0].X -ne 399 -or
+    $parsedPad.Background.A -ne 47 -or $parsedPad.Rate -ne 0.63 -or !$parsedPad.AvoidAD -or
+    $parsedPad.BorderColor.R -ne $project.VirtualPad.BorderColor.R) {
+    throw 'Virtual pad JavaScript parsing did not preserve the configuration.'
+}
+$standaloneJsArgs = [object[]]@($project.VirtualPad.ToJavaScript(), $null)
+if (!$parseMethod.Invoke($null, $standaloneJsArgs) -or
+    $standaloneJsArgs[1].Buttons[0].Label -cne $project.VirtualPad.Buttons[0].Label) {
+    throw 'Standalone JavaScript did not yield a virtual pad.'
+}
+$missingPadArgs = [object[]]@('new JSMasao({});', $null)
+if ($parseMethod.Invoke($null, $missingPadArgs)) { throw 'A source without a virtual pad must not produce one.' }
+try {
+    $invalidPadArgs = [object[]]@('CanvasMasao.Game.pad = { broken };', $null)
+    $parseMethod.Invoke($null, $invalidPadArgs) | Out-Null
+    $invalidPadRejected = $false
+}
+catch {
+    $parseException = $_.Exception
+    while ($null -ne $parseException.InnerException) { $parseException = $parseException.InnerException }
+    if ($parseException -isnot [IO.InvalidDataException] -and
+        $parseException -isnot [System.Text.Json.JsonException]) { throw }
+    $invalidPadRejected = $true
+}
+if (!$invalidPadRejected) { throw 'Malformed virtual pad data must be rejected.' }
 $project.VirtualPad.Enabled = $false
 if ($subsystem::MakeHTMLCode(0) -cne $baseline) { throw 'Disabled pad must leave HTML unchanged.' }
 $project.VirtualPad.Enabled = $true
