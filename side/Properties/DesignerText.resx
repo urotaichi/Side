@@ -459,6 +459,9 @@
   <data name="DesignerText_side_SideConfig_RCContextMenu_Text" xml:space="preserve">
     <value>右クリック時にメニューを表示する(&amp;M)</value>
   </data>
+  <data name="DesignerText_side_SideConfig_ObjectPreview_Text" xml:space="preserve">
+    <value>オブジェクトとメッセージをプレビューする</value>
+  </data>
   <data name="DesignerText_side_SideConfig_CursorPageScroll_Text" xml:space="preserve">
     <value>カーソルスクロールをページ単位にする(&amp;P)</value>
   </data>

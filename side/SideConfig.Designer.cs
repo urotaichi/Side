@@ -45,6 +45,7 @@
 			this.EnableAlpha = new global::System.Windows.Forms.CheckBox();
 			this.ExDraw = new global::System.Windows.Forms.CheckBox();
 			this.RCContextMenu = new global::System.Windows.Forms.CheckBox();
+			this.ObjectPreview = new global::System.Windows.Forms.CheckBox();
 			this.CursorPageScroll = new global::System.Windows.Forms.CheckBox();
 			this.UseClassicCLInterp = new global::System.Windows.Forms.CheckBox();
 			this.UseZoomInterp = new global::System.Windows.Forms.CheckBox();
@@ -225,6 +226,7 @@
 			this.tabPage2.Controls.Add(this.EnableAlpha);
 			this.tabPage2.Controls.Add(this.ExDraw);
 			this.tabPage2.Controls.Add(this.RCContextMenu);
+			this.tabPage2.Controls.Add(this.ObjectPreview);
 			this.tabPage2.Controls.Add(this.CursorPageScroll);
 			this.tabPage2.Controls.Add(this.UseClassicCLInterp);
 			this.tabPage2.Controls.Add(this.UseZoomInterp);
@@ -255,7 +257,7 @@
 			this.groupBox1.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(6), base.LogicalToDeviceUnits(142));
 			this.groupBox1.Name = "groupBox1";
 			this.groupBox1.Size = base.LogicalToDeviceUnits(new global::System.Drawing.Size(535, 91));
-			this.groupBox1.TabIndex = 10;
+			this.groupBox1.TabIndex = 11;
 			this.groupBox1.TabStop = false;
 			this.groupBox1.Text = DesignerText.Get("DesignerText_side_SideConfig_groupBox1_Text");
 			this.ReuseDraw.AutoSize = true;
@@ -321,6 +323,12 @@
 			this.RCContextMenu.TabIndex = 5;
 			this.RCContextMenu.Text = DesignerText.Get("DesignerText_side_SideConfig_RCContextMenu_Text");
 			this.RCContextMenu.UseVisualStyleBackColor = true;
+			this.ObjectPreview.AutoSize = true;
+			this.ObjectPreview.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(6), base.LogicalToDeviceUnits(120));
+			this.ObjectPreview.Name = "ObjectPreview";
+			this.ObjectPreview.TabIndex = 10;
+			this.ObjectPreview.Text = DesignerText.Get("DesignerText_side_SideConfig_ObjectPreview_Text");
+			this.ObjectPreview.UseVisualStyleBackColor = true;
 			this.CursorPageScroll.AutoSize = true;
 			this.CursorPageScroll.Location = new global::System.Drawing.Point(base.LogicalToDeviceUnits(6), base.LogicalToDeviceUnits(54));
 			this.CursorPageScroll.Name = "CursorPageScroll";
@@ -555,6 +563,7 @@
 		private global::System.Windows.Forms.CheckBox EnableAutoUpdate;
 
 		private global::System.Windows.Forms.CheckBox RCContextMenu;
+		private global::System.Windows.Forms.CheckBox ObjectPreview;
 
 		private global::System.Windows.Forms.CheckBox ExDraw;
 

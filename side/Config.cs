@@ -52,6 +52,8 @@ namespace MasaoPlus
 
             public bool RightClickMenu = true;
 
+            public bool ObjectPreview = true;
+
             public bool ExtendDraw = true;
 
             public bool AlphaBlending = true;
