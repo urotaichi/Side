@@ -237,6 +237,8 @@ namespace MasaoPlus.Dialogs
                     DialogResult = DialogResult.Cancel;
                     Close();
                 }
+                if (importedJson == null && VirtualPad.TryParseJavaScript(input, out VirtualPad importedVirtualPad))
+                    project.VirtualPad = importedVirtualPad;
                 List<string> list = [];
                 if (SeekHeaderFooter.Checked)
                 {
