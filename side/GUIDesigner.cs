@@ -22,6 +22,8 @@ namespace MasaoPlus
         private const string DEFAULT_LAYER_IMAGE = "mapchip.gif";
 
         private bool switchPreviewOn;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        internal bool ShowPlaytestTrace { get; set; } = true;
         public event EventHandler SwitchPreviewChanged;
         public bool SwitchPreviewOn => switchPreviewOn;
         public bool SupportsSwitchPreview =>
@@ -1379,6 +1381,55 @@ namespace MasaoPlus
                 DrawEx.DrawGridEx(e.Graphics, new Rectangle(0, (int)(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * Global.config.draw.ZoomIndex) - num5, num, num2), new Size(Global.definition.GridInterval, (int)(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * Global.config.draw.ZoomIndex)), Global.state.Background);
 
                 DrawEx.DrawGridEx(e.Graphics, new Rectangle((int)(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * Global.config.draw.ZoomIndex) - num4, 0, num, num2), new Size((int)(LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * Global.config.draw.ZoomIndex), Global.definition.GridInterval), Global.state.Background);
+            }
+            DrawPlaytestTrace(e.Graphics);
+        }
+
+        private void DrawPlaytestTrace(Graphics graphics)
+        {
+            if (!ShowPlaytestTrace || Global.state.MapEditMode) return;
+            float scaleX = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Width) * (float)Global.config.draw.ZoomIndex / 32f;
+            float scaleY = LogicalToDeviceUnits(Global.cpd.runtime.Definitions.ChipSize.Height) * (float)Global.config.draw.ZoomIndex / 32f;
+            float lineWidth = Math.Max(2, LogicalToDeviceUnits(2));
+            using Pen outerLine = new(Color.White, lineWidth + LogicalToDeviceUnits(2));
+            using Pen line = new(Color.DeepSkyBlue, lineWidth);
+            using GraphicsPath path = new();
+            using Brush death = new SolidBrush(Color.Red);
+            using Brush stuck = new SolidBrush(Color.Orange);
+            PointF? previous = null;
+            foreach (var entry in PlaytestTrace.Entries)
+            {
+                if (entry.Stage != Global.state.EdittingStage + 1) continue;
+                PointF point = new(entry.Point.X * scaleX - Global.state.MapPoint.X, entry.Point.Y * scaleY - Global.state.MapPoint.Y);
+                if (entry.Kind == "start")
+                {
+                    path.StartFigure();
+                    previous = point;
+                }
+                else if (entry.Kind == "point")
+                {
+                    if (previous.HasValue) path.AddLine(previous.Value, point);
+                    previous = point;
+                }
+                else if (entry.Kind == "death")
+                {
+                    previous = null;
+                    path.StartFigure();
+                }
+            }
+            if (path.PointCount > 0)
+            {
+                graphics.DrawPath(outerLine, path);
+                graphics.DrawPath(line, path);
+            }
+            foreach (var entry in PlaytestTrace.Entries)
+            {
+                if (entry.Stage != Global.state.EdittingStage + 1 || entry.Kind is not ("death" or "stuck")) continue;
+                PointF point = new(entry.Point.X * scaleX - Global.state.MapPoint.X, entry.Point.Y * scaleY - Global.state.MapPoint.Y);
+                float radius = LogicalToDeviceUnits(5);
+                float border = LogicalToDeviceUnits(1);
+                graphics.FillEllipse(Brushes.White, point.X - radius - border, point.Y - radius - border, 2 * (radius + border), 2 * (radius + border));
+                graphics.FillEllipse(entry.Kind == "death" ? death : stuck, point.X - radius, point.Y - radius, radius * 2, radius * 2);
             }
         }
 
