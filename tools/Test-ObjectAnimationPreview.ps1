@@ -359,14 +359,10 @@ try {
         $move = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::None, 0, $x, $y, 0)
         [void]$hoverMove.Invoke($designer, @($designer, $move))
         if (!(Get-Value $designer 'hoverProject')) { throw 'Hover target was not detected.' }
-        [void]$hoverTick.Invoke($designer, @($null, [EventArgs]::Empty))
-        if ((Get-Value $designer 'hoverActivated') -ne 0) { throw 'Preview started before half a second.' }
-        Set-Value $designer 'hoverStarted' ([Environment]::TickCount64 - 300)
-        [void]$hoverTick.Invoke($designer, @($null, [EventArgs]::Empty))
-        if ((Get-Value $designer 'hoverActivated') -ne 0) { throw 'Preview started before half a second.' }
-        Set-Value $designer 'hoverStarted' ([Environment]::TickCount64 - 600)
-        [void]$hoverTick.Invoke($designer, @($null, [EventArgs]::Empty))
-        if ((Get-Value $designer 'hoverActivated') -eq 0) { throw 'Hover preview did not start.' }
+        if (!(Get-Value $designer 'messageOverlay') -and
+            (Get-Value $designer 'objectPreviewKind').ToString() -eq 'None') {
+            throw 'Hover preview did not start immediately.'
+        }
     }
     $rightClick = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::Right, 1, 80, 48, 0)
     $menu = Get-Value $designer 'CursorContextMenu'
@@ -467,17 +463,7 @@ try {
     Set-Value $definitions 'Package' 'CanvasMasao_v28.js'
     $move = [Windows.Forms.MouseEventArgs]::new([Windows.Forms.MouseButtons]::None, 0, 48, 16, 0)
     [void]$hoverMove.Invoke($designer, @($designer, $move))
-    $clock = [Diagnostics.Stopwatch]::StartNew()
-    while ($clock.ElapsedMilliseconds -lt 250) {
-        [Windows.Forms.Application]::DoEvents()
-        Start-Sleep -Milliseconds 20
-    }
-    if (Get-Value $designer 'messageOverlay') { throw 'Real timer activated too early.' }
-    while ($clock.ElapsedMilliseconds -lt 1100 -and !(Get-Value $designer 'messageOverlay')) {
-        [Windows.Forms.Application]::DoEvents()
-        Start-Sleep -Milliseconds 20
-    }
-    if (!(Get-Value $designer 'messageOverlay')) { throw 'Real hover timer did not activate.' }
+    if (!(Get-Value $designer 'messageOverlay')) { throw 'Message hover did not activate immediately.' }
     [void]$hoverStop.Invoke($designer, @())
 
     Set-Value $projectConfig 'RelIndex' ([int[]](Get-Value $sample.Config 'RelIndex'))
@@ -3702,6 +3688,10 @@ try {
     }
     function Test-BeamWalls($map, [bool]$third) {
         $empty = if ($third) { '0' } else { '.' }
+        $savedPlatformImage = $bitmap.Clone([Drawing.Rectangle]::new(0, 96, 32, 32), $bitmap.PixelFormat)
+        $imageGraphics = [Drawing.Graphics]::FromImage($bitmap)
+        $imageGraphics.FillRectangle([Drawing.Brushes]::Blue, 0, 96, 32, 32)
+        $imageGraphics.Dispose()
         $savedCells = @{}
         foreach ($x in 7..17) { $savedCells[$x] = $map.GetCell(3, $x, $third, 1) }
         $savedRegisters = @{}
@@ -3755,6 +3745,44 @@ try {
                         $buffer.GetPixel($edge, 111).ToArgb() -eq $beforePixel) {
                         throw "$cell beam did not reach wall $wall in direction $direction (third=$third)."
                     }
+                    $beamPixel = $buffer.GetPixel((12 + $direction * 3) * 32 + 16, 111)
+                    $expectedAlpha = if ($cell -eq 'P') { 192 } else { 255 }
+                    if ($beamPixel.A -ne $expectedAlpha) {
+                        throw "$cell beam has alpha $($beamPixel.A) instead of $expectedAlpha (direction=$direction, third=$third)."
+                    }
+                    if ($cell -eq 'P') {
+                        $platformX = (12 + $direction * 2) * 32 + 16
+                        $platformPixel = $buffer.GetPixel($platformX, 111)
+                        $expected = [Drawing.Bitmap]::new(1, 1)
+                        $expectedGraphics = [Drawing.Graphics]::FromImage($expected)
+                        $expectedGraphics.Clear([Drawing.Color]::Blue)
+                        $brush = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(192, $projectConfig.Grenade1))
+                        $expectedGraphics.FillRectangle($brush, 0, 0, 1, 1)
+                        $expectedPixel = $expected.GetPixel(0, 0)
+                        if ($platformPixel.ToArgb() -ne $expectedPixel.ToArgb()) {
+                            throw "$cell beam did not blend over platform (actual=$platformPixel, expected=$expectedPixel, direction=$direction, third=$third)."
+                        }
+                        $expectedGraphics.Clear([Drawing.Color]::Lime)
+                        $expectedGraphics.FillRectangle($brush, 0, 0, 1, 1)
+                        $expectedPixel = $expected.GetPixel(0, 0)
+                        $expectedGraphics.Clear([Drawing.Color]::Lime)
+                        $expectedGraphics.DrawImage($buffer, [Drawing.Rectangle]::new(0, 0, 1, 1),
+                            [Drawing.Rectangle]::new((12 + $direction * 3) * 32 + 16, 111, 1, 1), [Drawing.GraphicsUnit]::Pixel)
+                        $composite = $expected.GetPixel(0, 0)
+                        foreach ($channel in 'R', 'G', 'B') {
+                            if ([Math]::Abs([int]$composite.$channel - [int]$expectedPixel.$channel) -gt 2) {
+                                throw "$cell beam did not blend over background (actual=$composite, expected=$expectedPixel, direction=$direction, third=$third)."
+                            }
+                        }
+                        $brush.Dispose()
+                        $expectedGraphics.Dispose()
+                        $expected.Dispose()
+                        $designer.UpdateForegroundBuffer()
+                        if ($buffer.GetPixel($platformX, 111).ToArgb() -ne $platformPixel.ToArgb() -or
+                            $buffer.GetPixel((12 + $direction * 3) * 32 + 16, 111).A -ne 192) {
+                            throw "$cell beam changed opacity after full redraw (direction=$direction, third=$third)."
+                        }
+                    }
                     for ($i = 0; $i -lt 17; $i++) { [void]$tick.Invoke($designer, @($null, [EventArgs]::Empty)) }
                     if ((Get-Value $designer 'objectPreviewBeamAge') -le 15 -or
                         12 * 32 + (Get-Value $designer 'objectPreviewBeamTip') -ne $edge) {
@@ -3768,6 +3796,11 @@ try {
             }
         }
         foreach ($x in 7..17) { $map.SetCell(3, $x, $savedCells[$x], $third, 1) }
+        $imageGraphics = [Drawing.Graphics]::FromImage($bitmap)
+        $imageGraphics.CompositingMode = [Drawing.Drawing2D.CompositingMode]::SourceCopy
+        $imageGraphics.DrawImageUnscaled($savedPlatformImage, 0, 96)
+        $imageGraphics.Dispose()
+        $savedPlatformImage.Dispose()
         foreach ($name in 'tokugi', 'YachamoA', 'ChikorinA', 'Fire2') {
             if ($savedRegisters.ContainsKey($name)) { $register[$name] = $savedRegisters[$name] }
             else { [void]$register.Remove($name) }

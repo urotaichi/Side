@@ -25,7 +25,6 @@ namespace MasaoPlus
         private int hoverMessageKind;
         private ObjectAnimationPreview.Kind hoverAnimationKind;
         private int hoverFireBarVariant;
-        private long hoverStarted;
         private long hoverActivated;
         private int hoverPage;
         private ObjectMessageOverlay messageOverlay;
@@ -283,7 +282,13 @@ namespace MasaoPlus
             hoverMessageKind = messageKind;
             hoverAnimationKind = animationKind;
             hoverFireBarVariant = fireBarVariant;
-            hoverStarted = Environment.TickCount64;
+            hoverActivated = Environment.TickCount64;
+            if (ObjectMessagePreview.CanPreview(hoverProject.Config.Configurations, hoverMessageKind))
+                messageOverlay = new ObjectMessageOverlay(hoverProject.Config.Configurations,
+                    hoverMessageKind, SupportsLegacyObjectPreview, hoverMap);
+            else
+                StartObjectPreviewAt(hoverAnchor);
+            Invalidate();
             hoverPreviewTimer.Start();
         }
 
@@ -291,23 +296,13 @@ namespace MasaoPlus
         {
             Project previousProject = hoverProject;
             Point previousAnchor = hoverAnchor;
-            long previousStart = hoverStarted;
+            long previousActivation = hoverActivated;
             UpdateHoverPreview(hoverClientPoint, MouseButtons.None);
             if (hoverProject == null || !ReferenceEquals(hoverProject, previousProject) ||
-                hoverAnchor != previousAnchor || hoverStarted != previousStart)
+                hoverAnchor != previousAnchor || hoverActivated != previousActivation)
                 return;
 
             long now = Environment.TickCount64;
-            if (hoverActivated == 0 && now - hoverStarted >= 500)
-            {
-                hoverActivated = now;
-                if (ObjectMessagePreview.CanPreview(hoverProject.Config.Configurations, hoverMessageKind))
-                    messageOverlay = new ObjectMessageOverlay(hoverProject.Config.Configurations,
-                        hoverMessageKind, SupportsLegacyObjectPreview, hoverMap);
-                else
-                    StartObjectPreviewAt(hoverAnchor);
-                Invalidate();
-            }
             if (messageOverlay != null)
             {
                 int interval = GetObjectPreviewInterval();
