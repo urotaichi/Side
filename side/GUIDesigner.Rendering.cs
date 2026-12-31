@@ -256,7 +256,7 @@ namespace MasaoPlus
                         LogicalToDeviceUnits(p.Y * 32 + 16 - radius),
                         LogicalToDeviceUnits(radius * 2), LogicalToDeviceUnits(radius * 2));
                 }
-                else if (objectPreviewBeamAge > 14)
+                else if (objectPreviewBeamAge > 14 && objectPreviewKind != ObjectAnimationPreview.Kind.Yachamo)
                 {
                     using Brush brush = new SolidBrush(objectPreviewKind == ObjectAnimationPreview.Kind.Chikorin
                         ? objectPreviewFrame < 4 ? Global.cpd.project.Config.Grenade1 : Global.cpd.project.Config.Grenade2
@@ -266,7 +266,8 @@ namespace MasaoPlus
                         LogicalToDeviceUnits(Math.Abs(objectPreviewBeamTip - objectPreviewBeamEnd) + 1),
                         LogicalToDeviceUnits(objectPreviewKind == ObjectAnimationPreview.Kind.Chikorin ? 10 : 14));
                 }
-                if (objectPreviewKind != ObjectAnimationPreview.Kind.Pikachie)
+                if (objectPreviewKind != ObjectAnimationPreview.Kind.Pikachie &&
+                    (objectPreviewKind != ObjectAnimationPreview.Kind.Yachamo || objectPreviewBeamAge <= 14))
                 {
                     GraphicsState state = g.Save();
                     TranslateTransform(g, p.X * 32 + objectPreviewX + 16, p.Y * 32 + objectPreviewY + 16);
@@ -941,6 +942,24 @@ namespace MasaoPlus
                 {
                     ChipRenderer.DrawIdColorMark(g, new Point(LogicalToDeviceUnits(keepDrawData.pos.X * chipsize.Width), LogicalToDeviceUnits(keepDrawData.pos.Y * chipsize.Height)), keepDrawData.idColor, this);
                 }
+            }
+            if (foreground && ObjectPreviewIsCurrent && objectPreviewKind == ObjectAnimationPreview.Kind.Yachamo &&
+                objectPreviewBeamAge > 14)
+            {
+                using Brush brush = new SolidBrush(Color.FromArgb(192, Global.cpd.project.Config.Grenade1));
+                g.FillRectangle(brush,
+                    LogicalToDeviceUnits(objectPreviewPoint.X * 32 + Math.Min(objectPreviewBeamTip, objectPreviewBeamEnd)),
+                    LogicalToDeviceUnits(objectPreviewPoint.Y * 32 + 9),
+                    LogicalToDeviceUnits(Math.Abs(objectPreviewBeamTip - objectPreviewBeamEnd) + 1),
+                    LogicalToDeviceUnits(14));
+                GraphicsState state = g.Save();
+                TranslateTransform(g, objectPreviewPoint.X * 32 + objectPreviewX + 16,
+                    objectPreviewPoint.Y * 32 + objectPreviewY + 16);
+                if (objectPreviewVelocity > 0) g.ScaleTransform(-1, 1);
+                g.DrawImage(DrawChipOrig,
+                    new Rectangle(-LogicalToDeviceUnits(16), -LogicalToDeviceUnits(16), LogicalToDeviceUnits(32), LogicalToDeviceUnits(32)),
+                    new Rectangle(256, 480, 32, 32), GraphicsUnit.Pixel);
+                g.Restore(state);
             }
             if (foreground && ObjectPreviewIsCurrent && objectPreviewKind == ObjectAnimationPreview.Kind.FallingKey &&
                 TryResolvePenChipByStageChar(objectPreviewCell, out ChipsData fallingKey))
