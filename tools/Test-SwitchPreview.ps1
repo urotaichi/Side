@@ -197,6 +197,81 @@ try {
         $updateButton = $window.GetType().GetMethod('UpdateSwitchPreviewButton', $flags)
         [void]$updateButton.Invoke($window, $null)
         $button = Get-Value $window 'switchPreviewButton'
+        $toolbar = Get-Value $window 'GuiEditorTool'
+        $traceButton = $toolbar.Items['PlaytestTraceButton']
+        $toolMenu = Get-Value $window 'GMTool'
+        $traceMenu = $toolMenu.DropDownItems | Where-Object { $_.Text -eq 'テストプレイの軌跡を表示' }
+        $switchMenu = $toolMenu.DropDownItems | Where-Object { $_.Text -eq '仕掛けのスイッチをONで表示' }
+        if ($toolMenu.DropDownItems.IndexOf($traceMenu) + 1 -ne $toolMenu.DropDownItems.IndexOf($switchMenu) -or
+            ($toolMenu.DropDownItems | Where-Object { $_.Text -eq 'テストプレイの軌跡を消去' })) {
+            throw 'The trace menu must be directly above the switch menu, without a separate clear command.'
+        }
+        $traceVisible = $mainDesigner.GetType().GetProperty('ShowPlaytestTrace', $flags)
+        if ($null -eq $traceButton -or $toolbar.Items.IndexOf($traceButton) + 1 -ne $toolbar.Items.IndexOf($button) -or
+            -not $traceButton.Checked -or -not $traceMenu.Checked -or -not $traceVisible.GetValue($mainDesigner)) {
+            throw 'The trace button did not initialize to ON immediately left of the switch button.'
+        }
+        $zoomImage = (Get-Value $window 'StageZoom').Image
+        $different = $false
+        for ($y = 0; $y -lt $traceButton.Image.Height -and -not $different; $y++) {
+            for ($x = 0; $x -lt $traceButton.Image.Width; $x++) {
+                if ($traceButton.Image.GetPixel($x, $y).ToArgb() -ne $zoomImage.GetPixel($x, $y).ToArgb()) {
+                    $different = $true
+                    break
+                }
+            }
+        }
+        if (-not $different) { throw 'The trace and zoom buttons use the same icon.' }
+        $traceButton.PerformClick()
+        if ($traceButton.Checked -or $traceMenu.Checked -or $traceVisible.GetValue($mainDesigner)) {
+            throw 'The trace button did not hide the trace and update the menu.'
+        }
+        $traceMenu.PerformClick()
+        if (-not $traceButton.Checked -or -not $traceMenu.Checked -or -not $traceVisible.GetValue($mainDesigner)) {
+            throw 'The trace menu did not show the trace and update the button.'
+        }
+        $trace = $assembly.GetType('MasaoPlus.PlaytestTrace')
+        $traceAdd = $trace.GetMethod('Add', $flags)
+        $traceClear = $trace.GetMethod('Clear', $flags)
+        $traceClear.Invoke($null, @())
+        foreach ($json in @(
+            '{"type":"side-playtest-trace","kind":"start","stage":1,"x":10,"y":20}',
+            '{"type":"side-playtest-trace","kind":"point","stage":1,"x":50,"y":20}',
+            '{"type":"side-playtest-trace","kind":"start","stage":2,"x":10,"y":50}',
+            '{"type":"side-playtest-trace","kind":"point","stage":2,"x":50,"y":50}'
+        )) {
+            $document = [System.Text.Json.JsonDocument]::Parse($json)
+            try { $traceAdd.Invoke($null, @($document.RootElement)) }
+            finally { $document.Dispose() }
+        }
+        $traceImage = [Drawing.Bitmap]::new(200, 200)
+        $traceGraphics = [Drawing.Graphics]::FromImage($traceImage)
+        try {
+            $drawTrace = $mainDesigner.GetType().GetMethod('DrawPlaytestTrace', $flags)
+            $scale = $mainDesigner.DeviceDpi / 96.0
+            foreach ($stageIndex in 0, 1) {
+                Set-Value $state 'EdittingStage' $stageIndex
+                $traceGraphics.Clear([Drawing.Color]::White)
+                $drawTrace.Invoke($mainDesigner, @($traceGraphics))
+                $first = $traceImage.GetPixel([int](30 * $scale), [int](20 * $scale))
+                $second = $traceImage.GetPixel([int](30 * $scale), [int](50 * $scale))
+                if (($first.ToArgb() -eq [Drawing.Color]::White.ToArgb()) -ne ($stageIndex -eq 1) -or
+                    ($second.ToArgb() -eq [Drawing.Color]::White.ToArgb()) -ne ($stageIndex -eq 0)) {
+                    throw "Trace rendering did not isolate stage $($stageIndex + 1)."
+                }
+            }
+        }
+        finally {
+            $traceGraphics.Dispose()
+            $traceImage.Dispose()
+            $traceClear.Invoke($null, @())
+            Set-Value $state 'EdittingStage' 0
+        }
+        Set-Value $definitions 'Package' 'CanvasMasao_v28.js'
+        [void]$updateButton.Invoke($window, $null)
+        if (-not $traceButton.Available -or $button.Available) { throw 'The trace button is unavailable for version 2.8.' }
+        Set-Value $definitions 'Package' 'CanvasMasao.js'
+        [void]$updateButton.Invoke($window, $null)
         if ($button.DisplayStyle -ne [Windows.Forms.ToolStripItemDisplayStyle]::Image) {
             throw 'The switch preview button should display only its icon.'
         }

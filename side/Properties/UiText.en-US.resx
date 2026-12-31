@@ -149,4 +149,6 @@
   <data name="StartupOpenFileFilter" xml:space="preserve"><value>{0} Project and HTML/XML/JS/JSON (*.html,*.xml,*.js,*.json,*{1})|*.html;*.xml;*.js;*.json;*{1}|{0} Project (*{1})|*{1}|HTML/XML/JS/JSON Documents (*.htm*;*.xml;*.js;*.json)|*.htm*;*.xml;*.js;*.json|All Files|*.*</value></data>
   <data name="StartupStoreFolderTitle" xml:space="preserve"><value>Folder Created</value></data>
   <data name="StartupStoreFolderMessage" xml:space="preserve"><value>Side created a folder named "{0}" in Documents&#xD;&#xA;to store project files and runtime packages.&#xD;&#xA;&#xD;&#xA;Location: {1}&#xD;&#xA;&#xD;&#xA;This folder is used only for files created and managed by Side.&#xD;&#xA;Other documents are not read or uploaded.</value></data>
+  <data name="PlaytestTrace_Show" xml:space="preserve"><value>Show playtest trace</value></data>
+  <data name="PlaytestTrace_Hide" xml:space="preserve"><value>Hide playtest trace</value></data>
 </root>

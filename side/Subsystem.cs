@@ -17,6 +17,7 @@ namespace MasaoPlus
         public static void MakeTestrun(int startup)
         {
             string value = MakeHTMLCode(startup);
+            value = AddPlaytestTrace(value);
             using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             streamWriter.Write(value);
             streamWriter.Close();
@@ -25,9 +26,21 @@ namespace MasaoPlus
         public static void MakeTestrun(int startup, int replace, LayerObject sts)
         {
             string value = MakeHTMLCode(startup, replace, sts);
+            value = AddPlaytestTrace(value);
             using StreamWriter streamWriter = new(GetTempFileWhere(), false, Global.config.localSystem.FileEncoding);
             streamWriter.Write(value);
             streamWriter.Close();
+        }
+
+        private static string AddPlaytestTrace(string html)
+        {
+            if (!Global.config.testRun.UseIntegratedBrowser) return html;
+            Match head = Regex.Match(html, @"<head\b[^>]*>", RegexOptions.IgnoreCase);
+            if (!head.Success) return html;
+            using Stream stream = typeof(Subsystem).Assembly.GetManifestResourceStream("MasaoPlus.PlaytestTrace.js")
+                ?? throw new InvalidOperationException("Playtest trace script is missing.");
+            using StreamReader reader = new(stream, Encoding.UTF8);
+            return html.Insert(head.Index + head.Length, "\n<script>" + reader.ReadToEnd() + "</script>\n");
         }
 
         public static string GetTempFileWhere()

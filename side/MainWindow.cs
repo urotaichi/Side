@@ -97,6 +97,34 @@ namespace MasaoPlus
             MainDesigner.SwitchPreviewChanged += (_, _) => UpdateSwitchPreviewButton();
             GuiEditorTool.Items.Insert(GuiEditorTool.Items.IndexOf(ShowGrid) + 1, switchPreviewButton);
             UpdateSwitchPreviewButton();
+            var traceToggle = new ToolStripMenuItem(Localization.Get("PlaytestTrace_Show"))
+            {
+                Checked = true,
+                CheckOnClick = true
+            };
+            var traceButton = new ToolStripButton
+            {
+                Name = "PlaytestTraceButton",
+                DisplayStyle = ToolStripItemDisplayStyle.Image,
+                Image = new IconImageView(DeviceDpi, Resources.chart_curve).View(),
+                CheckOnClick = true,
+                Checked = true
+            };
+            void UpdateTraceButton()
+            {
+                traceButton.Checked = traceToggle.Checked;
+                traceButton.ToolTipText = Localization.Get(traceToggle.Checked ? "PlaytestTrace_Hide" : "PlaytestTrace_Show");
+            }
+            traceButton.CheckedChanged += (_, _) => traceToggle.Checked = traceButton.Checked;
+            traceToggle.CheckedChanged += (_, _) =>
+            {
+                MainDesigner.ShowPlaytestTrace = traceToggle.Checked;
+                MainDesigner.Invalidate();
+                UpdateTraceButton();
+            };
+            UpdateTraceButton();
+            GuiEditorTool.Items.Insert(GuiEditorTool.Items.IndexOf(switchPreviewButton), traceButton);
+            GMTool.DropDownItems.Insert(GMTool.DropDownItems.IndexOf(switchPreview), traceToggle);
         }
 
         private void UpdateSwitchPreviewButton()
@@ -2029,6 +2057,7 @@ namespace MasaoPlus
 
         private void RestartUp(string su)
         {
+            PlaytestTrace.Clear();
             MainDesigner.SetSwitchPreview(false);
             Restartupping = true;
             textTabWasActive = false;

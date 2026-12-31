@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Text.Json;
 using System.Windows.Forms;
 using MasaoPlus.Properties;
 using Microsoft.Web.WebView2.WinForms;
@@ -12,6 +13,9 @@ namespace MasaoPlus
 {
     public class IntegratedBrowser : UserControl
     {
+        private string traceUri;
+        private Project traceProject;
+
         public IntegratedBrowser()
         {
             InitializeComponent();
@@ -25,6 +29,7 @@ namespace MasaoPlus
 
         public bool Navigate(string str)
         {
+            traceUri = null;
             if (!Global.config.testRun.UseIntegratedBrowser)
             {
                 try
@@ -50,6 +55,9 @@ namespace MasaoPlus
             }
             Browser.Visible = true;
             Enabled = true;
+            PlaytestTrace.Clear();
+            traceProject = Global.cpd.project;
+            traceUri = new Uri(Path.GetFullPath(str)).AbsoluteUri;
             Browser.CoreWebView2.Navigate(str);
             return true;
         }
@@ -69,6 +77,8 @@ namespace MasaoPlus
 
         private void Browser_Navigating(object sender, CoreWebView2NavigationStartingEventArgs e)
         {
+            if (!string.Equals(e.Uri, traceUri, StringComparison.OrdinalIgnoreCase))
+                traceUri = null;
             //this.Progress.Visible = true;
             URL.Text = e.Uri.ToString();
         }
@@ -104,6 +114,7 @@ namespace MasaoPlus
 
         public void Reload_Click(object sender, EventArgs e)
         {
+            PlaytestTrace.Clear();
             Browser.Reload();
         }
 
@@ -120,7 +131,7 @@ namespace MasaoPlus
                     MessageBox.Show(ex.Message, Localization.Get("VirtualPad_ExportError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                Browser.CoreWebView2.Navigate(Subsystem.GetTempFileWhere());
+                Navigate(Subsystem.GetTempFileWhere());
             }
         }
 
@@ -302,11 +313,21 @@ namespace MasaoPlus
                 Browser.CoreWebView2.StatusBarTextChanged += Browser_StatusTextChanged;
                 Browser.CoreWebView2.NavigationStarting += Browser_Navigating;
                 Browser.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
+                Browser.CoreWebView2.WebMessageReceived += Browser_WebMessageReceived;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(CoreText.Format("Core053", Environment.NewLine, ex.Message), CoreText.Get("Core054"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void Browser_WebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
+        {
+            if (traceUri == null || !ReferenceEquals(traceProject, Global.cpd.project) ||
+                !string.Equals(e.Source, traceUri, StringComparison.OrdinalIgnoreCase))
+                return;
+            using JsonDocument document = JsonDocument.Parse(e.WebMessageAsJson);
+            PlaytestTrace.Add(document.RootElement);
         }
 
         internal static string GetWebView2UserDataDirectory()
