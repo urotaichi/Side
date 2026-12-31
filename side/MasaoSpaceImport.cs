@@ -12,6 +12,7 @@ namespace MasaoPlus
     {
         private const long MaximumFileBytes = 16 * 1024 * 1024;
         internal string Json { get; private set; }
+        internal string Title { get; private set; }
         internal string Version { get; private set; }
         internal string AssetDirectory { get; private set; }
         internal bool HasScript { get; private set; }
@@ -34,7 +35,8 @@ namespace MasaoPlus
             };
             game["version"] = version;
             game["masao-json-format-version"] = "draft-4";
-            game["metadata"] = new JsonObject { ["title"] = metadata["title"]?.GetValue<string>() ?? "" };
+            string title = metadata["title"]?.GetValue<string>() ?? "";
+            game["metadata"] = new JsonObject { ["title"] = title };
             var parameters = (JsonObject)game["params"];
             var resources = (JsonArray)game["resources"];
             if (resources.Count > 100)
@@ -60,6 +62,7 @@ namespace MasaoPlus
 
             var result = new MasaoSpaceImport
             {
+                Title = title,
                 Version = version,
                 Json = game.ToJsonString(),
                 HasScript = !string.IsNullOrWhiteSpace(game["script"]?.GetValue<string>()),
