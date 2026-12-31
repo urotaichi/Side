@@ -547,6 +547,11 @@ namespace MasaoPlus
                     {
                         for (int j = 0; j < cschip.repeat_y; j++)
                         {
+                            if (j > 0 && foreground && !Global.state.MapEditMode &&
+                                cschip.name == "スイッチ式ハシゴ" &&
+                                IsSwitchLadderBlockingCell(new Point(p.X, p.Y + j)))
+                                break;
+
                             g.DrawImage(DrawChipOrig,
                                 new Rectangle(new Point(-LogicalToDeviceUnits(chipsize.Width / 2), LogicalToDeviceUnits(-chipsize.Height / 2 + j * chipsize.Height)), rectangle.Size),
                                 new Rectangle(cschip.pattern, chipsize), GraphicsUnit.Pixel);
@@ -568,6 +573,43 @@ namespace MasaoPlus
             { // 拡張画像　前面
                 ChipRenderer.DrawExtendChip(g, rectangle, cschip, chipsize, foreground && !Global.state.MapEditMode, chara == "4");
             }
+        }
+
+        private bool IsSwitchLadderBlockingCell(Point cell)
+        {
+            if (cell.X < 0 || cell.Y < 0 || cell.X >= CurrentStageSize.x || cell.Y >= CurrentStageSize.y)
+                return false;
+
+            bool use3rdMapData = Global.state.Use3rdMapDataCurrently;
+            string mapCharacter = Global.cpd.EditingMap.GetCell(cell.Y, cell.X, use3rdMapData,
+                use3rdMapData ? 1 : CurrentStageSize.bytesize);
+            if (use3rdMapData)
+            {
+                if (mapCharacter == Global.cpd.Mapchip[0].code) return false;
+                if (!DrawItemCodeRef.TryGetValue(mapCharacter, out ChipsData mapChip)) return false;
+                mapCharacter = mapChip.character;
+            }
+            else if (CurrentStageSize.bytesize == 2 &&
+                int.TryParse(mapCharacter, System.Globalization.NumberStyles.HexNumber,
+                    System.Globalization.CultureInfo.InvariantCulture, out int characterCode))
+            {
+                mapCharacter = ChipDataClass.CodeToChar(characterCode);
+            }
+
+            if (!use3rdMapData && mapCharacter == Global.cpd.Mapchip[0].character)
+            {
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(mapCharacter) || mapCharacter.Length != 1) return false;
+            char character = mapCharacter[0];
+            if (character is >= 'k' and <= 't' &&
+                Global.state.ChipRegister.TryGetValue("tokugi", out string ability) && (ability is "14" or "15"))
+                return false;
+            return character is >= '1' and <= '3'
+                or >= '5' and <= '9'
+                or >= 'a' and <= 'i'
+                or '[' or ']' or '<' or '>' or >= 'j' and <= 't' or 'y' or 'z';
         }
 
         // 画面への重ね描きを速くするため、レイヤー画像は乗算済みアルファで持つ。
